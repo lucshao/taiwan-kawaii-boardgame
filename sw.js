@@ -1,7 +1,8 @@
-const CACHE_NAME = 'taiwan-kawaii-boardgame-v18';
+const CACHE_NAME = 'taiwan-kawaii-boardgame-v19';
 const ASSETS = [
   './',
   './index.html',
+  './tailwind.css',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
@@ -28,24 +29,47 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first for HTML/JS/JSON so updates appear immediately online; cache fallback offline
+// Full offline PWA caching:
+// - Network-first for HTML/CSS/JS/JSON (fresh updates online, ignoreSearch + index.html fallback offline)
+// - Cache-first with ignoreSearch for icons/images so ?v=8 URLs always hit cache offline
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const isCode = /\.(html|css|js|json)(\?|$)/.test(req.url) || req.mode === 'navigate';
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isCode = /\.(html|css|js|json)$/i.test(url.pathname) || req.mode === 'navigate';
   if (isCode) {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            if (req.mode === 'navigate') return caches.match('./index.html');
+            return undefined;
+          })
+        )
     );
   } else {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req))
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
+      })
     );
   }
 });
