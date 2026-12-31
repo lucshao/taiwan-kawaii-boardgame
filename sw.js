@@ -1,11 +1,15 @@
-const CACHE_NAME = 'taiwan-kawaii-boardgame-v6';
+const CACHE_NAME = 'taiwan-kawaii-boardgame-v7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/char-kuromi.png',
+  './icons/char-kitty.png',
+  './icons/char-cinna.png',
+  './icons/char-shin.png'
 ];
 
 self.addEventListener('install', (event) => {

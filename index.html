@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>台灣環島萌萌大冒險｜直式平板桌遊</title>
+  <title>環島大冒險</title>
   <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從龍虎塔出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
-  <meta name="application-name" content="環島萌萌旅" />
+  <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="環島萌萌旅" />
-  <link rel="manifest" href="./manifest.json?v=6" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=6" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=6" />
+  <meta name="apple-mobile-web-app-title" content="環島大冒險" />
+  <link rel="manifest" href="./manifest.json?v=7" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=7" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=7" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
@@ -376,7 +376,7 @@
           <span>直式平板放大版</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#4a3548]">
-          台灣環島萌萌大冒險
+          環島大冒險
         </h1>
         <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1">
           從龍虎塔出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
@@ -450,7 +450,7 @@
         <div class="absolute top-2 left-2.5 right-2.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
           <div class="pointer-events-auto flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border-2 border-[#4a3548] rounded-full px-3 py-0.5 shadow-sm">
             <span class="text-sm">🏝️</span>
-            <span class="font-black text-xs text-[#4a3548]">環島萌萌旅</span>
+            <span class="font-black text-xs text-[#4a3548]">環島大冒險</span>
             <span id="roundCounter" class="text-[11px] font-extrabold px-2 py-0.2 rounded-full bg-sky-100 text-sky-800 border border-sky-300">第 1 回合</span>
           </div>
           <div class="pointer-events-auto flex items-center gap-1.5">
@@ -678,7 +678,7 @@
   <div id="rulesModal" class="hidden fixed inset-0 z-70 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="kawaii-card w-full max-w-lg p-5 sm:p-6 anim-pop max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-xl font-black text-[#4a3548]">📖 台灣環島萌萌大冒險・玩法說明</h2>
+        <h2 class="text-xl font-black text-[#4a3548]">📖 環島大冒險・玩法說明</h2>
         <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-full bg-pink-100 border-2 border-[#4a3548] font-black text-sm">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
@@ -712,120 +712,43 @@
   <script>
   (() => {
     // =========================================================================
-    // 1. EXACTLY 4 BELOVED KAWAII CHARACTERS
+    // 1. EXACTLY 4 BELOVED KAWAII CHARACTERS (High-Fidelity Storybook Stickers!)
     // =========================================================================
+    const mkAvatarImg = (src, alt) =>
+      `<img src="${src}" alt="${alt}" class="w-full h-full object-contain select-none pointer-events-none" draggable="false" />`;
+
     const CHARACTERS = [
       {
-        id: "kuromi", name: "庫洛米", shortName: "庫洛米", subtitle: "紫帽小惡魔兔",
+        id: "kuromi", name: "庫洛米", shortName: "庫洛米", subtitle: "小惡魔粉骷髏兔",
         color: "#9333ea", beacon: "#c084fc", bg: "#f5e8ff",
         activeBg: "linear-gradient(135deg, #ead4ff 0%, #d4a6ff 100%)", activeBorder: "#7e22ce",
         quote: "哼哼，本小姐可是環島第一名！",
-        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 34 C16 14 8 10 12 24 C15 35 20 44 28 48 Z" fill="#3b2b47" stroke="#23162d" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M68 34 C84 14 92 10 88 24 C85 35 80 44 72 48 Z" fill="#3b2b47" stroke="#23162d" stroke-width="3.2" stroke-linejoin="round"/>
-          <circle cx="11" cy="14" r="6.8" fill="#f9a8d4" stroke="#23162d" stroke-width="2.6"/>
-          <circle cx="89" cy="14" r="6.8" fill="#f9a8d4" stroke="#23162d" stroke-width="2.6"/>
-          <path d="M24 76 L35 89 L45 80 L50 91 L55 80 L65 89 L76 76 Z" fill="#c084fc" stroke="#23162d" stroke-width="2.8" stroke-linejoin="round"/>
-          <circle cx="35" cy="89" r="3" fill="#fbcfe8" stroke="#23162d" stroke-width="1.6"/>
-          <circle cx="50" cy="91" r="3" fill="#fbcfe8" stroke="#23162d" stroke-width="1.6"/>
-          <circle cx="65" cy="89" r="3" fill="#fbcfe8" stroke="#23162d" stroke-width="1.6"/>
-          <ellipse cx="50" cy="54" rx="31" ry="27" fill="#3b2b47" stroke="#23162d" stroke-width="3.2"/>
-          <circle cx="50" cy="36" r="6.4" fill="#f472b6" stroke="#23162d" stroke-width="2"/>
-          <rect x="46.5" y="40" width="7" height="3.6" rx="1.5" fill="#f472b6" stroke="#23162d" stroke-width="1.6"/>
-          <circle cx="48" cy="35.5" r="1.2" fill="#23162d"/>
-          <circle cx="52" cy="35.5" r="1.2" fill="#23162d"/>
-          <path d="M26 57 C26 44 38 43 50 48 C62 43 74 44 74 57 C74 71 64 78 50 78 C36 78 26 71 26 57 Z" fill="#fffaf5" stroke="#23162d" stroke-width="2.6"/>
-          <ellipse cx="38" cy="59" rx="4.2" ry="5" fill="#23162d"/>
-          <ellipse cx="62" cy="59" rx="4.2" ry="5" fill="#23162d"/>
-          <circle cx="36.8" cy="57" r="1.7" fill="#ffffff"/>
-          <circle cx="60.8" cy="57" r="1.7" fill="#ffffff"/>
-          <path d="M32 54 L36 56 M68 54 L64 56" stroke="#23162d" stroke-width="2.3" stroke-linecap="round"/>
-          <ellipse cx="32" cy="66" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.78"/>
-          <ellipse cx="68" cy="66" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.78"/>
-          <ellipse cx="50" cy="63" rx="3" ry="2" fill="#f472b6"/>
-          <path d="M44 69 Q50 73 56 68" fill="none" stroke="#23162d" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>`
+        img: "./icons/char-kuromi.png?v=7",
+        svg: mkAvatarImg("./icons/char-kuromi.png?v=7", "庫洛米")
       },
       {
         id: "kitty", name: "凱蒂貓", shortName: "凱蒂貓", subtitle: "紅蝴蝶結小白貓",
         color: "#e11d48", beacon: "#fb7185", bg: "#ffe8ee",
         activeBg: "linear-gradient(135deg, #ffd1dc 0%, #ffa0b6 100%)", activeBorder: "#be123c",
         quote: "帶著紅蝴蝶結環遊台灣最開心♪",
-        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 75 C30 88 70 88 70 75 Z" fill="#fb7185" stroke="#4a3548" stroke-width="3"/>
-          <circle cx="40" cy="81" r="2.6" fill="#fde047" stroke="#4a3548" stroke-width="1.5"/>
-          <circle cx="60" cy="81" r="2.6" fill="#fde047" stroke="#4a3548" stroke-width="1.5"/>
-          <path d="M22 44 L23 18 Q24 14 29 17 L44 30 Z" fill="#ffffff" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M78 44 L77 18 Q76 14 71 17 L56 30 Z" fill="#ffffff" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="50" cy="54" rx="33" ry="26" fill="#ffffff" stroke="#4a3548" stroke-width="3"/>
-          <g transform="translate(66, 26) rotate(22)">
-            <ellipse cx="-10" cy="0" rx="10" ry="8" fill="#ff3b6b" stroke="#4a3548" stroke-width="2.6"/>
-            <ellipse cx="10" cy="0" rx="10" ry="8" fill="#ff3b6b" stroke="#4a3548" stroke-width="2.6"/>
-            <circle cx="-11" cy="-2" r="2" fill="#fff" opacity="0.55"/>
-            <circle cx="11" cy="-2" r="2" fill="#fff" opacity="0.55"/>
-            <circle cx="0" cy="0" r="5.5" fill="#ff6b91" stroke="#4a3548" stroke-width="2.5"/>
-          </g>
-          <ellipse cx="36" cy="56" rx="3.8" ry="4.8" fill="#4a3548"/>
-          <ellipse cx="64" cy="56" rx="3.8" ry="4.8" fill="#4a3548"/>
-          <circle cx="35" cy="54.2" r="1.5" fill="#ffffff"/>
-          <circle cx="63" cy="54.2" r="1.5" fill="#ffffff"/>
-          <ellipse cx="50" cy="61" rx="4.2" ry="2.8" fill="#fbbf24" stroke="#4a3548" stroke-width="2"/>
-          <ellipse cx="31" cy="63" rx="5" ry="2.8" fill="#fda4af" opacity="0.78"/>
-          <ellipse cx="69" cy="63" rx="5" ry="2.8" fill="#fda4af" opacity="0.78"/>
-          <g stroke="#4a3548" stroke-width="2.4" stroke-linecap="round">
-            <line x1="12" y1="51" x2="23" y2="53"/><line x1="10" y1="58" x2="22" y2="58"/><line x1="13" y1="65" x2="24" y2="63"/>
-            <line x1="88" y1="51" x2="77" y2="53"/><line x1="90" y1="58" x2="78" y2="58"/><line x1="87" y1="65" x2="76" y2="63"/>
-          </g>
-        </svg>`
+        img: "./icons/char-kitty.png?v=7",
+        svg: mkAvatarImg("./icons/char-kitty.png?v=7", "凱蒂貓")
       },
       {
         id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
         color: "#0284c7", beacon: "#38bdf8", bg: "#e0f4ff",
         activeBg: "linear-gradient(135deg, #c2ebff 0%, #7dd3fc 100%)", activeBorder: "#0369a1",
         quote: "乘著軟綿綿白雲飛遍全台灣囉～",
-        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M26 48 C8 44 2 56 6 68 C10 79 25 75 30 62 Z" fill="#ffffff" stroke="#365470" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M74 48 C92 44 98 56 94 68 C90 79 75 75 70 62 Z" fill="#ffffff" stroke="#365470" stroke-width="3" stroke-linejoin="round"/>
-          <g transform="translate(50, 26)">
-            <ellipse cx="-8" cy="0" rx="7" ry="5" fill="#7dd3fc" stroke="#365470" stroke-width="2.2"/>
-            <ellipse cx="8" cy="0" rx="7" ry="5" fill="#7dd3fc" stroke="#365470" stroke-width="2.2"/>
-            <circle cx="0" cy="0" r="3.6" fill="#bae6fd" stroke="#365470" stroke-width="2"/>
-          </g>
-          <ellipse cx="50" cy="80" rx="18" ry="11" fill="#e0f2fe" stroke="#365470" stroke-width="2.6"/>
-          <ellipse cx="50" cy="54" rx="28" ry="23" fill="#ffffff" stroke="#365470" stroke-width="3"/>
-          <ellipse cx="38" cy="54" rx="4.2" ry="4.8" fill="#0ea5e9" stroke="#2c4a66" stroke-width="1.6"/>
-          <ellipse cx="62" cy="54" rx="4.2" ry="4.8" fill="#0ea5e9" stroke="#2c4a66" stroke-width="1.6"/>
-          <circle cx="36.8" cy="52.2" r="1.7" fill="#ffffff"/>
-          <circle cx="60.8" cy="52.2" r="1.7" fill="#ffffff"/>
-          <ellipse cx="31" cy="61" rx="5.2" ry="3" fill="#fbcfe8"/>
-          <ellipse cx="69" cy="61" rx="5.2" ry="3" fill="#fbcfe8"/>
-          <path d="M44 59 Q47 64 50 60 Q53 64 56 59" fill="none" stroke="#365470" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M82 28 L84 33 L89 35 L84 37 L82 42 L80 37 L75 35 L80 33 Z" fill="#fde047" stroke="#365470" stroke-width="1.3"/>
-        </svg>`
+        img: "./icons/char-cinna.png?v=7",
+        svg: mkAvatarImg("./icons/char-cinna.png?v=7", "大耳狗")
       },
       {
         id: "shin", name: "蠟筆小新", shortName: "小新", subtitle: "濃眉動感小頑童",
         color: "#ea580c", beacon: "#fb923c", bg: "#ffedd5",
         activeBg: "linear-gradient(135deg, #ffe0b5 0%, #fdb674 100%)", activeBorder: "#c2410c",
         quote: "動感光波～出發去吃遍台灣美食！",
-        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M27 78 C29 68 71 68 73 78 L75 90 L25 90 Z" fill="#ef4444" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="30" y="85" width="40" height="7" rx="3" fill="#facc15" stroke="#4a3548" stroke-width="2.2"/>
-          <circle cx="22" cy="52" r="7" fill="#ffd9b3" stroke="#4a3548" stroke-width="2.8"/>
-          <path d="M26 44 C26 24 40 18 55 20 C70 22 77 33 77 45 C86 48 87 63 77 70 C68 77 40 78 30 71 C22 65 24 53 26 44 Z" fill="#ffd9b3" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M26 42 C26 23 41 17 56 19 C70 21 76 31 76 40 C66 31 44 30 26 42 Z" fill="#2d2633" stroke="#2d2633" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M34 38 Q42 32 49 38" fill="none" stroke="#2d2633" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M55 38 Q63 32 70 38" fill="none" stroke="#2d2633" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="42" cy="49" r="5.4" fill="#ffffff" stroke="#2d2633" stroke-width="2.4"/>
-          <circle cx="62" cy="49" r="5.4" fill="#ffffff" stroke="#2d2633" stroke-width="2.4"/>
-          <circle cx="43" cy="49" r="2.8" fill="#2d2633"/>
-          <circle cx="63" cy="49" r="2.8" fill="#2d2633"/>
-          <circle cx="44" cy="47.8" r="1" fill="#ffffff"/>
-          <circle cx="64" cy="47.8" r="1" fill="#ffffff"/>
-          <ellipse cx="35" cy="59" rx="4.8" ry="2.8" fill="#fb7185" opacity="0.68"/>
-          <ellipse cx="73" cy="59" rx="4.8" ry="2.8" fill="#fb7185" opacity="0.68"/>
-          <ellipse cx="55" cy="64" rx="6.5" ry="5" fill="#fb7185" stroke="#4a3548" stroke-width="2.4"/>
-        </svg>`
+        img: "./icons/char-shin.png?v=7",
+        svg: mkAvatarImg("./icons/char-shin.png?v=7", "蠟筆小新")
       }
     ];
 
@@ -1609,17 +1532,16 @@
         colorRing.setAttribute("stroke-width", "3.6");
         inner.appendChild(colorRing);
 
-        // Large Crisp Character SVG (50x50)
-        const temp = document.createElement("div");
-        temp.innerHTML = ch.svg.trim();
-        const nestedSvg = temp.querySelector("svg");
-        if (nestedSvg) {
-          nestedSvg.setAttribute("x", "-25");
-          nestedSvg.setAttribute("y", "-26");
-          nestedSvg.setAttribute("width", "50");
-          nestedSvg.setAttribute("height", "50");
-          inner.appendChild(nestedSvg);
-        }
+        // Large Crisp Authentic Character Sticker Portrait (56x56!)
+        const imgEl = document.createElementNS(ns, "image");
+        imgEl.setAttribute("href", ch.img);
+        imgEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", ch.img);
+        imgEl.setAttribute("x", "-28");
+        imgEl.setAttribute("y", "-29");
+        imgEl.setAttribute("width", "56");
+        imgEl.setAttribute("height", "56");
+        imgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        inner.appendChild(imgEl);
 
         // Bold High-Contrast Name Pill Underneath
         const tag = document.createElementNS(ns, "rect");
