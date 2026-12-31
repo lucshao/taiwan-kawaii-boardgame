@@ -403,20 +403,34 @@
           <div class="text-xs font-black text-[#477998] mb-2 flex items-center gap-1.5">
             <span>🎮</span> 第二步：選擇玩法
           </div>
-          <div class="grid grid-cols-2 gap-2 mb-2" id="modeBtns">
+          <div class="grid grid-cols-3 gap-1.5 mb-2.5" id="modeBtns">
             <button type="button" data-mode="classic" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs sm:text-sm text-[#4a3548]">🎲 經典競速</div>
-              <div class="text-[11px] text-[#765b73] mt-0.5">運氣卡＋升退站</div>
+              <div class="font-black text-xs text-[#4a3548]">🎲 經典競速</div>
+              <div class="text-[10px] text-[#765b73] mt-0.5">運氣卡＋升退站</div>
+            </button>
+            <button type="button" data-mode="gourmet" class="kawaii-pill p-2 text-left bg-white">
+              <div class="font-black text-xs text-[#4a3548]">🍱 美食王</div>
+              <div class="text-[10px] text-[#765b73] mt-0.5">集名產拼高分</div>
             </button>
             <button type="button" data-mode="adventure" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs sm:text-sm text-[#4a3548]">💰 旅費模式</div>
-              <div class="text-[11px] text-[#765b73] mt-0.5">高鐵券＆保護傘</div>
+              <div class="font-black text-xs text-[#4a3548]">💰 旅費模式</div>
+              <div class="text-[10px] text-[#765b73] mt-0.5">高鐵券＆保護傘</div>
             </button>
           </div>
-          <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#5a4358] cursor-pointer">
-            <input type="checkbox" id="exactFinishToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
-            <span>須剛好點數停在森林之星才獲勝</span>
-          </label>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
+              <input type="checkbox" id="rpsDuelToggle" checked class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+              <span>✊ 同格猜拳</span>
+            </label>
+            <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
+              <input type="checkbox" id="rescueToggle" checked class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+              <span>🚄 落後救援</span>
+            </label>
+            <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
+              <input type="checkbox" id="exactFinishToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+              <span>須剛好停在森林之星</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -632,6 +646,12 @@
         <p id="eventIntroText" class="text-xs sm:text-sm font-bold text-[#3b4a59] leading-relaxed"></p>
       </div>
 
+      <!-- Gourmet Mode Food Stamp Box -->
+      <div id="eventFoodBox" class="hidden flex items-center justify-center gap-2 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fef3c7] border-2 border-[#d97706] rounded-2xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-black text-[#78350f]">
+        <span id="eventFoodIcon" class="text-2xl">🍱</span>
+        <span id="eventFoodText"></span>
+      </div>
+
       <p id="eventBody" class="text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3 leading-relaxed mb-3"></p>
       <div id="eventEffectBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] mb-4"></div>
       <div id="eventActions" class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
@@ -645,11 +665,69 @@
     </div>
   </div>
 
+  <!-- ==================== SAME-TILE ROCK-PAPER-SCISSORS DUEL MODAL ==================== -->
+  <div id="rpsModal" class="hidden fixed inset-0 z-55 bg-[#241530]/60 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 55;">
+    <div class="kawaii-card w-full max-w-md p-5 sm:p-6 text-center anim-pop relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-gradient-to-r from-[#fde047] to-[#fb923c] border-2 border-[#4a3548] text-xs font-black text-[#4a3548] mb-2">
+        ✊ 同格相遇！剪刀石頭布對決！
+      </div>
+      <div id="rpsPlaceLabel" class="text-xs font-extrabold text-[#db2777] mb-3"></div>
+
+      <!-- Two Contenders -->
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-3">
+        <div id="rpsCardA" class="rounded-2xl border-2 border-[#4a3548] p-2.5 bg-[#fff7fb] flex flex-col items-center transition-all">
+          <div id="rpsAvatarA" class="w-14 h-14"></div>
+          <div id="rpsNameA" class="font-black text-xs sm:text-sm text-[#4a3548] mt-1 truncate max-w-full"></div>
+          <div id="rpsHandA" class="mt-1.5 w-14 h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-3xl shadow-sm">❓</div>
+        </div>
+        <div class="font-black text-xl text-[#f43f5e] px-1">VS</div>
+        <div id="rpsCardB" class="rounded-2xl border-2 border-[#4a3548] p-2.5 bg-[#f4fbff] flex flex-col items-center transition-all">
+          <div id="rpsAvatarB" class="w-14 h-14"></div>
+          <div id="rpsNameB" class="font-black text-xs sm:text-sm text-[#4a3548] mt-1 truncate max-w-full"></div>
+          <div id="rpsHandB" class="mt-1.5 w-14 h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-3xl shadow-sm">❓</div>
+        </div>
+      </div>
+
+      <div id="rpsPrompt" class="text-sm font-black text-[#4a3548] bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 mb-3"></div>
+
+      <!-- Choice Buttons -->
+      <div id="rpsChoicesWrap">
+        <div class="grid grid-cols-3 gap-2.5 mb-2.5">
+          <button type="button" data-rps="rock" class="kawaii-pill py-3 bg-white hover:bg-pink-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-3xl leading-none">✊</span>
+            <span class="text-xs font-black text-[#4a3548] mt-1">石頭</span>
+          </button>
+          <button type="button" data-rps="scissors" class="kawaii-pill py-3 bg-white hover:bg-amber-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-3xl leading-none">✌️</span>
+            <span class="text-xs font-black text-[#4a3548] mt-1">剪刀</span>
+          </button>
+          <button type="button" data-rps="paper" class="kawaii-pill py-3 bg-white hover:bg-sky-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-3xl leading-none">🖐️</span>
+            <span class="text-xs font-black text-[#4a3548] mt-1">布</span>
+          </button>
+        </div>
+        <button type="button" id="btnRpsRandom" class="text-xs font-black text-[#765b73] underline decoration-dotted hover:text-[#db2777]">
+          🎲 幫我隨機秘密出拳
+        </button>
+      </div>
+
+      <!-- Result Banner + Continue -->
+      <div id="rpsResultWrap" class="hidden">
+        <div id="rpsResultBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] bg-green-200 text-[#14532d] mb-3"></div>
+        <div>
+          <button id="btnRpsContinue" type="button" class="kawaii-btn px-8 py-2.5 text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
+            🚀 勝者前進 1 步！
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== VICTORY MODAL ==================== -->
   <div id="victoryModal" class="hidden fixed inset-0 z-60 backdrop-blur-[3px] flex items-center justify-center p-4" style="background: rgba(18, 12, 36, 0.72);">
     <div class="kawaii-card w-full max-w-lg p-6 text-center anim-pop relative overflow-hidden">
       <div class="mb-3">
-        <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548]">
+        <span id="victoryTopBadge" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548]">
           🏆 環島一周・凱旋回到森林之星！
         </span>
       </div>
@@ -661,7 +739,7 @@
       <p id="winnerQuote" class="text-sm font-bold text-[#db2777] mt-1 mb-4"></p>
 
       <div class="bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3.5 mb-5 text-left">
-        <div class="text-xs font-black text-[#765b73] mb-2">🎖️ 環島旅遊護照總結算</div>
+        <div id="victoryRankingTitle" class="text-xs font-black text-[#765b73] mb-2">🎖️ 環島旅遊護照總結算</div>
         <div id="victoryRankings" class="flex flex-col gap-2"></div>
       </div>
 
@@ -686,21 +764,26 @@
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標與操作</div>
-          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先環島一周回到森林之星就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
+          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先回到森林之星就是冠軍！</strong>
         </div>
-        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件（經典競速）</div>
+        <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（新增玩法！）</div>
+          每個縣市都藏著一道經典台灣名產（豆花、火雞肉飯、肉圓、珍奶、小籠包、麻糬…），走到新景點就自動收集美食得分！當首位旅人回到森林之星時獲得 <strong>完賽加分 +5 分</strong>，最後由<strong>美食總分最高</strong>的玩家勇奪環島美食王！
+        </div>
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🍀 <strong>運氣卡（5 站）</strong>：安平古堡、北港朝天宮、台中歌劇院、石門水庫、太魯閣，抽出趣味旅遊理由讓你前進、倒退或再擲一次！</li>
-            <li>🚀 <strong>+1 / +2 升站</strong>：阿里山（+2）、三仙台（+1），順風前進！</li>
-            <li>🌀 <strong>-2 / -3 退站</strong>：龍騰斷橋（-2）、鵝鑾鼻燈塔（-3），遇到小插曲倒退！</li>
-            <li>⭐ <strong>再擲一次</strong>：日月潭、101大樓，獲得額外一次擲骰機會！</li>
-            <li>♨️ <strong>休 1 回</strong>：八卦山大佛、龜山島，流連忘返休息 1 回合！</li>
+            <li>✊ <strong>同格猜拳對決</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
+            <li>🚄 <strong>落後高鐵救援</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>，隨時有機會翻盤！</li>
           </ul>
         </div>
-        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">💰 旅費模式（進階可選）</div>
-          可在首頁切換為旅費模式：開局每人領 <strong>1000💰</strong>，擲骰前可花 <strong>400💰 買高鐵+2 步</strong>，踩到倒退事件時可花 <strong>300💰 撐保護傘免後退</strong>！
+        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件</div>
+          <ul class="space-y-1 list-none pl-0">
+            <li>🍀 <strong>縣市專屬運氣卡（5 站）</strong>：安平古堡、北港朝天宮、台中歌劇院、石門水庫、太魯閣，各藏 4 張爆笑在地運氣卡！</li>
+            <li>🚀 <strong>+1 / +2 升站</strong>：阿里山（+2）、三仙台（+1）｜🌀 <strong>-2 / -3 退站</strong>：龍騰斷橋（-2）、鵝鑾鼻燈塔（-3）</li>
+            <li>⭐ <strong>再擲一次</strong>：日月潭、101大樓｜♨️ <strong>休 1 回</strong>：八卦山大佛、龜山島</li>
+          </ul>
         </div>
       </div>
       <div class="text-center mt-4">
@@ -953,51 +1036,67 @@
     // =========================================================================
     const STATIONS = [
       { id: 0,  countyId: "E", county: "高雄市", fill: "#ff9aa2", landmark: "森林之星",     svgKey: "foreststar", ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
+        food: "橋頭肉包＆珍奶", foodIcon: "🥟", foodPts: 2,
         intro: "森林之星是高雄市橋頭區獨具一格的地標，也被公認為恩佐跟加佑這兩隻小豬仔最溫暖的豬窩！",
         desc: "從最溫暖的森林之星起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
       { id: 1,  countyId: "D", county: "台南市", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
+        food: "安平豆花布丁", foodIcon: "🍮", foodPts: 2,
         intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
         desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
       { id: 2,  countyId: "Q", county: "嘉義縣", fill: "#a3d977", landmark: "阿里山",       svgKey: "alishan",    ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
+        food: "嘉義火雞肉飯", foodIcon: "🍗", foodPts: 3,
         intro: "享譽國際的高山森林勝地，以「日出、雲海、晚霞、森林、高山小火車」五奇聞名。春天滿山粉紅櫻花綻放，搭著紅色小火車穿梭神木間超夢幻！",
         desc: "在阿里山迎著曙光搭小火車穿越雲海，順風加速前進 2 步！" },
       { id: 3,  countyId: "P", county: "雲林縣", fill: "#c792ea", landmark: "北港朝天宮",   svgKey: "beigang",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
+        food: "北港鴨肉飯", foodIcon: "🦆", foodPts: 2,
         intro: "建於清康熙年間的國定古蹟，是台灣歷史最悠久的媽祖信仰中心之一。華麗剪黏屋脊、精雕木構與熱鬧老街美食，洋溢滿滿在地人情味！",
         desc: "在北港朝天宮虔誠祈福求好運，抽一張「環島運氣卡」！" },
       { id: 4,  countyId: "N", county: "彰化縣", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",      ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
+        food: "彰化脆皮肉圓", foodIcon: "🍘", foodPts: 3,
         intro: "高約 22 公尺的莊嚴黑色釋迦牟尼大佛坐落山頭，是台灣最具代表性的宗教名勝之一。從佛前廣場能遠眺廣闊平原與金色夕陽！",
         desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
       { id: 5,  countyId: "M", county: "南投縣", fill: "#6ee7b7", landmark: "日月潭",       svgKey: "sunmoon",    ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
+        food: "阿婆香菇茶葉蛋", foodIcon: "🥚", foodPts: 2,
         intro: "台灣面積最大的天然高山湖泊，以拉魯島為界，北半湖形如日輪、南半湖狀似月鉤。群山環抱碧綠湖水，搭船遊湖與環湖單車道都美如仙境！",
         desc: "漫遊如詩如畫的日月潭超好運，獲得「再擲一次」機會！" },
       { id: 6,  countyId: "B", county: "台中市", fill: "#7dd3fc", landmark: "台中歌劇院",   svgKey: "opera",      ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
+        food: "台中珍珠奶茶", foodIcon: "🧋", foodPts: 3,
         intro: "由建築大師伊東豊雄設計的世界級藝術殿堂，整座建築以流暢有機的無樑柱「曲牆」與「壺中居」美聲涵洞聞名，被譽為世界九大新地標！",
         desc: "在夢幻曲牆建築台中歌劇院欣賞演出試手氣，抽一張「環島運氣卡」！" },
       { id: 7,  countyId: "K", county: "苗栗縣", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng",   ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
+        food: "大湖甜滋滋草莓", foodIcon: "🍓", foodPts: 3,
         intro: "又稱魚藤坪斷橋，由紅磚與糯米灰漿精工砌成，曾被譽為台灣鐵路藝術極品。歷經地震後長滿青翠樹根的紅磚拱橋依然壯麗迷人！",
         desc: "走到斷橋發現前方沒路啦！只好繞道回頭倒退 2 步！" },
       { id: 8,  countyId: "J", county: "新竹縣", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",     ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
+        food: "內灣野薑花粽", foodIcon: "🍙", foodPts: 2,
         intro: "橫跨清澈油羅溪的雙橋墩大吊橋，全長 147 公尺，走起來微微晃動充滿樂趣。橋旁就是熱鬧山城老街，能品嚐野薑花粽與擂茶！",
         desc: "走過山谷大吊橋吃熱騰騰野薑花粽，輕鬆收集地標戳章！" },
       { id: 9,  countyId: "H", county: "桃園市", fill: "#bef264", landmark: "石門水庫",     svgKey: "shimen",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
+        food: "石門活魚三吃", foodIcon: "🐟", foodPts: 3,
         intro: "北台灣重要的多功能水庫，擁有氣勢壯觀的溢洪道大壩與碧綠寬闊湖景。四季景色迷人，秋冬滿山楓紅映照湖面，還能品嚐特色活魚料理！",
         desc: "在風景壯闊的石門水庫大壩賞湖試手氣，抽一張「環島運氣卡」！" },
       { id: 10, countyId: "F", county: "新北市", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",     ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
+        food: "萬里鮮甜螃蟹", foodIcon: "🦀", foodPts: 3,
         intro: "歷經數千年海浪與東北季風雕塑而成的奇特蕈狀岩，從側面看宛如優雅高貴的女王頭像，周邊還有燭台石、仙女鞋等大自然鬼斧神工！",
         desc: "在北海岸奇岩女王頭前留影打卡，欣賞大自然的藝術傑作！" },
       { id: 11, countyId: "A", county: "台北市", fill: "#fb7185", landmark: "101大樓",      speechLandmark: "一零一大樓", svgKey: "t101",       ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
+        food: "台北爆汁小籠包", foodIcon: "🥟", foodPts: 4,
         intro: "高達 508 公尺的竹節造型摩天大樓，象徵節節高升，曾蟬聯世界第一高樓。高空觀景台與巨大的金色風阻尼球是全台最閃耀的天際線！",
         desc: "登上全台最高地標好運加倍！獲得「再擲一次」機會！" },
       { id: 12, countyId: "G", county: "宜蘭縣", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
+        food: "三星香酥蔥油餅", foodIcon: "🥞", foodPts: 2,
         intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
         desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
       { id: 13, countyId: "U", county: "花蓮縣", fill: "#d8b4fe", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
+        food: "花蓮手工麻糬", foodIcon: "🍡", foodPts: 3,
         intro: "世界級的大理石峽谷自然奇景，由立霧溪數百萬年切鑿出高聳陡峭的壯麗斷崖。經典紅金大牌坊、高聳峭壁與碧綠溪水令人嘆為觀止！",
         desc: "穿梭壯麗的太魯閣大理石峽谷，抽一張「環島運氣卡」！" },
       { id: 14, countyId: "V", county: "台東縣", fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
+        food: "台東甜蜜蜜釋迦", foodIcon: "🍈", foodPts: 3,
         intro: "由離岸小島與珊瑚礁海岸構成的東海岸勝景，最醒目的是橫跨碧海、如巨龍般起伏的八拱跨海步橋，更是迎接太平洋第一道曙光的絕佳聖地！",
         desc: "走過三仙台八拱跨海步橋迎向曙光！搶先前進 1 步逼近終點！" },
       { id: 15, countyId: "T", county: "屏東縣", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",    ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
+        food: "屏東愛文芒果冰", foodIcon: "🥭", foodPts: 4,
         intro: "聳立在台灣最南端岬角的純白燈塔，建於 1883 年，因燈光射程極遠而被譽為「東亞之光」。周圍環繞椰林草原與湛藍大海！",
         desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
     ];
@@ -1306,6 +1405,20 @@
         announceRest() {
           return speak("休息一回合", { rate: 1.04, pitch: 1.12, interrupt: false, gapAfter: 280 });
         },
+        announceRescue() {
+          return speak("高鐵救援，免費加兩步！", { rate: 1.06, pitch: 1.18, interrupt: false, gapAfter: 220 });
+        },
+        announceRpsStart(pA, pB) {
+          if (!pA || !pB) return Promise.resolve(false);
+          return speak(`${pA.name}跟${pB.name}相遇，猜拳對決！`, { rate: 1.05, pitch: 1.15, interrupt: false, gapAfter: 240 });
+        },
+        announceRpsTie() {
+          return speak("平手，再猜一次！", { rate: 1.06, pitch: 1.16, interrupt: true, gapAfter: 200 });
+        },
+        announceRpsWin(winner) {
+          if (!winner) return Promise.resolve(false);
+          return speak(`${winner.name}猜拳獲勝，前進 1 步！`, { rate: 1.05, pitch: 1.18, interrupt: true, gapAfter: 260 });
+        },
         announceArrival(st) {
           if (!st) return Promise.resolve(false);
           const place = st.speechLandmark || st.landmark;
@@ -1325,6 +1438,8 @@
       playerCount: 2,
       mode: "classic",
       exactFinish: false,
+      enableRps: true,
+      enableRescue: true,
       setupSlots: [
         { charId: "kuromi", name: "庫洛米",   isAI: false },
         { charId: "kitty",  name: "凱蒂貓",   isAI: false },
@@ -1337,6 +1452,7 @@
       round: 1,
       isBusy: false,
       boostActive: false,
+      rescueActive: false,
       gameOver: false,
       diceRot: { x: -20, y: 26, z: 0 }
     };
@@ -2064,13 +2180,17 @@
       setTimeout(() => { box.innerHTML = ""; }, 700);
     }
 
-    function showFloatingRollBadge(rollVal, bonus) {
+    function showFloatingRollBadge(rollVal, bonus = 0, rescue = 0) {
       const tray = $("diceTray");
       const badge = document.createElement("div");
       badge.className = "roll-result-float px-3 py-0.5 rounded-full bg-amber-300 border-2 border-[#4a3548] font-black text-sm text-[#4a3548] shadow-md";
-      badge.textContent = bonus > 0 ? `🎲${rollVal}+🚄${bonus}=${rollVal + bonus}步!` : `🎲 ${rollVal} 步！`;
+      const total = rollVal + bonus + rescue;
+      if (rescue > 0 && bonus > 0) badge.textContent = `🎲${rollVal}+🚄${bonus + rescue}=${total}步!`;
+      else if (rescue > 0) badge.textContent = `🎲${rollVal}+🚄救援${rescue}=${total}步!`;
+      else if (bonus > 0) badge.textContent = `🎲${rollVal}+🚄${bonus}=${total}步!`;
+      else badge.textContent = `🎲 ${rollVal} 步！`;
       tray.appendChild(badge);
-      setTimeout(() => badge.remove(), 1200);
+      setTimeout(() => badge.remove(), 1350);
     }
 
     function rollDice3D(targetValue) {
@@ -2172,6 +2292,7 @@
         const pct = Math.min(100, Math.round((p.pos / STATIONS.length) * 100));
         const st = p.pos >= STATIONS.length ? STATIONS[0] : STATIONS[p.pos];
         const showInlineBoost = isCurrent && !p.isAI && !state.isBusy && state.mode === "adventure" && (p.coins >= 400 || state.boostActive);
+        const showRescueBadge = isCurrent && state.rescueActive;
 
         const canTapRoll = isCurrent && !p.isAI && !state.isBusy;
         const row = document.createElement("div");
@@ -2213,6 +2334,8 @@
                 <span class="truncate">${p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
               </span>
               <span class="flex items-center gap-1 flex-shrink-0">
+                ${showRescueBadge ? `<span class="px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
+                ${state.mode === "gourmet" ? `<span class="text-amber-900 font-black">🍱${p.foodScore}分</span>` : ""}
                 ${state.mode === "adventure" ? `<span class="text-amber-800">💰${p.coins}</span>` : ""}
                 ${showInlineBoost ? `<button type="button" data-inline-boost="1" title="花400💰本次擲骰+2步" class="px-1.5 py-0.2 rounded-full border-[1.8px] border-[#4a3548] text-[10px] font-black leading-tight active:translate-y-0.5 transition ${state.boostActive ? "bg-green-300 text-[#234328]" : "bg-yellow-200 text-[#4a3548] hover:bg-yellow-300"}">${state.boostActive ? "✅+2" : "🚄+2"}</button>` : ""}
               </span>
@@ -2247,16 +2370,60 @@
       diceBtn.disabled = !canHumanRoll;
       diceBtn.classList.toggle("dice-ready", canHumanRoll);
       diceBtn.style.background = canHumanRoll ? ch.activeBg : "#f8fafc";
-      diceBtn.style.borderColor = canHumanRoll ? ch.activeBorder : "#4a3548";
+      diceBtn.style.borderColor = canHumanRoll ? (state.rescueActive ? "#10b981" : ch.activeBorder) : "#4a3548";
+      const extraLabel = (state.rescueActive ? "🚄救援+2" : "") + (state.boostActive ? "🚄券+2" : "");
       diceBtn.title = canHumanRoll
-        ? (state.boostActive ? `${p.name} 點擊擲骰（🚄+2步）` : `${p.name} 點擊擲骰！`)
+        ? (extraLabel ? `${p.name} 點擊擲骰（${extraLabel}）` : `${p.name} 點擊擲骰！`)
         : (state.gameOver ? "環島完成！" : "移動中...");
     }
 
     // =========================================================================
-    // 12. EVENT & LANDMARK INTRO POSTCARD MODAL + CORE TURN FLOW
+    // 12. EVENT MODAL, GOURMET COLLECTOR, CATCH-UP RESCUE & SAME-TILE RPS DUEL
     // =========================================================================
-    function showEventModal({ ribbon, ribbonBg, charId, landmarkSvg, bigEmoji, title, subtitle, introTitle, introText, body, badgeText, badgeBg, canShield, isAI, autoCloseAfter }) {
+    function collectFood(player, st) {
+      if (state.mode !== "gourmet" || !player || !st || !st.food) return null;
+      if (!player.foods.includes(st.id)) {
+        player.foods.push(st.id);
+        player.foodScore += st.foodPts;
+        return { isNew: true, icon: st.foodIcon, text: `美食 GET！${st.food}（+${st.foodPts} 分）` };
+      }
+      return { isNew: false, icon: st.foodIcon, text: `回味美食：${st.food}（已收集過囉！）` };
+    }
+
+    let rescueBannerTimer = null;
+    function showRescueBanner(player) {
+      const prev = document.getElementById("rescueBanner");
+      if (prev) prev.remove();
+      if (rescueBannerTimer) { clearTimeout(rescueBannerTimer); rescueBannerTimer = null; }
+      const banner = document.createElement("div");
+      banner.id = "rescueBanner";
+      banner.className = "pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 px-4 py-1.5 rounded-full border-[3px] border-[#047857] bg-gradient-to-r from-[#a7f3d0] via-[#fef08a] to-[#a7f3d0] font-black text-xs sm:text-sm text-[#14532d] shadow-lg anim-pop";
+      banner.textContent = `🚄 高鐵落後救援！${player.name} 本次擲骰免費 +2 步！`;
+      document.body.appendChild(banner);
+      rescueBannerTimer = setTimeout(() => {
+        banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+        banner.style.opacity = "0";
+        banner.style.transform = "translate(-50%, -10px)";
+        setTimeout(() => banner.remove(), 360);
+      }, 2600);
+    }
+
+    function activateRescueIfNeeded(player) {
+      state.rescueActive = false;
+      if (!state.enableRescue || !player || state.gameOver || player.skipTurns > 0) return null;
+      if (player.pos >= STATIONS.length - 1) return null;
+      const maxPos = Math.max(...state.players.map((p) => p.pos));
+      if (maxPos - player.pos >= 4) {
+        state.rescueActive = true;
+        renderPlayersPanel();
+        updateTurnControls();
+        showRescueBanner(player);
+        return Voice.announceRescue();
+      }
+      return null;
+    }
+
+    function showEventModal({ ribbon, ribbonBg, charId, landmarkSvg, bigEmoji, title, subtitle, introTitle, introText, foodNotice, body, badgeText, badgeBg, canShield, isAI, autoCloseAfter }) {
       const ch = getChar(charId);
       $("eventTopRibbon").textContent = ribbon;
       $("eventTopRibbon").style.background = ribbonBg || "#fce7f3";
@@ -2272,6 +2439,15 @@
         introBox.classList.remove("hidden");
       } else {
         introBox.classList.add("hidden");
+      }
+
+      const foodBox = $("eventFoodBox");
+      if (foodNotice) {
+        $("eventFoodIcon").textContent = foodNotice.icon || "🍱";
+        $("eventFoodText").textContent = foodNotice.text;
+        foodBox.classList.remove("hidden");
+      } else {
+        foodBox.classList.add("hidden");
       }
 
       const bodyEl = $("eventBody");
@@ -2319,6 +2495,186 @@
       });
     }
 
+    const RPS_ICON = { rock: "✊", scissors: "✌️", paper: "🖐️" };
+    const RPS_KEYS = ["rock", "scissors", "paper"];
+
+    function judgeRps(a, b) {
+      if (a === b) return 0;
+      if ((a === "rock" && b === "scissors") || (a === "scissors" && b === "paper") || (a === "paper" && b === "rock")) return 1;
+      return -1;
+    }
+
+    function runRpsDuelModal(pA, pB, st) {
+      return new Promise((resolve) => {
+        const chA = getChar(pA.charId);
+        const chB = getChar(pB.charId);
+        $("rpsPlaceLabel").textContent = `📍 ${st.county}・${st.landmark}`;
+        $("rpsAvatarA").innerHTML = chA.svg;
+        $("rpsNameA").textContent = pA.name;
+        $("rpsAvatarB").innerHTML = chB.svg;
+        $("rpsNameB").textContent = pB.name;
+
+        const cardA = $("rpsCardA");
+        const cardB = $("rpsCardB");
+        const handA = $("rpsHandA");
+        const handB = $("rpsHandB");
+        const promptEl = $("rpsPrompt");
+        const choicesWrap = $("rpsChoicesWrap");
+        const resultWrap = $("rpsResultWrap");
+        const resultBadge = $("rpsResultBadge");
+        const btnContinue = $("btnRpsContinue");
+        const choiceBtns = Array.from(document.querySelectorAll("#rpsChoicesWrap [data-rps]"));
+        const btnRand = $("btnRpsRandom");
+
+        let pickA = null;
+        let pickB = null;
+        let stage = "A"; // "A", "B", "reveal"
+        let finished = false;
+        let aiTimers = [];
+
+        function clearTimers() { aiTimers.forEach((t) => clearTimeout(t)); aiTimers = []; }
+        function randPick() { return RPS_KEYS[Math.floor(Math.random() * 3)]; }
+
+        function resetRound(isTieRematch = false) {
+          pickA = null;
+          pickB = null;
+          stage = "A";
+          handA.textContent = "❓";
+          handB.textContent = "❓";
+          cardA.style.background = chA.activeBg;
+          cardA.style.borderColor = chA.activeBorder;
+          cardB.style.background = "#f4fbff";
+          cardB.style.borderColor = "#4a3548";
+          resultWrap.classList.add("hidden");
+          choicesWrap.classList.remove("hidden");
+          updateStageUI(isTieRematch);
+        }
+
+        function updateStageUI(isTieRematch = false) {
+          if (stage === "A") {
+            cardA.style.background = chA.activeBg;
+            cardA.style.borderColor = chA.activeBorder;
+            cardB.style.background = "#f8fafc";
+            cardB.style.borderColor = "rgba(74,53,72,0.28)";
+            if (pA.isAI) {
+              choicesWrap.classList.add("hidden");
+              promptEl.textContent = `🤖 ${pA.name} 正在秘密出拳...`;
+              aiTimers.push(setTimeout(() => chooseMove(randPick()), 550));
+            } else {
+              choicesWrap.classList.remove("hidden");
+              promptEl.textContent = pB.isAI
+                ? `${isTieRematch ? "🤝 平手再來！" : ""}輪到 ${pA.name} 出拳！`
+                : `${isTieRematch ? "🤝 平手再來！" : ""}輪到 ${pA.name} 秘密出拳！（${pB.name}先閉眼🙈）`;
+            }
+          } else if (stage === "B") {
+            cardA.style.background = "#f8fafc";
+            cardA.style.borderColor = "rgba(74,53,72,0.28)";
+            cardB.style.background = chB.activeBg;
+            cardB.style.borderColor = chB.activeBorder;
+            if (pB.isAI) {
+              choicesWrap.classList.add("hidden");
+              promptEl.textContent = `🤖 ${pB.name} 正在出拳...`;
+              aiTimers.push(setTimeout(() => chooseMove(randPick()), 500));
+            } else {
+              choicesWrap.classList.remove("hidden");
+              promptEl.textContent = `輪到 ${pB.name} 出拳！準備開牌囉！`;
+            }
+          }
+        }
+
+        function chooseMove(move) {
+          if (finished || stage === "reveal") return;
+          Sound.click();
+          if (stage === "A") {
+            pickA = move;
+            handA.textContent = "🎁";
+            stage = "B";
+            updateStageUI(false);
+          } else if (stage === "B") {
+            pickB = move;
+            stage = "reveal";
+            choicesWrap.classList.add("hidden");
+            handA.textContent = RPS_ICON[pickA];
+            handB.textContent = RPS_ICON[pickB];
+            const res = judgeRps(pickA, pickB);
+            if (res === 0) {
+              Sound.rest();
+              promptEl.textContent = "🤝 平手！默契太好啦，再猜一次！";
+              cardA.style.background = "#fef9c3";
+              cardB.style.background = "#fef9c3";
+              const tieSpeech = Voice.announceRpsTie();
+              Promise.race([tieSpeech, sleep(1100)]).then(() => {
+                if (!finished && !state.gameOver) resetRound(true);
+              });
+            } else {
+              const winner = res > 0 ? pA : pB;
+              const winCard = res > 0 ? cardA : cardB;
+              const loseCard = res > 0 ? cardB : cardA;
+              const winCh = getChar(winner.charId);
+              Sound.boost();
+              winCard.style.background = winCh.activeBg;
+              winCard.style.borderColor = winCh.activeBorder;
+              loseCard.style.background = "#f1f5f9";
+              loseCard.style.borderColor = "rgba(74,53,72,0.22)";
+              promptEl.textContent = `🎉 ${winner.name} 猜拳獲勝！！`;
+              resultBadge.textContent = `✨ ${winner.name} 搶先前進 +1 步！`;
+              btnContinue.textContent = `🚀 ${winner.name} 前進 1 步！`;
+              resultWrap.classList.remove("hidden");
+              const winSpeech = Voice.announceRpsWin(winner);
+
+              const finishDuel = () => {
+                if (finished) return;
+                finished = true;
+                clearTimers();
+                $("rpsModal").classList.add("hidden");
+                choiceBtns.forEach((b) => { b.onclick = null; });
+                btnRand.onclick = null;
+                btnContinue.onclick = null;
+                resolve({ winner, winSpeech });
+              };
+              btnContinue.onclick = () => { Sound.click(); finishDuel(); };
+              if (pA.isAI && pB.isAI) {
+                aiTimers.push(setTimeout(finishDuel, 1400));
+              }
+            }
+          }
+        }
+
+        choiceBtns.forEach((btn) => { btn.onclick = () => chooseMove(btn.dataset.rps); });
+        btnRand.onclick = () => chooseMove(randPick());
+
+        $("rpsModal").classList.remove("hidden");
+        resetRound(false);
+      });
+    }
+
+    async function maybeRunRpsDuel(player) {
+      if (!state.enableRps || state.gameOver || !player) return false;
+      if (player.pos <= 0 || player.pos >= STATIONS.length) return false;
+      const opp = state.players.find((o) => o.id !== player.id && o.pos === player.pos);
+      if (!opp) return false;
+
+      const st = STATIONS[player.pos];
+      Sound.chance();
+      Voice.announceRpsStart(player, opp);
+      const { winner, winSpeech } = await runRpsDuelModal(player, opp, st);
+      if (state.gameOver) return true;
+      await winSpeech;
+      if (state.gameOver) return true;
+
+      await movePlayerSteps(winner, 1);
+      renderPlayersPanel();
+      if (winner.pos >= STATIONS.length) {
+        triggerVictory(winner);
+        return true;
+      }
+      const afterSpeech = showSecondaryArrivalIntro(winner);
+      await afterSpeech;
+      if (state.gameOver) return true;
+      await sleep(220);
+      return false;
+    }
+
     function showSecondaryArrivalIntro(player) {
       if (player.pos >= 0 && player.pos < STATIONS.length) {
         const destSt = STATIONS[player.pos];
@@ -2326,7 +2682,12 @@
           player.visited.add(destSt.id);
           player.stamps++;
         }
-        showTilePopover(destSt, `📍 ${player.name} 抵達`);
+        const foodRes = collectFood(player, destSt);
+        renderPlayersPanel();
+        const prefix = foodRes && foodRes.isNew
+          ? `📍 ${player.name} 抵達・${foodRes.icon}${destSt.food}+${destSt.foodPts}分`
+          : `📍 ${player.name} 抵達`;
+        showTilePopover(destSt, prefix);
         return Voice.announceArrival(destSt);
       }
       return Promise.resolve(false);
@@ -2341,6 +2702,7 @@
 
       if (player.skipTurns > 0) {
         player.skipTurns--;
+        state.rescueActive = false;
         Sound.rest();
         const curSt = STATIONS[player.pos % STATIONS.length];
         renderPlayersPanel();
@@ -2372,15 +2734,17 @@
       }
 
       const bonusSteps = state.boostActive ? 2 : 0;
+      const rescueSteps = state.rescueActive ? 2 : 0;
       state.boostActive = false;
+      state.rescueActive = false;
       updateTurnControls();
 
       const rollVal = 1 + Math.floor(Math.random() * 6);
       player.turnsTaken++;
       await rollDice3D(rollVal);
 
-      const totalSteps = rollVal + bonusSteps;
-      showFloatingRollBadge(rollVal, bonusSteps);
+      const totalSteps = rollVal + bonusSteps + rescueSteps;
+      showFloatingRollBadge(rollVal, bonusSteps, rescueSteps);
 
       await sleep(320);
       await movePlayerSteps(player, totalSteps);
@@ -2390,6 +2754,8 @@
 
       const st = STATIONS[player.pos];
       if (!player.visited.has(st.id)) { player.visited.add(st.id); player.stamps++; }
+      const foodNotice = collectFood(player, st);
+      renderPlayersPanel();
       let lastArrivalSpeech = Voice.announceArrival(st);
 
       let extraTurn = false;
@@ -2403,7 +2769,7 @@
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
           subtitle: `${player.name} 抵達第 ${st.id} 站・戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: "",
           badgeText: "📸 觀光打卡完成！", badgeBg: "#bae6fd",
           canShield: false, isAI: player.isAI
@@ -2418,7 +2784,7 @@
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
           subtitle: `${player.name} 抵達第 ${st.id} 站${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: st.desc, badgeText: `✨ 順風前進 +${st.delta} 步！`, badgeBg: "#bbf7d0",
           canShield: false, isAI: player.isAI
         });
@@ -2434,7 +2800,7 @@
           ribbon: "🌀 搞笑退站插曲！", ribbonBg: "#ffe4e6",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・遇到小插曲！`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: st.desc, badgeText: `💨 倒退 ${Math.abs(st.delta)} 步`, badgeBg: "#fecdd3",
           canShield, isAI: player.isAI
         });
@@ -2456,7 +2822,7 @@
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
           subtitle: `${player.name} 抵達第 ${st.id} 站${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: st.desc, badgeText: "🎲 獲得「再擲一次」機會！", badgeBg: "#fde047",
           canShield: false, isAI: player.isAI
         });
@@ -2469,7 +2835,7 @@
           ribbon: "♨️ 太好玩了！", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・流連忘返`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: st.desc, badgeText: "💤 下回合休息 1 次", badgeBg: "#e9d5ff",
           canShield: false, isAI: player.isAI
         });
@@ -2495,7 +2861,7 @@
           charId: card.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: `${card.icon} ${card.title}`,
           subtitle: `${player.name} 在【${st.county}・${st.landmark}】抽中運氣卡！`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: card.text, badgeText: badgeTxt, badgeBg: badgeColor,
           canShield, isAI: player.isAI
         });
@@ -2522,19 +2888,24 @@
         if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
       }
 
-      // Wait until the arrival (county + landmark) speech completely finishes before announcing the next turn!
+      // Wait until the arrival (county + landmark) speech completely finishes!
       await lastArrivalSpeech;
       if (state.gameOver) return;
       await sleep(220);
       if (state.gameOver) return;
+
+      // Same-tile Rock-Paper-Scissors Duel if another player is standing on this station!
+      const duelEndedGame = await maybeRunRpsDuel(player);
+      if (duelEndedGame || state.gameOver) return;
 
       if (extraTurn) {
         state.isBusy = false;
         renderPlayersPanel();
         updateTurnControls();
         const turnSpeech = Voice.announceAgainTurn(player);
+        const rescueSpeech = activateRescueIfNeeded(player);
         if (player.isAI) {
-          turnSpeech.then(() => {
+          Promise.resolve(rescueSpeech || turnSpeech).then(() => {
             if (!state.gameOver && state.players[state.currentIdx] === player) setTimeout(() => executeTurn(), 300);
           });
         }
@@ -2549,6 +2920,7 @@
       const nextPlayer = state.players[state.currentIdx];
       const willRest = Boolean(nextPlayer && nextPlayer.skipTurns > 0 && !state.gameOver);
       state.isBusy = willRest;
+      state.rescueActive = false;
       syncAllTokenPositions(true);
       renderPlayersPanel();
       updateTurnControls();
@@ -2562,10 +2934,13 @@
               executeTurn();
             }
           });
-        } else if (nextPlayer.isAI) {
-          turnSpeech.then(() => {
-            if (!state.gameOver && state.players[state.currentIdx] === nextPlayer) setTimeout(() => executeTurn(), 300);
-          });
+        } else {
+          const rescueSpeech = activateRescueIfNeeded(nextPlayer);
+          if (nextPlayer.isAI) {
+            Promise.resolve(rescueSpeech || turnSpeech).then(() => {
+              if (!state.gameOver && state.players[state.currentIdx] === nextPlayer) setTimeout(() => executeTurn(), 300);
+            });
+          }
         }
       }
     }
@@ -2857,11 +3232,26 @@
       }
     }
 
-    function triggerVictory(winner) {
+    function triggerVictory(finisher) {
       state.gameOver = true;
       state.isBusy = false;
+      state.rescueActive = false;
+      $("rpsModal").classList.add("hidden");
       Sound.win();
-      const winSpeech = Voice.announceVictory(winner);
+
+      const isGourmet = state.mode === "gourmet";
+      if (isGourmet) {
+        collectFood(finisher, STATIONS[0]);
+        finisher.finishBonus = 5;
+        finisher.foodScore += 5;
+      }
+
+      const sorted = isGourmet
+        ? [...state.players].sort((a, b) => (b.foodScore - a.foodScore) || (b.foods.length - a.foods.length) || (b.pos - a.pos))
+        : [...state.players].sort((a, b) => (b.pos - a.pos) || (b.stamps - a.stamps) || (b.coins - a.coins));
+      const champion = isGourmet ? sorted[0] : finisher;
+
+      const winSpeech = Voice.announceVictory(champion);
 
       // Unleash radiant fireworks immediately as soon as "恭喜xxx勝利！" finishes (capped at 1.9s max wait)
       let fireworksStarted = false;
@@ -2872,32 +3262,47 @@
       };
       Promise.race([winSpeech, sleep(1900)]).then(launchShow);
 
-      const ch = getChar(winner.charId);
-      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
+      const ch = getChar(champion.charId);
+      addLog(isGourmet
+        ? `🍱【${finisher.name}】率先回到森林之星 (+5分)，【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
+        : `🏆 恭喜【${champion.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
       renderPlayersPanel();
       updateTurnControls();
 
+      $("victoryTopBadge").textContent = isGourmet
+        ? `🍱 環島美食王結算・${finisher.name}率先回家 (+5分)`
+        : "🏆 環島一周・凱旋回到森林之星！";
+      $("victoryRankingTitle").textContent = isGourmet
+        ? "🍱 環島美食王總積分榜"
+        : "🎖️ 環島旅遊護照總結算";
       $("winnerAvatar").innerHTML = ch.svg;
-      $("winnerName").textContent = `恭喜 ${winner.name} 奪冠！`;
+      $("winnerName").textContent = isGourmet
+        ? `恭喜 ${champion.name} 榮獲美食王！`
+        : `恭喜 ${champion.name} 奪冠！`;
       $("winnerQuote").textContent = `「${ch.quote}」`;
 
-      const sorted = [...state.players].sort((a, b) => (b.pos - a.pos) || (b.stamps - a.stamps) || (b.coins - a.coins));
       const medals = ["🥇", "🥈", "🥉", "🎀"];
       $("victoryRankings").innerHTML = sorted.map((p, i) => {
         const pch = getChar(p.charId);
+        const foodEmojiLine = isGourmet
+          ? (p.foods.length > 0 ? p.foods.map((id) => STATIONS[id]?.foodIcon || "").join("") : "還沒吃到美食")
+          : "";
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border-2 border-[#4a3548]/15">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-lg">${medals[i] || "✨"}</span>
               <div class="w-8 h-8 flex-shrink-0">${pch.svg}</div>
               <div class="min-w-0">
-                <div class="font-black text-sm text-[#4a3548] truncate">${p.name}</div>
-                <div class="text-[11px] font-bold text-[#765b73]">進度 ${p.pos}/${STATIONS.length} • 升站 ${p.boostsHit}次</div>
+                <div class="font-black text-sm text-[#4a3548] truncate">${p.name}${isGourmet && p.finishBonus ? ' <span class="text-[10px] text-amber-600 font-black">🏠回家+5</span>' : ""}</div>
+                ${isGourmet
+                  ? `<div class="text-[11px] font-bold text-[#765b73] truncate">${foodEmojiLine}</div>`
+                  : `<div class="text-[11px] font-bold text-[#765b73]">進度 ${p.pos}/${STATIONS.length} • 升站 ${p.boostsHit}次</div>`}
               </div>
             </div>
             <div class="text-right text-xs font-black text-[#db2777] flex-shrink-0">
-              <div>📮 ${p.stamps} 戳章</div>
-              ${state.mode === "adventure" ? `<div class="text-amber-600">💰 ${p.coins}</div>` : ""}
+              ${isGourmet
+                ? `<div class="text-amber-600 text-sm">🍱 ${p.foodScore} 分</div><div class="text-[10px] text-[#765b73]">收集 ${p.foods.length} 道美食</div>`
+                : `<div>📮 ${p.stamps} 戳章</div>${state.mode === "adventure" ? `<div class="text-amber-600">💰 ${p.coins}</div>` : ""}`}
             </div>
           </div>`;
       }).join("");
@@ -2932,11 +3337,14 @@
     function startGame() {
       stopFireworks();
       Voice.stop();
+      state.enableRps = $("rpsDuelToggle").checked;
+      state.enableRescue = $("rescueToggle").checked;
       state.exactFinish = $("exactFinishToggle").checked;
       state.players = state.setupSlots.slice(0, state.playerCount).map((slot, i) => ({
         id: i, charId: slot.charId, name: slot.name || getChar(slot.charId).name,
         isAI: slot.isAI, pos: 0, coins: state.mode === "adventure" ? 1000 : 0,
-        stamps: 1, visited: new Set([0]), skipTurns: 0, turnsTaken: 0, boostsHit: 0, trapsHit: 0
+        stamps: 1, visited: new Set([0]), foods: [], foodScore: 0, finishBonus: 0,
+        skipTurns: 0, turnsTaken: 0, boostsHit: 0, trapsHit: 0
       }));
       // Randomly pick who starts first!
       state.startIdx = Math.floor(Math.random() * state.players.length);
@@ -2944,10 +3352,12 @@
       state.round = 1;
       state.isBusy = false;
       state.boostActive = false;
+      state.rescueActive = false;
       state.gameOver = false;
 
       $("setupScreen").classList.add("hidden");
       $("victoryModal").classList.add("hidden");
+      $("rpsModal").classList.add("hidden");
       $("gameScreen").classList.remove("hidden");
 
       buildBoardSVG();
@@ -2994,18 +3404,18 @@
     $("btnCloseRulesBottom").addEventListener("click", closeRules);
     $("btnClosePopover").addEventListener("click", () => { Sound.click(); $("tilePopover").classList.add("hidden"); });
     $("btnBackSetup").addEventListener("click", () => {
-      Sound.click(); stopFireworks(); Voice.stop(); state.gameOver = true;
-      $("gameScreen").classList.add("hidden"); $("victoryModal").classList.add("hidden"); $("setupScreen").classList.remove("hidden");
+      Sound.click(); stopFireworks(); Voice.stop(); state.gameOver = true; state.rescueActive = false;
+      $("rpsModal").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("victoryModal").classList.add("hidden"); $("setupScreen").classList.remove("hidden");
       renderSetup();
     });
     $("btnPlayAgainSame").addEventListener("click", () => { Sound.boost(); startGame(); });
     $("btnPlayAgainSetup").addEventListener("click", () => {
-      Sound.click(); stopFireworks(); Voice.stop();
-      $("victoryModal").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("setupScreen").classList.remove("hidden");
+      Sound.click(); stopFireworks(); Voice.stop(); state.rescueActive = false;
+      $("rpsModal").classList.add("hidden"); $("victoryModal").classList.add("hidden"); $("gameScreen").classList.add("hidden"); $("setupScreen").classList.remove("hidden");
       renderSetup();
     });
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && !$("gameScreen").classList.contains("hidden") && $("eventModal").classList.contains("hidden") && $("rulesModal").classList.contains("hidden")) {
+      if (e.code === "Space" && !$("gameScreen").classList.contains("hidden") && $("eventModal").classList.contains("hidden") && $("rulesModal").classList.contains("hidden") && $("rpsModal").classList.contains("hidden")) {
         e.preventDefault();
         if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) executeTurn();
       }
