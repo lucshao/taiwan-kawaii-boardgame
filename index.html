@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>環島大冒險</title>
-  <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從森林之星出發環島一周！" />
+  <meta name="description" content="專為手機與平板雙平台打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從森林之星出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
   <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -28,6 +28,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
+      min-height: 100dvh;
       font-family: "PingFang TC", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Microsoft JhengHei", "Noto Sans TC", ui-rounded, system-ui, sans-serif;
       color: #4a3548;
       background: linear-gradient(165deg, #dff6ff 0%, #c8effc 48%, #daf7ee 100%);
@@ -184,6 +185,7 @@
       justify-content: center;
       position: relative;
       pointer-events: none;
+      transform-origin: center;
     }
     .dice-shadow {
       position: absolute;
@@ -276,7 +278,7 @@
       animation: floatUpFade 1.15s ease-out forwards;
     }
 
-    /* ULTRA-MAXIMIZED PORTRAIT SHELL: Taiwan Map takes ~89% height, Single-Row Dock (~9%) at bottom! */
+    /* DUAL-PLATFORM SHELL (Phones + Tablets Portrait & Landscape!) */
     .game-shell {
       display: flex;
       flex-direction: column;
@@ -290,21 +292,11 @@
       overflow: hidden;
     }
 
-    @media (max-height: 620px) {
-      .game-shell {
-        height: auto;
-        max-height: none;
-        overflow: visible;
-      }
-      .board-canvas-card {
-        min-height: 540px;
-      }
-    }
-
     .board-canvas-card {
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
+      min-width: 0;
       background: radial-gradient(circle at 50% 48%, #e4f8ff 0%, #c4effd 58%, #ade1f7 100%);
       border: 3.5px solid #4a3548;
       border-radius: 26px;
@@ -314,6 +306,132 @@
       align-items: center;
       justify-content: center;
       padding: 4px 2px 4px 2px;
+    }
+
+    /* Portrait Phone Optimization (< 640px): maximize map width & keep dock crisp */
+    @media (max-width: 639px) {
+      .game-shell {
+        gap: 5px;
+        padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+      }
+      .board-canvas-card {
+        border-width: 2.5px;
+        border-radius: 18px;
+        padding: 2px 0;
+        box-shadow: 0 4px 0 rgba(74, 53, 72, 0.14), inset 0 0 0 2.5px rgba(255, 255, 255, 0.45);
+      }
+      #portraitDock {
+        border-width: 2.5px;
+        border-radius: 18px;
+        padding: 6px;
+        gap: 6px;
+      }
+      .dice-btn {
+        width: 66px;
+        height: 66px;
+        border-radius: 16px;
+        border-width: 2.5px;
+      }
+      .dice-stage {
+        transform: scale(0.82);
+      }
+    }
+
+    @media (max-width: 379px) {
+      .dice-btn {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+      }
+      .dice-stage {
+        transform: scale(0.74);
+      }
+    }
+
+    /* Tablet / Desktop Landscape: Side-by-side layout so Taiwan map uses 100% height! */
+    @media (min-width: 860px) and (min-aspect-ratio: 11/10) {
+      .game-shell {
+        max-width: 1320px;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 10px;
+        padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      }
+      #portraitDock {
+        width: 288px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 12px;
+        gap: 12px;
+        overflow-y: auto;
+      }
+      #portraitDock .dice-btn {
+        width: 96px;
+        height: 96px;
+        margin: 2px auto 0;
+      }
+      #portraitDock .dice-stage {
+        transform: scale(1.1);
+      }
+      #portraitDock .dock-players-grid {
+        grid-template-columns: 1fr !important;
+        align-content: start;
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 1120px) and (min-aspect-ratio: 11/10) {
+      #portraitDock {
+        width: 316px;
+      }
+    }
+
+    /* Compact Landscape Phone: Side-by-side without vertical scrolling */
+    @media (max-width: 859px) and (max-height: 520px) and (orientation: landscape) {
+      .game-shell {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 6px;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+      }
+      #portraitDock {
+        width: 224px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 6px;
+        gap: 6px;
+        overflow-y: auto;
+      }
+      #portraitDock .dice-btn {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        border-radius: 14px;
+      }
+      #portraitDock .dice-stage {
+        transform: scale(0.76);
+      }
+      #portraitDock .dock-players-grid {
+        grid-template-columns: 1fr !important;
+        align-content: start;
+        gap: 5px;
+      }
+    }
+
+    /* Ultra-short window fallback */
+    @media (max-height: 360px) {
+      .game-shell {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .board-canvas-card {
+        min-height: 340px;
+      }
     }
 
     .map-station {
@@ -360,62 +478,62 @@
 <body>
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- ==================== SETUP SCREEN (Portrait-Optimized) ==================== -->
-  <div id="setupScreen" class="min-h-screen w-full flex items-center justify-center p-3 sm:p-5">
-    <div class="kawaii-card w-full max-w-2xl p-5 sm:p-6 relative overflow-hidden">
+  <!-- ==================== SETUP SCREEN (Phone & Tablet Responsive) ==================== -->
+  <div id="setupScreen" class="min-h-[100dvh] w-full flex items-center justify-center px-2.5 py-3 sm:p-5" style="padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom));">
+    <div class="kawaii-card w-full max-w-2xl p-3.5 sm:p-6 relative overflow-hidden">
       <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-pink-200/45 blur-xl"></div>
       <div class="pointer-events-none absolute -bottom-14 -left-12 w-48 h-48 rounded-full bg-sky-200/50 blur-xl"></div>
 
       <!-- Title Banner -->
-      <div class="relative text-center mb-4">
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <div></div>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#4a3548]">
+      <div class="relative text-center mb-3 sm:mb-4">
+        <div class="flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-2">
+          <div class="hidden sm:block"></div>
+          <h1 class="text-xl sm:text-3xl font-black tracking-wide text-[#4a3548]">
             環島大冒險
           </h1>
           <div class="flex justify-end">
-            <button id="btnShowRulesFromSetup" type="button" class="kawaii-btn bg-white text-[#4a3548] px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+            <button id="btnShowRulesFromSetup" type="button" class="kawaii-btn bg-white text-[#4a3548] px-2.5 sm:px-4 py-1 sm:py-1.5 text-xs sm:text-sm whitespace-nowrap">
               📖 玩法說明
             </button>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1.5">
+        <p class="text-[11px] sm:text-sm text-[#765b73] font-bold mt-1.5 leading-snug">
           從森林之星出發・走遍全台16個縣市地標，最快回到起點奪冠！
         </p>
       </div>
 
       <!-- Step 1: Player Count & Mode -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 relative">
-        <div class="bg-[#fff7fb] border-2 border-[#4a3548]/20 rounded-2xl p-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-3 sm:mb-4 relative">
+        <div class="bg-[#fff7fb] border-2 border-[#4a3548]/20 rounded-2xl p-3 sm:p-3.5">
           <div class="text-xs font-black text-[#8a5d84] mb-2 flex items-center gap-1.5">
             <span>👥</span> 第一步：選擇遊玩人數
           </div>
           <div class="grid grid-cols-3 gap-2" id="playerCountBtns">
-            <button type="button" data-count="2" class="kawaii-pill py-2 font-black text-base bg-white hover:bg-pink-50">2 人</button>
-            <button type="button" data-count="3" class="kawaii-pill py-2 font-black text-base bg-white hover:bg-pink-50">3 人</button>
-            <button type="button" data-count="4" class="kawaii-pill py-2 font-black text-base bg-white hover:bg-pink-50">4 人</button>
+            <button type="button" data-count="2" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">2 人</button>
+            <button type="button" data-count="3" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">3 人</button>
+            <button type="button" data-count="4" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">4 人</button>
           </div>
           <p class="text-[11px] text-[#7c6279] mt-2 font-bold">
             💡 可點擊「真人 / 電腦」切換 AI 陪玩！
           </p>
         </div>
 
-        <div class="bg-[#f4fbff] border-2 border-[#4a3548]/20 rounded-2xl p-3.5">
+        <div class="bg-[#f4fbff] border-2 border-[#4a3548]/20 rounded-2xl p-3 sm:p-3.5">
           <div class="text-xs font-black text-[#477998] mb-2 flex items-center gap-1.5">
             <span>🎮</span> 第二步：選擇玩法
           </div>
           <div class="grid grid-cols-3 gap-1.5 mb-2.5" id="modeBtns">
-            <button type="button" data-mode="classic" class="kawaii-pill px-1.5 py-2 text-center bg-white">
-              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">🎲 經典競速</div>
-              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">運氣卡＋升退站</div>
+            <button type="button" data-mode="classic" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
+              <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">🎲 經典競速</div>
+              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">運氣卡＋升退站</div>
             </button>
-            <button type="button" data-mode="gourmet" class="kawaii-pill px-1.5 py-2 text-center bg-white">
-              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
-              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">集名產拼高分</div>
+            <button type="button" data-mode="gourmet" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
+              <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
+              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">集名產拼高分</div>
             </button>
-            <button type="button" data-mode="adventure" class="kawaii-pill px-1.5 py-2 text-center bg-white">
-              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">💰 旅費模式</div>
-              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">高鐵券＆保護傘</div>
+            <button type="button" data-mode="adventure" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
+              <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">💰 旅費模式</div>
+              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">高鐵券＆保護傘</div>
             </button>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -436,39 +554,39 @@
       </div>
 
       <!-- Step 2: 4 Beloved Characters -->
-      <div class="mb-5 relative">
-        <div class="text-xs font-black text-[#765b73] mb-2 flex items-center justify-between">
+      <div class="mb-4 sm:mb-5 relative">
+        <div class="text-[11px] sm:text-xs font-black text-[#765b73] mb-2 flex flex-wrap items-center justify-between gap-1">
           <span>🎀 第三步：挑選角色與暱稱</span>
           <span class="text-[#db2777]">庫洛米・凱蒂貓・大耳狗・蠟筆小新</span>
         </div>
-        <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5"></div>
       </div>
 
       <!-- Start CTA -->
       <div class="flex flex-wrap items-center justify-center gap-3 relative">
-        <button id="btnStartGame" type="button" class="kawaii-btn bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-9 py-3 text-lg">
+        <button id="btnStartGame" type="button" class="kawaii-btn w-full sm:w-auto bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-6 sm:px-9 py-2.5 sm:py-3 text-base sm:text-lg">
           🚀 從森林之星出發去環島！
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MAIN PORTRAIT GAME SCREEN ==================== -->
+  <!-- ==================== MAIN GAME SCREEN (Phone & Tablet Dual-Platform) ==================== -->
   <div id="gameScreen" class="hidden w-full">
     <div class="game-shell">
-      <!-- TOP HERO (~82% HEIGHT): GIANT COLORED TAIWAN MAP & ENLARGED LANDMARKS -->
+      <!-- HERO BOARD: GIANT COLORED TAIWAN MAP & ENLARGED LANDMARKS -->
       <div class="board-canvas-card" id="boardCard">
         <!-- Ultra-slim Top Corner Floating Controls -->
-        <div class="absolute top-2 left-2.5 right-2.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
-          <div class="pointer-events-auto flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border-2 border-[#4a3548] rounded-full px-3 py-0.5 shadow-sm">
-            <span class="text-sm">🏝️</span>
-            <span class="font-black text-xs text-[#4a3548]">環島大冒險</span>
-            <span id="roundCounter" class="text-[11px] font-extrabold px-2 py-0.2 rounded-full bg-sky-100 text-sky-800 border border-sky-300">第 1 回合</span>
+        <div class="absolute top-1.5 sm:top-2 left-1.5 sm:left-2.5 right-1.5 sm:right-2.5 z-20 flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
+          <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-white/90 backdrop-blur-sm border-2 border-[#4a3548] rounded-full px-2 sm:px-3 py-0.5 shadow-sm">
+            <span class="text-xs sm:text-sm">🏝️</span>
+            <span class="font-black text-[11px] sm:text-xs text-[#4a3548]">環島大冒險</span>
+            <span id="roundCounter" class="text-[10px] sm:text-[11px] font-extrabold px-1.5 sm:px-2 py-0.2 rounded-full bg-sky-100 text-sky-800 border border-sky-300">第 1 回合</span>
           </div>
-          <div class="pointer-events-auto flex items-center gap-1.5">
-            <button id="btnSound" type="button" title="開關音效" class="w-8 h-8 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-sm shadow-sm hover:bg-amber-50 active:translate-y-0.5 transition">🔊</button>
-            <button id="btnRules" type="button" title="玩法說明" class="w-8 h-8 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-sm shadow-sm hover:bg-sky-50 active:translate-y-0.5 transition">📖</button>
-            <button id="btnBackSetup" type="button" title="重新選角" class="h-8 px-2.5 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-xs font-extrabold shadow-sm hover:bg-pink-50 active:translate-y-0.5 transition">🔄 重選</button>
+          <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5">
+            <button id="btnSound" type="button" title="開關音效" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-xs sm:text-sm shadow-sm hover:bg-amber-50 active:translate-y-0.5 transition">🔊</button>
+            <button id="btnRules" type="button" title="玩法說明" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-xs sm:text-sm shadow-sm hover:bg-sky-50 active:translate-y-0.5 transition">📖</button>
+            <button id="btnBackSetup" type="button" title="重新選角" class="h-7 sm:h-8 px-2 sm:px-2.5 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-[11px] sm:text-xs font-extrabold shadow-sm hover:bg-pink-50 active:translate-y-0.5 transition">🔄 重選</button>
           </div>
         </div>
 
@@ -554,16 +672,16 @@
         </svg>
 
         <!-- Landmark Info Popover (on tap) -->
-        <div id="tilePopover" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 kawaii-card px-4 py-3 max-w-sm w-[92%] anim-pop">
+        <div id="tilePopover" class="hidden absolute bottom-2.5 sm:bottom-3 inset-x-2.5 sm:inset-x-0 mx-auto z-30 kawaii-card px-3 py-2.5 sm:px-4 sm:py-3 max-w-sm anim-pop">
           <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div id="popLandmarkSvg" class="w-12 h-12 flex-shrink-0"></div>
-              <div>
-                <div id="popTileHeader" class="font-black text-base text-[#4a3548]"></div>
-                <div id="popTileEffect" class="text-xs font-extrabold text-[#db2777] mt-0.5"></div>
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+              <div id="popLandmarkSvg" class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0"></div>
+              <div class="min-w-0 flex-1">
+                <div id="popTileHeader" class="font-black text-sm sm:text-base text-[#4a3548] leading-snug break-words"></div>
+                <div id="popTileEffect" class="text-[11px] sm:text-xs font-extrabold text-[#db2777] mt-0.5"></div>
               </div>
             </div>
-            <button id="btnClosePopover" type="button" class="w-7 h-7 rounded-full bg-pink-100 text-[#4a3548] font-black text-xs flex items-center justify-center">✕</button>
+            <button id="btnClosePopover" type="button" class="w-7 h-7 rounded-full bg-pink-100 text-[#4a3548] font-black text-xs flex items-center justify-center flex-shrink-0">✕</button>
           </div>
           <p id="popTileDesc" class="text-xs sm:text-sm text-[#644c62] font-bold mt-2 leading-relaxed"></p>
         </div>
@@ -620,43 +738,43 @@
         </button>
 
         <!-- Players Listed Right Next to the Dice (Active Player Highlighted with Colored Background) -->
-        <div id="playersPanel" class="flex-1 min-w-0 grid gap-2 items-stretch"></div>
+        <div id="playersPanel" class="dock-players-grid flex-1 min-w-0 grid gap-1.5 sm:gap-2 items-stretch"></div>
       </div>
     </div>
   </div>
 
   <!-- ==================== EVENT & LANDMARK INTRO POSTCARD MODAL ==================== -->
-  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#2d1e2b]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div id="eventCardBox" class="kawaii-card w-full max-w-md p-5 sm:p-6 text-center anim-pop relative overflow-hidden">
-      <div id="eventTopRibbon" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border-2 border-[#4a3548] text-xs font-black mb-3">
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#2d1e2b]/45 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
+    <div id="eventCardBox" class="kawaii-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-4 sm:p-6 text-center anim-pop relative">
+      <div id="eventTopRibbon" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full border-2 border-[#4a3548] text-[11px] sm:text-xs font-black mb-2.5 sm:mb-3">
         <span>📍 抵達知名景點</span>
       </div>
-      <div class="flex items-center justify-center gap-4 mb-2">
-        <div id="eventCharSvg" class="w-16 h-16"></div>
-        <div id="eventLandmarkBox" class="w-16 h-16 flex items-center justify-center"></div>
+      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-2">
+        <div id="eventCharSvg" class="w-14 h-14 sm:w-16 sm:h-16"></div>
+        <div id="eventLandmarkBox" class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center"></div>
       </div>
-      <h2 id="eventTitle" class="text-xl sm:text-2xl font-black text-[#4a3548] mb-1"></h2>
-      <div id="eventSubtitle" class="text-xs font-extrabold text-[#db2777] mb-3"></div>
+      <h2 id="eventTitle" class="text-lg sm:text-2xl font-black text-[#4a3548] mb-1"></h2>
+      <div id="eventSubtitle" class="text-[11px] sm:text-xs font-extrabold text-[#db2777] mb-2.5 sm:mb-3"></div>
 
       <!-- Attraction Introduction Box (always shown upon arriving at any landmark!) -->
-      <div id="eventIntroBox" class="hidden text-left bg-[#f0f9ff] border-2 border-[#7dd3fc] rounded-2xl px-3.5 py-2.5 mb-3">
+      <div id="eventIntroBox" class="hidden text-left bg-[#f0f9ff] border-2 border-[#7dd3fc] rounded-2xl px-3 sm:px-3.5 py-2 sm:py-2.5 mb-2.5 sm:mb-3">
         <div id="eventIntroLabel" class="text-[11px] font-black text-[#0369a1] mb-1 flex items-center gap-1">📍 景點簡介</div>
         <p id="eventIntroText" class="text-xs sm:text-sm font-bold text-[#3b4a59] leading-relaxed"></p>
       </div>
 
       <!-- Gourmet Mode Food Stamp Box -->
-      <div id="eventFoodBox" class="hidden flex items-center justify-center gap-2 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fef3c7] border-2 border-[#d97706] rounded-2xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-black text-[#78350f]">
-        <span id="eventFoodIcon" class="text-2xl">🍱</span>
+      <div id="eventFoodBox" class="hidden flex items-center justify-center gap-2 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fef3c7] border-2 border-[#d97706] rounded-2xl px-3 sm:px-3.5 py-2 mb-2.5 sm:mb-3 text-xs sm:text-sm font-black text-[#78350f]">
+        <span id="eventFoodIcon" class="text-xl sm:text-2xl">🍱</span>
         <span id="eventFoodText"></span>
       </div>
 
-      <p id="eventBody" class="text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3 leading-relaxed mb-3"></p>
-      <div id="eventEffectBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] mb-4"></div>
-      <div id="eventActions" class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-        <button id="btnEventShield" type="button" class="hidden kawaii-btn w-full sm:w-auto px-5 py-2.5 text-sm bg-gradient-to-b from-[#bae6fd] to-[#38bdf8] text-[#4a3548]">
+      <p id="eventBody" class="text-xs sm:text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-2.5 sm:p-3 leading-relaxed mb-2.5 sm:mb-3"></p>
+      <div id="eventEffectBadge" class="inline-block px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full font-black text-xs sm:text-sm border-2 border-[#4a3548] mb-3 sm:mb-4"></div>
+      <div id="eventActions" class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-2.5">
+        <button id="btnEventShield" type="button" class="hidden kawaii-btn w-full sm:w-auto px-5 py-2 sm:py-2.5 text-xs sm:text-sm bg-gradient-to-b from-[#bae6fd] to-[#38bdf8] text-[#4a3548]">
           ☂️ 花 300💰 用保護傘免後退！
         </button>
-        <button id="btnEventOk" type="button" class="kawaii-btn w-full sm:w-auto px-8 py-2.5 text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
+        <button id="btnEventOk" type="button" class="kawaii-btn w-full sm:w-auto px-7 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
           太棒了！繼續前進
         </button>
       </div>
@@ -664,43 +782,43 @@
   </div>
 
   <!-- ==================== SAME-TILE ROCK-PAPER-SCISSORS DUEL MODAL ==================== -->
-  <div id="rpsModal" class="hidden fixed inset-0 z-55 bg-[#241530]/60 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 55;">
-    <div class="kawaii-card w-full max-w-md p-5 sm:p-6 text-center anim-pop relative overflow-hidden">
-      <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-gradient-to-r from-[#fde047] to-[#fb923c] border-2 border-[#4a3548] text-xs font-black text-[#4a3548] mb-2">
+  <div id="rpsModal" class="hidden fixed inset-0 z-55 bg-[#241530]/60 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4" style="z-index: 55;">
+    <div class="kawaii-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-4 sm:p-6 text-center anim-pop relative">
+      <div class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full bg-gradient-to-r from-[#fde047] to-[#fb923c] border-2 border-[#4a3548] text-[11px] sm:text-xs font-black text-[#4a3548] mb-2">
         ✊ 同格相遇！剪刀石頭布對決！
       </div>
-      <div id="rpsPlaceLabel" class="text-xs font-extrabold text-[#db2777] mb-3"></div>
+      <div id="rpsPlaceLabel" class="text-[11px] sm:text-xs font-extrabold text-[#db2777] mb-2.5 sm:mb-3"></div>
 
       <!-- Two Contenders -->
-      <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-3">
-        <div id="rpsCardA" class="rounded-2xl border-2 border-[#4a3548] p-2.5 bg-[#fff7fb] flex flex-col items-center transition-all">
-          <div id="rpsAvatarA" class="w-14 h-14"></div>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
+        <div id="rpsCardA" class="rounded-2xl border-2 border-[#4a3548] p-2 sm:p-2.5 bg-[#fff7fb] flex flex-col items-center transition-all">
+          <div id="rpsAvatarA" class="w-12 h-12 sm:w-14 sm:h-14"></div>
           <div id="rpsNameA" class="font-black text-xs sm:text-sm text-[#4a3548] mt-1 truncate max-w-full"></div>
-          <div id="rpsHandA" class="mt-1.5 w-14 h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-3xl shadow-sm">❓</div>
+          <div id="rpsHandA" class="mt-1 sm:mt-1.5 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-2xl sm:text-3xl shadow-sm">❓</div>
         </div>
-        <div class="font-black text-xl text-[#f43f5e] px-1">VS</div>
-        <div id="rpsCardB" class="rounded-2xl border-2 border-[#4a3548] p-2.5 bg-[#f4fbff] flex flex-col items-center transition-all">
-          <div id="rpsAvatarB" class="w-14 h-14"></div>
+        <div class="font-black text-lg sm:text-xl text-[#f43f5e] px-0.5 sm:px-1">VS</div>
+        <div id="rpsCardB" class="rounded-2xl border-2 border-[#4a3548] p-2 sm:p-2.5 bg-[#f4fbff] flex flex-col items-center transition-all">
+          <div id="rpsAvatarB" class="w-12 h-12 sm:w-14 sm:h-14"></div>
           <div id="rpsNameB" class="font-black text-xs sm:text-sm text-[#4a3548] mt-1 truncate max-w-full"></div>
-          <div id="rpsHandB" class="mt-1.5 w-14 h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-3xl shadow-sm">❓</div>
+          <div id="rpsHandB" class="mt-1 sm:mt-1.5 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-[#4a3548] flex items-center justify-center text-2xl sm:text-3xl shadow-sm">❓</div>
         </div>
       </div>
 
-      <div id="rpsPrompt" class="text-sm font-black text-[#4a3548] bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 mb-3"></div>
+      <div id="rpsPrompt" class="text-xs sm:text-sm font-black text-[#4a3548] bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 mb-2.5 sm:mb-3"></div>
 
       <!-- Choice Buttons -->
       <div id="rpsChoicesWrap">
-        <div class="grid grid-cols-3 gap-2.5 mb-2.5">
-          <button type="button" data-rps="rock" class="kawaii-pill py-3 bg-white hover:bg-pink-50 active:translate-y-0.5 flex flex-col items-center justify-center">
-            <span class="text-3xl leading-none">✊</span>
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 mb-2.5">
+          <button type="button" data-rps="rock" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-pink-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl leading-none">✊</span>
             <span class="text-xs font-black text-[#4a3548] mt-1">石頭</span>
           </button>
-          <button type="button" data-rps="scissors" class="kawaii-pill py-3 bg-white hover:bg-amber-50 active:translate-y-0.5 flex flex-col items-center justify-center">
-            <span class="text-3xl leading-none">✌️</span>
+          <button type="button" data-rps="scissors" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-amber-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl leading-none">✌️</span>
             <span class="text-xs font-black text-[#4a3548] mt-1">剪刀</span>
           </button>
-          <button type="button" data-rps="paper" class="kawaii-pill py-3 bg-white hover:bg-sky-50 active:translate-y-0.5 flex flex-col items-center justify-center">
-            <span class="text-3xl leading-none">🖐️</span>
+          <button type="button" data-rps="paper" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-sky-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl leading-none">🖐️</span>
             <span class="text-xs font-black text-[#4a3548] mt-1">布</span>
           </button>
         </div>
@@ -711,9 +829,9 @@
 
       <!-- Result Banner + Continue -->
       <div id="rpsResultWrap" class="hidden">
-        <div id="rpsResultBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] bg-green-200 text-[#14532d] mb-3"></div>
+        <div id="rpsResultBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-xs sm:text-sm border-2 border-[#4a3548] bg-green-200 text-[#14532d] mb-3"></div>
         <div>
-          <button id="btnRpsContinue" type="button" class="kawaii-btn px-8 py-2.5 text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
+          <button id="btnRpsContinue" type="button" class="kawaii-btn w-full sm:w-auto px-8 py-2.5 text-sm sm:text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
             🚀 勝者前進 1 步！
           </button>
         </div>
@@ -722,30 +840,30 @@
   </div>
 
   <!-- ==================== VICTORY MODAL ==================== -->
-  <div id="victoryModal" class="hidden fixed inset-0 z-60 backdrop-blur-[3px] flex items-center justify-center p-4" style="background: rgba(18, 12, 36, 0.72);">
-    <div class="kawaii-card w-full max-w-lg p-6 text-center anim-pop relative overflow-hidden">
-      <div class="mb-3">
-        <span id="victoryTopBadge" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548]">
+  <div id="victoryModal" class="hidden fixed inset-0 z-60 backdrop-blur-[3px] flex items-center justify-center p-2.5 sm:p-4" style="background: rgba(18, 12, 36, 0.72);">
+    <div class="kawaii-card w-full max-w-lg max-h-[90dvh] overflow-y-auto p-4 sm:p-6 text-center anim-pop relative">
+      <div class="mb-2 sm:mb-3">
+        <span id="victoryTopBadge" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-[11px] sm:text-xs font-black text-[#4a3548]">
           🏆 環島一周・凱旋回到森林之星！
         </span>
       </div>
       <div class="relative flex flex-col items-center justify-center mb-1">
-        <div class="text-4xl -mb-2 relative z-10 anim-float">👑</div>
-        <div id="winnerAvatar" class="w-28 h-28 mx-auto"></div>
+        <div class="text-3xl sm:text-4xl -mb-2 relative z-10 anim-float">👑</div>
+        <div id="winnerAvatar" class="w-20 h-20 sm:w-28 sm:h-28 mx-auto"></div>
       </div>
-      <h2 id="winnerName" class="text-2xl sm:text-3xl font-black text-[#4a3548] mt-1"></h2>
-      <p id="winnerQuote" class="text-sm font-bold text-[#db2777] mt-1 mb-4"></p>
+      <h2 id="winnerName" class="text-xl sm:text-3xl font-black text-[#4a3548] mt-1"></h2>
+      <p id="winnerQuote" class="text-xs sm:text-sm font-bold text-[#db2777] mt-1 mb-3 sm:mb-4"></p>
 
-      <div class="bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3.5 mb-5 text-left">
+      <div class="bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3 sm:p-3.5 mb-4 sm:mb-5 text-left">
         <div id="victoryRankingTitle" class="text-xs font-black text-[#765b73] mb-2">🎖️ 環島旅遊護照總結算</div>
         <div id="victoryRankings" class="flex flex-col gap-2"></div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button id="btnPlayAgainSame" type="button" class="kawaii-btn px-7 py-3 text-base bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white">
+      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button id="btnPlayAgainSame" type="button" class="kawaii-btn w-full sm:w-auto px-6 sm:px-7 py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white">
           🎲 原班人馬再玩一局
         </button>
-        <button id="btnPlayAgainSetup" type="button" class="kawaii-btn px-6 py-3 text-base bg-white text-[#4a3548]">
+        <button id="btnPlayAgainSetup" type="button" class="kawaii-btn w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base bg-white text-[#4a3548]">
           🎀 回首頁重新選角
         </button>
       </div>
@@ -753,10 +871,10 @@
   </div>
 
   <!-- ==================== RULES MODAL ==================== -->
-  <div id="rulesModal" class="hidden fixed inset-0 z-70 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="kawaii-card w-full max-w-lg p-5 sm:p-6 anim-pop max-h-[88vh] overflow-y-auto">
+  <div id="rulesModal" class="hidden fixed inset-0 z-70 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
+    <div class="kawaii-card w-full max-w-lg p-4 sm:p-6 anim-pop max-h-[88dvh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-xl font-black text-[#4a3548]">📖 環島大冒險・玩法說明</h2>
+        <h2 class="text-lg sm:text-xl font-black text-[#4a3548]">📖 環島大冒險・玩法說明</h2>
         <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-full bg-pink-100 border-2 border-[#4a3548] font-black text-sm">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
@@ -2280,8 +2398,8 @@
 
     function renderPlayersPanel() {
       const panel = $("playersPanel");
-      const cols = state.players.length <= 2 ? "grid-cols-2" : (state.players.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4");
-      panel.className = `flex-1 min-w-0 grid ${cols} gap-2 items-stretch`;
+      const cols = state.players.length <= 2 ? "grid-cols-2" : (state.players.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-4");
+      panel.className = `dock-players-grid flex-1 min-w-0 grid ${cols} gap-1.5 sm:gap-2 items-stretch`;
       panel.innerHTML = "";
 
       state.players.forEach((p, idx) => {
@@ -2294,7 +2412,7 @@
 
         const canTapRoll = isCurrent && !p.isAI && !state.isBusy;
         const row = document.createElement("div");
-        row.className = `rounded-2xl px-2.5 py-1.5 transition-all flex items-center gap-2 min-w-0${canTapRoll ? " cursor-pointer active:translate-y-0.5 hover:brightness-[1.03]" : ""}`;
+        row.className = `rounded-xl sm:rounded-2xl px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition-all flex items-center gap-1.5 sm:gap-2 min-w-0${canTapRoll ? " cursor-pointer active:translate-y-0.5 hover:brightness-[1.03]" : ""}`;
         row.style.border = isCurrent ? `3px solid ${ch.activeBorder}` : "2px solid rgba(74,53,72,0.16)";
         row.style.background = isCurrent ? ch.activeBg : "#ffffff";
         row.style.boxShadow = isCurrent ? `0 3px 0 ${ch.activeBorder}` : "none";
@@ -2314,28 +2432,28 @@
         }
 
         row.innerHTML = `
-          <div class="relative w-10 h-10 rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">
+          <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">
             ${ch.svg}
-            ${isCurrent ? `<span class="absolute -top-1.5 -right-1.5 text-xs">${p.isAI ? "🤖" : "✨"}</span>` : ""}
+            ${isCurrent ? `<span class="absolute -top-1.5 -right-1.5 text-[10px] sm:text-xs">${p.isAI ? "🤖" : "✨"}</span>` : ""}
           </div>
           <div class="min-w-0 flex-1 flex flex-col justify-center">
             <div class="flex items-center justify-between gap-1 leading-tight">
-              <span class="font-black text-xs sm:text-sm text-[#362034] truncate">${p.name}${p.skipTurns > 0 ? "💤" : ""}</span>
-              <span class="text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>
+              <span class="font-black text-[11px] sm:text-sm text-[#362034] truncate">${p.name}${p.skipTurns > 0 ? "💤" : ""}</span>
+              <span class="text-[10px] sm:text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>
             </div>
-            <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden my-1">
+            <div class="w-full h-1 sm:h-1.5 bg-black/10 rounded-full overflow-hidden my-0.5 sm:my-1">
               <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${ch.color};"></div>
             </div>
-            <div class="flex items-center justify-between text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
               <span class="truncate flex items-center gap-1 min-w-0">
-                <span class="inline-block w-2.5 h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
+                <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
                 <span class="truncate">${p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
               </span>
-              <span class="flex items-center gap-1 flex-shrink-0">
-                ${showRescueBadge ? `<span class="px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
+              <span class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+                ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
                 ${state.mode === "gourmet" ? `<span class="text-amber-900 font-black">🍱${p.foodScore}分</span>` : ""}
                 ${state.mode === "adventure" ? `<span class="text-amber-800">💰${p.coins}</span>` : ""}
-                ${showInlineBoost ? `<button type="button" data-inline-boost="1" title="花400💰本次擲骰+2步" class="px-1.5 py-0.2 rounded-full border-[1.8px] border-[#4a3548] text-[10px] font-black leading-tight active:translate-y-0.5 transition ${state.boostActive ? "bg-green-300 text-[#234328]" : "bg-yellow-200 text-[#4a3548] hover:bg-yellow-300"}">${state.boostActive ? "✅+2" : "🚄+2"}</button>` : ""}
+                ${showInlineBoost ? `<button type="button" data-inline-boost="1" title="花400💰本次擲骰+2步" class="px-1 sm:px-1.5 py-0.2 rounded-full border-[1.8px] border-[#4a3548] text-[9px] sm:text-[10px] font-black leading-tight active:translate-y-0.5 transition ${state.boostActive ? "bg-green-300 text-[#234328]" : "bg-yellow-200 text-[#4a3548] hover:bg-yellow-300"}">${state.boostActive ? "✅+2" : "🚄+2"}</button>` : ""}
               </span>
             </div>
           </div>
@@ -2395,13 +2513,13 @@
       if (rescueBannerTimer) { clearTimeout(rescueBannerTimer); rescueBannerTimer = null; }
       const banner = document.createElement("div");
       banner.id = "rescueBanner";
-      banner.className = "pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 px-4 py-1.5 rounded-full border-[3px] border-[#047857] bg-gradient-to-r from-[#a7f3d0] via-[#fef08a] to-[#a7f3d0] font-black text-xs sm:text-sm text-[#14532d] shadow-lg anim-pop";
+      banner.className = "pointer-events-none fixed top-12 sm:top-14 inset-x-0 mx-auto w-fit max-w-[92vw] z-50 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full border-[3px] border-[#047857] bg-gradient-to-r from-[#a7f3d0] via-[#fef08a] to-[#a7f3d0] font-black text-xs sm:text-sm text-[#14532d] shadow-lg anim-pop text-center";
       banner.textContent = `🚄 高鐵落後救援！${player.name} 本次擲骰免費 +2 步！`;
       document.body.appendChild(banner);
       rescueBannerTimer = setTimeout(() => {
         banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
         banner.style.opacity = "0";
-        banner.style.transform = "translate(-50%, -10px)";
+        banner.style.transform = "translateY(-10px)";
         setTimeout(() => banner.remove(), 360);
       }, 2600);
     }
@@ -3319,15 +3437,15 @@
       const ch = getChar(player.charId);
       const banner = document.createElement("div");
       banner.id = "firstStartBanner";
-      banner.className = "pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-1.5 rounded-full border-[3px] font-black text-sm sm:text-base text-[#362034] shadow-lg anim-pop";
+      banner.className = "pointer-events-none fixed top-12 sm:top-14 inset-x-0 mx-auto w-fit max-w-[92vw] z-50 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full border-[3px] font-black text-xs sm:text-base text-[#362034] shadow-lg anim-pop";
       banner.style.background = ch.activeBg;
       banner.style.borderColor = ch.activeBorder;
-      banner.innerHTML = `<span class="w-7 h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span>🎲 隨機抽中！${player.name} 先出發！</span>`;
+      banner.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span class="truncate">🎲 隨機抽中！${player.name} 先出發！</span>`;
       document.body.appendChild(banner);
       startBannerTimer = setTimeout(() => {
         banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
         banner.style.opacity = "0";
-        banner.style.transform = "translate(-50%, -10px)";
+        banner.style.transform = "translateY(-10px)";
         setTimeout(() => banner.remove(), 360);
       }, 3400);
     }
