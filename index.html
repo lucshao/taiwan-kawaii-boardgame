@@ -1125,6 +1125,9 @@
       const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
       let preferredVoice = null;
       let activeUtter = null;
+      let queue = [];
+      let isProcessing = false;
+      let generation = 0;
       window.__speechLog = [];
 
       function pickVoice() {
@@ -1148,47 +1151,112 @@
         }
       }
 
-      function stop() {
-        if (!synth) return;
-        try { synth.cancel(); } catch (_) {}
+      function clearQueue() {
+        generation++;
+        while (queue.length) {
+          const item = queue.shift();
+          item.resolve(false);
+        }
+        isProcessing = false;
         activeUtter = null;
       }
 
-      function speak(text, { rate = 1.04, pitch = 1.12, interrupt = true } = {}) {
-        if (!text) return;
-        window.__speechLog.push({ text, ts: Date.now() });
-        if (!Sound.isEnabled() || !synth || typeof SpeechSynthesisUtterance === "undefined") return;
+      function stop() {
+        clearQueue();
+        if (!synth) return;
+        try { synth.cancel(); } catch (_) {}
+      }
+
+      function runNext() {
+        if (isProcessing || !queue.length) return;
+        isProcessing = true;
+        const item = queue.shift();
+        const myGen = generation;
+
+        window.__speechLog.push({ text: item.text, ts: Date.now() });
+
+        if (!Sound.isEnabled() || !synth || typeof SpeechSynthesisUtterance === "undefined") {
+          isProcessing = false;
+          item.resolve(true);
+          runNext();
+          return;
+        }
+
+        let finished = false;
+        let fallbackTimer = null;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+          if (activeUtter === item.utter) activeUtter = null;
+          item.resolve(true);
+          if (myGen !== generation) return;
+          if (queue.length) {
+            setTimeout(() => {
+              if (myGen !== generation) return;
+              isProcessing = false;
+              runNext();
+            }, item.gapAfter ?? 260);
+          } else {
+            isProcessing = false;
+          }
+        };
+
         try {
-          if (interrupt) synth.cancel();
-          const u = new SpeechSynthesisUtterance(text);
+          const u = new SpeechSynthesisUtterance(item.text);
           u.lang = "zh-TW";
           if (!preferredVoice) preferredVoice = pickVoice();
           if (preferredVoice) u.voice = preferredVoice;
-          u.rate = rate;
-          u.pitch = pitch;
+          u.rate = item.rate;
+          u.pitch = item.pitch;
           u.volume = 1.0;
+          item.utter = u;
           activeUtter = u;
-          u.onend = () => { if (activeUtter === u) activeUtter = null; };
-          u.onerror = () => { if (activeUtter === u) activeUtter = null; };
+          u.onend = done;
+          u.onerror = done;
+          const estMs = Math.max(1800, item.text.length * 360 + 900);
+          fallbackTimer = setTimeout(() => {
+            if (synth && synth.speaking) {
+              fallbackTimer = setTimeout(done, 2600);
+            } else {
+              done();
+            }
+          }, estMs);
           synth.speak(u);
-        } catch (_) {}
+        } catch (_) {
+          done();
+        }
+      }
+
+      function speak(text, { rate = 1.04, pitch = 1.12, interrupt = false, gapAfter = 260 } = {}) {
+        if (!text) return Promise.resolve(false);
+        if (interrupt) stop();
+        return new Promise((resolve) => {
+          queue.push({ text, rate, pitch, gapAfter, resolve, utter: null });
+          runNext();
+        });
       }
 
       return {
         stop,
         speak,
+        announceFirstStart(player) {
+          if (!player) return Promise.resolve(false);
+          return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 260 });
+        },
         announceTurn(player) {
-          if (!player) return;
-          speak(`輪到${player.name}了`, { rate: 1.05, pitch: 1.14, interrupt: true });
+          if (!player) return Promise.resolve(false);
+          // Never interrupt a still-playing arrival announcement — always queue after it finishes!
+          return speak(`輪到${player.name}了`, { rate: 1.05, pitch: 1.14, interrupt: false, gapAfter: 220 });
         },
         announceArrival(st) {
-          if (!st) return;
+          if (!st) return Promise.resolve(false);
           const place = st.speechLandmark || st.landmark;
-          speak(`${st.county}，${place}`, { rate: 1.02, pitch: 1.1, interrupt: true });
+          return speak(`${st.county}，${place}`, { rate: 1.02, pitch: 1.1, interrupt: false, gapAfter: 300 });
         },
         announceVictory(winner) {
-          if (!winner) return;
-          speak(`${winner.name}勝利！`, { rate: 1.0, pitch: 1.18, interrupt: true });
+          if (!winner) return Promise.resolve(false);
+          return speak(`恭喜${winner.name}勝利！`, { rate: 1.0, pitch: 1.18, interrupt: true, gapAfter: 220 });
         }
       };
     })();
@@ -2168,17 +2236,16 @@
     }
 
     function showSecondaryArrivalIntro(player) {
-      if (player.pos > 0 && player.pos < STATIONS.length) {
+      if (player.pos >= 0 && player.pos < STATIONS.length) {
         const destSt = STATIONS[player.pos];
         if (!player.visited.has(destSt.id)) {
           player.visited.add(destSt.id);
           player.stamps++;
         }
         showTilePopover(destSt, `📍 ${player.name} 抵達`);
-        Voice.announceArrival(destSt);
-        return true;
+        return Voice.announceArrival(destSt);
       }
-      return false;
+      return Promise.resolve(false);
     }
 
     async function executeTurn() {
@@ -2233,10 +2300,9 @@
 
       const st = STATIONS[player.pos];
       if (!player.visited.has(st.id)) { player.visited.add(st.id); player.stamps++; }
-      Voice.announceArrival(st);
+      let lastArrivalSpeech = Voice.announceArrival(st);
 
       let extraTurn = false;
-      let hadSecondaryArrival = false;
 
       if (st.type === "normal") {
         Sound.hop(5);
@@ -2269,7 +2335,7 @@
         await movePlayerSteps(player, st.delta);
         renderPlayersPanel();
         if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
-        hadSecondaryArrival = showSecondaryArrivalIntro(player);
+        lastArrivalSpeech = showSecondaryArrivalIntro(player);
       } else if (st.type === "retreat") {
         Sound.retreat();
         player.trapsHit++;
@@ -2288,7 +2354,7 @@
         } else {
           await movePlayerSteps(player, st.delta);
           renderPlayersPanel();
-          hadSecondaryArrival = showSecondaryArrivalIntro(player);
+          lastArrivalSpeech = showSecondaryArrivalIntro(player);
         }
       } else if (st.type === "again") {
         Sound.boost();
@@ -2354,21 +2420,34 @@
             if (card.value > 0) player.boostsHit++;
             else player.trapsHit++;
             await movePlayerSteps(player, card.value);
-            if (player.pos < STATIONS.length) hadSecondaryArrival = showSecondaryArrivalIntro(player);
+            if (player.pos >= STATIONS.length) {
+              renderPlayersPanel();
+              triggerVictory(player);
+              return;
+            }
+            lastArrivalSpeech = showSecondaryArrivalIntro(player);
           }
         }
         renderPlayersPanel();
         if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
       }
 
-      if (hadSecondaryArrival) await sleep(1450);
+      // Wait until the arrival (county + landmark) speech completely finishes before announcing the next turn!
+      await lastArrivalSpeech;
+      if (state.gameOver) return;
+      await sleep(220);
+      if (state.gameOver) return;
 
       if (extraTurn) {
         state.isBusy = false;
         renderPlayersPanel();
         updateTurnControls();
-        Voice.announceTurn(player);
-        if (player.isAI) setTimeout(() => executeTurn(), 1100);
+        const turnSpeech = Voice.announceTurn(player);
+        if (player.isAI) {
+          turnSpeech.then(() => {
+            if (!state.gameOver && state.players[state.currentIdx] === player) setTimeout(() => executeTurn(), 300);
+          });
+        }
       } else {
         advanceToNextPlayer();
       }
@@ -2384,9 +2463,11 @@
 
       const nextPlayer = state.players[state.currentIdx];
       if (nextPlayer && !state.gameOver) {
-        Voice.announceTurn(nextPlayer);
+        const turnSpeech = Voice.announceTurn(nextPlayer);
         if (nextPlayer.isAI) {
-          setTimeout(() => executeTurn(), 1200);
+          turnSpeech.then(() => {
+            if (!state.gameOver && state.players[state.currentIdx] === nextPlayer) setTimeout(() => executeTurn(), 300);
+          });
         }
       }
     }
@@ -2691,8 +2772,13 @@
       $("diceCube").style.transform = `rotateX(${state.diceRot.x}deg) rotateY(${state.diceRot.y}deg)`;
       addLog("🏁 全部旅人在【85大樓】集合完畢！點擊地標可看景點介紹！");
 
-      Voice.announceTurn(state.players[0]);
-      if (state.players[0].isAI) setTimeout(() => executeTurn(), 1200);
+      const firstPlayer = state.players[0];
+      const startSpeech = Voice.announceFirstStart(firstPlayer);
+      if (firstPlayer && firstPlayer.isAI) {
+        startSpeech.then(() => {
+          if (!state.gameOver && state.players[state.currentIdx] === firstPlayer) setTimeout(() => executeTurn(), 350);
+        });
+      }
     }
 
     function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
