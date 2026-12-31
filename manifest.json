@@ -1,0 +1,30 @@
+{
+  "name": "環島大冒險",
+  "short_name": "環島大冒險",
+  "description": "專為直式平板打造的台灣環島可愛桌遊，從森林之星出發環遊全台 16 座直轄市與縣地標，庫洛米、凱蒂貓、大耳狗、蠟筆小新陪你一起玩！",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#dff6ff",
+  "theme_color": "#dff6ff",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-180.png?v=8",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-192.png?v=8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png?v=8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
