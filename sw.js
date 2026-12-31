@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taiwan-kawaii-boardgame-v13';
+const CACHE_NAME = 'taiwan-kawaii-boardgame-v14';
 const ASSETS = [
   './',
   './index.html',

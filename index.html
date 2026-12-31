@@ -1002,22 +1002,57 @@
         desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
     ];
 
-    const CHANCE_CARDS = [
-      { title: "搭上台灣高鐵順風車", icon: "🚄", charId: "shin",   text: "幸運搶到早鳥高鐵座位，沿路風馳電掣一路超車！", effect: "move", value: 3, coin: 150 },
-      { title: "大耳狗的雲朵順風車", icon: "☁️", charId: "cinna",  text: "大耳狗載著你飛越中央山脈，軟綿綿超舒服一路領先！", effect: "move", value: 2, coin: 100 },
-      { title: "熱情的台灣在地阿嬤", icon: "🍍", charId: "kitty",  text: "阿嬤怕你環島餓到，塞滿香甜鳳梨與便當，元氣大進！", effect: "move", value: 2, coin: 200 },
-      { title: "騎上微笑單車順風行", icon: "🚲", charId: "cinna",  text: "順著涼爽海風一路踩踏板，速度飛快越騎越起勁！", effect: "move", value: 2, coin: 100 },
-      { title: "彩繪觀光列車卡拉OK", icon: "🎤", charId: "kuromi", text: "搭上萌萌環島彩繪列車一路歡唱，開心直達前方景點！", effect: "move", value: 2, coin: 100 },
-      { title: "珍奶加珍珠電力滿格", icon: "🧋", charId: "kitty",  text: "喝完冰涼珍珠奶茶瞬間元氣 100%，大步往前衝刺！", effect: "move", value: 1, coin: 150 },
-      { title: "蠟筆小新的夜市動感舞", icon: "🕺", charId: "shin", text: "小新在夜市大跳動感舞贏得滿堂彩，大家幫你開路前進！", effect: "move", value: 1, coin: 300 },
-      { title: "凱蒂貓的幸運蝴蝶結", icon: "🎀", charId: "kitty",  text: "凱蒂貓送你閃亮紅蝴蝶結護身符，好運爆發立刻再擲一次！", effect: "again", value: 0, coin: 200 },
-      { title: "相機忘在民宿啦！",   icon: "📷", charId: "shin",   text: "哎呀迷糊鬼～剛拍完照才發現相機忘記拿，急忙跑回上一站！", effect: "move", value: -1, coin: 0 },
-      { title: "排隊名店排太久啦！", icon: "🍜", charId: "kuromi", text: "為了吃超人氣牛肉麵跟臭豆腐排了兩小時，被大家超車啦！", effect: "move", value: -1, coin: 100 },
-      { title: "庫洛米的調皮路標",   icon: "😈", charId: "kuromi", text: "庫洛米偷偷把指標轉了方向，繞了一大圈才發現走回頭路！", effect: "move", value: -2, coin: 150 },
-      { title: "搭錯南下區間車啦！", icon: "🚂", charId: "cinna",  text: "看錯月台指示搭成反方向列車，趕快下車往回搭！", effect: "move", value: -2, coin: 0 },
-      { title: "遇到午後大雷陣雨",   icon: "⛈️", charId: "cinna",  text: "突然下起超大西北雨！只好退回躲雨順便喝杯熱可可！", effect: "move", value: -2, coin: 150 },
-      { title: "伴手禮買太多提不動", icon: "🛍️", charId: "shin",   text: "鳳梨酥、太陽餅塞爆行李箱，只好走回頭路去寄宅急便！", effect: "move", value: -3, coin: 200 }
-    ];
+    // 20 hilarious, ultra-local county-specific luck cards (4 unique cards per luck-card county!)
+    const CHANCE_CARDS_BY_COUNTY = {
+      // 台南市・安平古堡
+      "D": [
+        { title: "台南空氣都是甜的！", icon: "🍬", charId: "shin",   text: "小新一口氣連喝三杯全糖冬瓜茶配蝦捲，糖分爆表變身噴射機，咻一下往前衝 2 步！", effect: "move", value: 2, coin: 150 },
+        { title: "鄭成功借你順風船！", icon: "⛵", charId: "cinna",  text: "古堡海邊突然吹起神祕順風，大耳狗張開大耳朵當船帆，載你一路飛越 2 站！", effect: "move", value: 2, coin: 150 },
+        { title: "買布丁排到天黑啦！", icon: "🍮", charId: "kuromi", text: "庫洛米堅持要排超人氣安平豆花跟焦糖布丁，排到忘記趕路，只好倒退 1 步！", effect: "move", value: -1, coin: 100 },
+        { title: "走進安平樹屋大迷宮！", icon: "🌳", charId: "kitty", text: "凱蒂貓被老榕樹垂下來的氣根迷住，繞了三圈出來才發現走回頭路！倒退 1 步！", effect: "move", value: -1, coin: 150 }
+      ],
+      // 雲林縣・北港朝天宮
+      "P": [
+        { title: "媽祖婆賜你大聖筊！", icon: "🙏", charId: "kitty",  text: "凱蒂貓一擲就擲出閃亮亮聖筊，媽祖婆微笑保佑好運爆棚，立刻再擲一次骰子！", effect: "again", value: 0, coin: 200 },
+        { title: "搭上北港藝閣花車！", icon: "🎆", charId: "shin",   text: "小新跳上閃亮亮的北港藝閣花車邊撒糖果邊大跳屁屁舞，大家幫你開道前進 2 步！", effect: "move", value: 2, coin: 150 },
+        { title: "蒜頭餅太香被追著跑！", icon: "🧄", charId: "kuromi", text: "庫洛米偷吃太多雲林超香蒜頭餅跟花生糖，香到引來整群麻雀追著跑，逃回頭倒退 2 步！", effect: "move", value: -2, coin: 100 },
+        { title: "看電音三太子跳到忘我！", icon: "🥁", charId: "cinna", text: "廟口電音三太子跳得太嗨，大耳狗跟著狂搖耳朵忘記看時間，被超車倒退 1 步！", effect: "move", value: -1, coin: 150 }
+      ],
+      // 台中市・台中歌劇院
+      "B": [
+        { title: "珍奶發源地電力 200%！", icon: "🧋", charId: "kitty", text: "在台中喝到超大杯黑糖珍珠鮮奶，瞬間變身超級跑車，油門踩到底狂飆前進 3 步！", effect: "move", value: 3, coin: 200 },
+        { title: "曲牆美聲把你吹上天！", icon: "🎵", charId: "cinna", text: "大耳狗在歌劇院美聲涵洞清唱一首兒歌，超強回音變成順風推力，直接飛進 2 步！", effect: "move", value: 2, coin: 150 },
+        { title: "小新衝上舞台跳動感舞！", icon: "🕺", charId: "shin", text: "小新偷偷跑上歌劇院大舞台表演動感光波舞，全場觀眾喊安可，獎勵再擲一次！", effect: "again", value: 0, coin: 200 },
+        { title: "太陽餅買爆行李箱炸開！", icon: "🌞", charId: "kuromi", text: "庫洛米塞了十盒台中太陽餅，結果拉鍊啪一聲炸開餅乾滾滿地，邊撿邊倒退 2 步！", effect: "move", value: -2, coin: 100 }
+      ],
+      // 桃園市・石門水庫
+      "H": [
+        { title: "騎上巨無霸活魚衝浪！", icon: "🐟", charId: "shin",   text: "水庫游出一條超大石門活魚大王，小新帥氣騎上魚背乘風破浪，一路滑行前進 2 步！", effect: "move", value: 2, coin: 150 },
+        { title: "搭上桃園彩繪小飛機！", icon: "✈️", charId: "cinna",  text: "大耳狗遇見剛好起飛的可愛彩繪小飛機，順路搭上頭等艙飛越北台灣前進 2 步！", effect: "move", value: 2, coin: 200 },
+        { title: "水庫洩洪變落湯雞啦！", icon: "💦", charId: "kuromi", text: "庫洛米站太近看大壩洩洪，一道大水花迎面沖過來，帽子全濕只好退回 2 步吹頭髮！", effect: "move", value: -2, coin: 100 },
+        { title: "撿滿地楓葉忘記搭車！", icon: "🍁", charId: "kitty",  text: "石門水庫滿山楓葉太美啦，凱蒂貓忙著撿楓葉做書籤，回頭才發現公車開走了！倒退 1 步！", effect: "move", value: -1, coin: 150 }
+      ],
+      // 花蓮縣・太魯閣
+      "U": [
+        { title: "搭上太魯閣號超音速！", icon: "🚂", charId: "shin",   text: "小新搶到最後一張超快太魯閣號車票，沿著東海岸風馳電掣一路超車，前進 2 步！", effect: "move", value: 2, coin: 200 },
+        { title: "吃麻糬變身超級彈力球！", icon: "🍡", charId: "kitty", text: "凱蒂貓咬下超 Q 彈的花蓮手工麻糬，腳底像裝了彈簧一樣彈力滿分，立刻再擲一次！", effect: "again", value: 0, coin: 200 },
+        { title: "小猴子搶走環島地圖！", icon: "🐒", charId: "kuromi", text: "峽谷跑出一隻調皮小獼猴，一把搶走庫洛米的地圖爬上樹，為了追地圖倒退 2 步！", effect: "move", value: -2, coin: 100 },
+        { title: "撿大理石背太重走不動！", icon: "🪨", charId: "cinna", text: "大耳狗覺得立霧溪旁的白大理石每顆都超可愛，背包塞爆走不動，只好放回 1 步！", effect: "move", value: -1, coin: 150 }
+      ]
+    };
+
+    const CHANCE_CARDS = Object.values(CHANCE_CARDS_BY_COUNTY).flat();
+    const lastChanceIdxByCounty = {};
+
+    function drawChanceCard(countyId) {
+      const pool = CHANCE_CARDS_BY_COUNTY[countyId] || CHANCE_CARDS;
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && lastChanceIdxByCounty[countyId] === idx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+      }
+      lastChanceIdxByCounty[countyId] = idx;
+      return pool[idx];
+    }
 
     // =========================================================================
     // 5. WEB AUDIO API CUTE SOUND SYNTH + TAIWAN MANDARIN VOICE ANNOUNCER
@@ -1296,6 +1331,7 @@
         { charId: "shin",   name: "蠟筆小新", isAI: false }
       ],
       players: [],
+      startIdx: 0,
       currentIdx: 0,
       round: 1,
       isBusy: false,
@@ -2438,7 +2474,7 @@
         });
       } else if (st.type === "chance") {
         Sound.chance();
-        const card = CHANCE_CARDS[Math.floor(Math.random() * CHANCE_CARDS.length)];
+        const card = drawChanceCard(st.countyId);
         let badgeTxt = "";
         let badgeColor = "#fed7aa";
         const isNegativeMove = card.effect === "move" && card.value < 0;
@@ -2454,10 +2490,10 @@
 
         const canShield = isNegativeMove && state.mode === "adventure" && player.coins >= 300;
         const usedShield = await showEventModal({
-          ribbon: `🍀 環島運氣卡（${st.landmark}）`, ribbonBg: "#ffedd5",
+          ribbon: `🍀 ${st.county}運氣卡（${st.landmark}）`, ribbonBg: "#ffedd5",
           charId: card.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: `${card.icon} ${card.title}`,
-          subtitle: `${player.name} 在【${st.landmark}】抽中運氣卡！`,
+          subtitle: `${player.name} 在【${st.county}・${st.landmark}】抽中運氣卡！`,
           introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
           body: card.text, badgeText: badgeTxt, badgeBg: badgeColor,
           canShield, isAI: player.isAI
@@ -2508,7 +2544,7 @@
 
     function advanceToNextPlayer() {
       state.currentIdx = (state.currentIdx + 1) % state.players.length;
-      if (state.currentIdx === 0) state.round++;
+      if (state.currentIdx === state.startIdx) state.round++;
       const nextPlayer = state.players[state.currentIdx];
       const willRest = Boolean(nextPlayer && nextPlayer.skipTurns > 0 && !state.gameOver);
       state.isBusy = willRest;
@@ -2871,6 +2907,27 @@
     // =========================================================================
     // 14. START / RESTART & EVENT BINDINGS
     // =========================================================================
+    let startBannerTimer = null;
+    function showFirstStartBanner(player) {
+      const prev = document.getElementById("firstStartBanner");
+      if (prev) prev.remove();
+      if (startBannerTimer) { clearTimeout(startBannerTimer); startBannerTimer = null; }
+      const ch = getChar(player.charId);
+      const banner = document.createElement("div");
+      banner.id = "firstStartBanner";
+      banner.className = "pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-1.5 rounded-full border-[3px] font-black text-sm sm:text-base text-[#362034] shadow-lg anim-pop";
+      banner.style.background = ch.activeBg;
+      banner.style.borderColor = ch.activeBorder;
+      banner.innerHTML = `<span class="w-7 h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span>🎲 隨機抽中！${player.name} 先出發！</span>`;
+      document.body.appendChild(banner);
+      startBannerTimer = setTimeout(() => {
+        banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+        banner.style.opacity = "0";
+        banner.style.transform = "translate(-50%, -10px)";
+        setTimeout(() => banner.remove(), 360);
+      }, 2200);
+    }
+
     function startGame() {
       stopFireworks();
       Voice.stop();
@@ -2880,7 +2937,9 @@
         isAI: slot.isAI, pos: 0, coins: state.mode === "adventure" ? 1000 : 0,
         stamps: 1, visited: new Set([0]), skipTurns: 0, turnsTaken: 0, boostsHit: 0, trapsHit: 0
       }));
-      state.currentIdx = 0;
+      // Randomly pick who starts first!
+      state.startIdx = Math.floor(Math.random() * state.players.length);
+      state.currentIdx = state.startIdx;
       state.round = 1;
       state.isBusy = false;
       state.boostActive = false;
@@ -2895,10 +2954,11 @@
       renderPlayersPanel();
       updateTurnControls();
 
+      const firstPlayer = state.players[state.currentIdx];
       $("diceCube").style.transform = `rotateX(${state.diceRot.x}deg) rotateY(${state.diceRot.y}deg)`;
-      addLog("🏁 全部旅人在【森林之星】集合完畢！點擊地標可看景點介紹！");
+      addLog(`🎲 隨機抽中【${firstPlayer.name}】從森林之星率先出發！`);
+      showFirstStartBanner(firstPlayer);
 
-      const firstPlayer = state.players[0];
       const startSpeech = Voice.announceFirstStart(firstPlayer);
       if (firstPlayer && firstPlayer.isAI) {
         startSpeech.then(() => {
