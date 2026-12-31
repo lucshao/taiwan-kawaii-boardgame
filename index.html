@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="環島萌萌旅" />
-  <link rel="manifest" href="./manifest.json?v=4" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=4" />
+  <link rel="manifest" href="./manifest.json?v=5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=5" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
@@ -404,13 +404,13 @@
             <span>🎮</span> 第二步：選擇玩法
           </div>
           <div class="grid grid-cols-2 gap-2 mb-2" id="modeBtns">
+            <button type="button" data-mode="classic" class="kawaii-pill p-2 text-left bg-white">
+              <div class="font-black text-xs sm:text-sm text-[#4a3548]">🎲 經典競速</div>
+              <div class="text-[11px] text-[#765b73] mt-0.5">運氣卡＋升退站</div>
+            </button>
             <button type="button" data-mode="adventure" class="kawaii-pill p-2 text-left bg-white">
               <div class="font-black text-xs sm:text-sm text-[#4a3548]">💰 旅費模式</div>
               <div class="text-[11px] text-[#765b73] mt-0.5">高鐵券＆保護傘</div>
-            </button>
-            <button type="button" data-mode="classic" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs sm:text-sm text-[#4a3548]">🎲 經典競速</div>
-              <div class="text-[11px] text-[#765b73] mt-0.5">純擲骰升退站</div>
             </button>
           </div>
           <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#5a4358] cursor-pointer">
@@ -613,11 +613,11 @@
     </div>
   </div>
 
-  <!-- ==================== EVENT POSTCARD MODAL ==================== -->
+  <!-- ==================== EVENT & LANDMARK INTRO POSTCARD MODAL ==================== -->
   <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#2d1e2b]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div id="eventCardBox" class="kawaii-card w-full max-w-md p-5 sm:p-6 text-center anim-pop relative overflow-hidden">
       <div id="eventTopRibbon" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border-2 border-[#4a3548] text-xs font-black mb-3">
-        <span>✨ 環島奇遇</span>
+        <span>📍 抵達知名景點</span>
       </div>
       <div class="flex items-center justify-center gap-4 mb-2">
         <div id="eventCharSvg" class="w-16 h-16"></div>
@@ -625,7 +625,14 @@
       </div>
       <h2 id="eventTitle" class="text-xl sm:text-2xl font-black text-[#4a3548] mb-1"></h2>
       <div id="eventSubtitle" class="text-xs font-extrabold text-[#db2777] mb-3"></div>
-      <p id="eventBody" class="text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3.5 leading-relaxed mb-4"></p>
+
+      <!-- Attraction Introduction Box (always shown upon arriving at any landmark!) -->
+      <div id="eventIntroBox" class="hidden text-left bg-[#f0f9ff] border-2 border-[#7dd3fc] rounded-2xl px-3.5 py-2.5 mb-3">
+        <div id="eventIntroLabel" class="text-[11px] font-black text-[#0369a1] mb-1 flex items-center gap-1">📍 景點簡介</div>
+        <p id="eventIntroText" class="text-xs sm:text-sm font-bold text-[#3b4a59] leading-relaxed"></p>
+      </div>
+
+      <p id="eventBody" class="text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3 leading-relaxed mb-3"></p>
       <div id="eventEffectBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] mb-4"></div>
       <div id="eventActions" class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
         <button id="btnEventShield" type="button" class="hidden kawaii-btn w-full sm:w-auto px-5 py-2.5 text-sm bg-gradient-to-b from-[#bae6fd] to-[#38bdf8] text-[#4a3548]">
@@ -676,22 +683,22 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標</div>
-          完整彩色台灣地圖中每個縣市代表一座知名地標！從<strong>龍虎塔</strong>出發順時針環遊全台 19 座地標，<strong>最先環島一周回到龍虎塔就是冠軍！</strong>點擊任一地標可查看景點說明。
+          <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標與操作</div>
+          點擊左下角 <strong>3D 骰子</strong> 擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong>龍虎塔</strong>出發順時針環遊全台 19 座地標，<strong>最先環島一周回到龍虎塔就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件</div>
+          <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件（經典競速）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🚀 <strong>+1 / +2 升站</strong>：安平古堡、阿里山小火車、大溪老街、鹿野熱氣球，順風前進！</li>
-            <li>🌀 <strong>-2 / -3 退站</strong>：高美濕地、東門城、正濱彩虹屋、鵝鑾鼻燈塔，遇到小插曲後退！</li>
+            <li>🍀 <strong>運氣卡（6 站）</strong>：安平古堡、西螺大橋、龍騰斷橋、大溪老街、正濱彩虹屋、太魯閣牌坊，抽出趣味旅遊理由讓你前進、倒退或再擲一次！</li>
+            <li>🚀 <strong>+1 / +2 升站</strong>：阿里山小火車（+2）、鹿野熱氣球（+1），順風前進！</li>
+            <li>🌀 <strong>-2 / -3 退站</strong>：東門城（-2）、鵝鑾鼻燈塔（-3），遇到小插曲倒退！</li>
             <li>⭐ <strong>再擲一次</strong>：日月潭纜車、101大樓，獲得額外一次擲骰機會！</li>
             <li>♨️ <strong>休 1 回</strong>：八卦山大佛、龜山島，流連忘返休息 1 回合！</li>
-            <li>🎁 <strong>奇遇卡</strong>：龍騰斷橋、野柳女王頭、太魯閣牌坊，抽出角色專屬驚喜事件！</li>
           </ul>
         </div>
         <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">💰 旅費模式道具</div>
-          開局每人領 <strong>1000💰</strong>，擲骰前可花 <strong>400💰 買高鐵+2 步</strong>，踩到退站陷阱時可花 <strong>300💰 撐保護傘免後退</strong>！
+          <div class="font-black text-[#4a3548] mb-1">💰 旅費模式（進階可選）</div>
+          可在首頁切換為旅費模式：開局每人領 <strong>1000💰</strong>，擲骰前可花 <strong>400💰 買高鐵+2 步</strong>，踩到倒退事件時可花 <strong>300💰 撐保護傘免後退</strong>！
         </div>
       </div>
       <div class="text-center mt-4">
@@ -1016,43 +1023,83 @@
     };
 
     // =========================================================================
-    // 4. 19 EXTRA-LARGE PORTRAIT STATIONS (Zero overlaps, zero county names!)
+    // 4. 19 EXTRA-LARGE PORTRAIT STATIONS (6 運氣卡, 2 +升站, 2 -退站, 2 再擲, 2 休1回 + Full Intros!)
     // =========================================================================
     const STATIONS = [
-      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "龍虎塔",       svgKey: "longhu",   ax: 274, ay: 746, nx: 244, ny: 830, type: "start",   delta: 0,  coin: 0,   desc: "從熱鬧的龍虎塔起點出發，順時針環遊全台 19 座知名地標，最快回到這裡就獲勝！" },
-      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",   ax: 220, ay: 668, nx: 100, ny: 724, type: "boost",   delta: 1,  coin: 150, desc: "逛完紅磚古堡喝碗牛肉湯，元氣滿滿前進 1 格！" },
-      { id: 2,  countyId: "I", fill: "#ff8c42", landmark: "射日塔",       svgKey: "sheri",    ax: 273, ay: 569, nx: 158, ny: 614, type: "normal",  delta: 0,  coin: 150, desc: "登高欣賞神話射日塔與香噴噴火雞肉飯，旅費 +150💰！" },
-      { id: 3,  countyId: "Q", fill: "#a3d977", landmark: "阿里山小火車", svgKey: "alishan",  ax: 340, ay: 588, nx: 358, ny: 614, type: "boost",   delta: 2,  coin: 150, desc: "搭上紅色森林小火車穿越櫻花林，順風前進 2 格！" },
-      { id: 4,  countyId: "P", fill: "#c792ea", landmark: "西螺大橋",     svgKey: "xiluo",    ax: 244, ay: 514, nx: 114, ny: 464, type: "normal",  delta: 0,  coin: 150, desc: "漫步經典大紅鋼架拱橋買古早味醬油，旅費 +150💰！" },
-      { id: 5,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",    ax: 266, ay: 428, nx: 130, ny: 356, type: "rest",    delta: 0,  coin: 100, desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
-      { id: 6,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭纜車",   svgKey: "sunmoon",  ax: 402, ay: 478, nx: 404, ny: 480, type: "again",   delta: 0,  coin: 150, desc: "搭水晶纜車俯瞰絕美湖景超好運，獲得「再擲一次」！" },
-      { id: 7,  countyId: "B", fill: "#7dd3fc", landmark: "高美濕地",     svgKey: "gaomei",   ax: 326, ay: 360, nx: 314, ny: 344, type: "retreat", delta: -2, coin: 0,   desc: "追夕陽看白色風車沒注意漲潮！急忙往回退 2 格！" },
-      { id: 8,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng", ax: 362, ay: 298, nx: 152, ny: 248, type: "chance",  delta: 0,  coin: 0,   desc: "在紅磚古蹟斷橋展開探險，抽一張「環島奇遇卡」！" },
-      { id: 9,  countyId: "O", fill: "#f472b6", landmark: "東門城",       svgKey: "dongmen",  ax: 393, ay: 230, nx: 246, ny: 138, type: "retreat", delta: -2, coin: 0,   desc: "迎曦門九降風太強把帽子吹跑啦！追帽子後退 2 格！" },
-      { id: 10, countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",   ax: 446, ay: 254, nx: 450, ny: 246, type: "normal",  delta: 0,  coin: 150, desc: "走過山谷大吊橋吃熱騰騰野薑花粽，旅費 +150💰！" },
-      { id: 11, countyId: "H", fill: "#bef264", landmark: "大溪老街",     svgKey: "daxi",     ax: 450, ay: 178, nx: 386, ny: 66,  type: "boost",   delta: 2,  coin: 150, desc: "逛巴洛克老街吃現滷豆干超有活力，前進 2 格！" },
-      { id: 12, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",   ax: 548, ay: 112, nx: 540, ny: 64,  type: "chance",  delta: 0,  coin: 0,   desc: "在北海岸奇岩女王頭旁尋寶，抽一張「環島奇遇卡」！" },
-      { id: 13, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",     ax: 538, ay: 152, nx: 706, ny: 114, type: "again",   delta: 0,  coin: 300, desc: "登上全台最高地標！領取半程大獎 +300💰 並「再擲一次」！" },
-      { id: 14, countyId: "C", fill: "#38bdf8", landmark: "正濱彩虹屋",   svgKey: "zhengbin", ax: 574, ay: 144, nx: 720, ny: 222, type: "retreat", delta: -2, coin: 0,   desc: "彩色漁港屋太好拍逛到迷路啦！繞回頭退 2 格！" },
-      { id: 15, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",  ax: 578, ay: 266, nx: 710, ny: 336, type: "rest",    delta: 0,  coin: 100, desc: "看著海上龜山島泡溫泉太舒服睡著了，休息 1 回合！" },
-      { id: 16, countyId: "U", fill: "#86efac", landmark: "太魯閣牌坊",   svgKey: "taroko",   ax: 530, ay: 502, nx: 650, ny: 502, type: "chance",  delta: 0,  coin: 0,   desc: "大理石峽谷鬼斧神工，打開背包抽一張「環島奇遇卡」！" },
-      { id: 17, countyId: "V", fill: "#fdba74", landmark: "鹿野熱氣球",   svgKey: "luye",     ax: 456, ay: 726, nx: 616, ny: 726, type: "boost",   delta: 1,  coin: 150, desc: "搭彩色熱氣球乘風翱翔！搶先前進 1 格逼近終點！" },
-      { id: 18, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",  ax: 358, ay: 916, nx: 402, ny: 972, type: "retreat", delta: -3, coin: 0,   desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險後退 3 格！" }
+      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "龍虎塔",       svgKey: "longhu",   ax: 274, ay: 746, nx: 244, ny: 830, type: "start",   delta: 0,  coin: 0,
+        intro: "位在蓮池潭畔的七層雙寶塔，塔前設有巨大的龍口與虎口通道。在地習俗「入龍喉、出虎口」象徵趨吉避凶、好運滿滿！",
+        desc: "從熱鬧的龍虎塔起點出發，順時針環遊全台 19 座知名地標，最快回到這裡就獲勝！" },
+      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",   ax: 220, ay: 668, nx: 100, ny: 724, type: "chance",  delta: 0,  coin: 150,
+        intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
+        desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
+      { id: 2,  countyId: "I", fill: "#ff8c42", landmark: "射日塔",       svgKey: "sheri",    ax: 273, ay: 569, nx: 158, ny: 614, type: "normal",  delta: 0,  coin: 150,
+        intro: "外型靈感來自巨木神木的特色高塔，中央簍空雕刻著原住民「射日神話」青銅畫，頂樓透明「一線天」天空步道還能俯瞰整片城景！",
+        desc: "登高欣賞神話射日塔、品嚐香噴噴火雞肉飯，悠閒打卡成功！" },
+      { id: 3,  countyId: "Q", fill: "#a3d977", landmark: "阿里山小火車", svgKey: "alishan",  ax: 340, ay: 588, nx: 358, ny: 614, type: "boost",   delta: 2,  coin: 150,
+        intro: "世界少見的百年高山森林鐵路，以可愛的鮮紅車廂與「之字形」爬坡工法聞名。春天穿梭粉紅櫻花林間，還能欣賞壯觀日出與雲海！",
+        desc: "搭上紅色森林小火車穿越櫻花林，順風加速前進 2 步！" },
+      { id: 4,  countyId: "P", fill: "#c792ea", landmark: "西螺大橋",     svgKey: "xiluo",    ax: 244, ay: 514, nx: 114, ny: 464, type: "chance",  delta: 0,  coin: 150,
+        intro: "橫跨濁水溪的大紅色鋼架拱橋，1953 年完工時曾是遠東第一大橋。醒目紅橋配上一望無際的河岸綠田，是台灣最經典的懷舊地標之一！",
+        desc: "漫步經典大紅鋼架拱橋碰運氣，抽一張「環島運氣卡」！" },
+      { id: 5,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",    ax: 266, ay: 428, nx: 130, ny: 356, type: "rest",    delta: 0,  coin: 100,
+        intro: "高約 22 公尺的莊嚴黑色釋迦牟尼大佛坐落山頭，是台灣最具代表性的宗教名勝之一。從佛前廣場能遠眺廣闊平原與金色夕陽！",
+        desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
+      { id: 6,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭纜車",   svgKey: "sunmoon",  ax: 402, ay: 478, nx: 404, ny: 480, type: "again",   delta: 0,  coin: 150,
+        intro: "串聯湖畔與山谷的高空景觀纜車，能從空中 360 度俯瞰如翠綠寶石般的湖水與層層山巒，搭乘透明水晶車廂更是夢幻又刺激！",
+        desc: "搭水晶纜車俯瞰絕美湖景超好運，獲得「再擲一次」機會！" },
+      { id: 7,  countyId: "B", fill: "#7dd3fc", landmark: "高美濕地",     svgKey: "gaomei",   ax: 326, ay: 360, nx: 314, ny: 344, type: "normal",  delta: 0,  coin: 150,
+        intro: "擁有豐富潮間帶生態與招潮蟹的海岸濕地，長長木棧道一路延伸入海。傍晚時整排白色風車倒映在金色水面，被譽為「台灣天空之鏡」！",
+        desc: "漫步木棧道欣賞白色風車與金色夕陽，拍下夢幻天空之鏡美照！" },
+      { id: 8,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng", ax: 362, ay: 298, nx: 152, ny: 248, type: "chance",  delta: 0,  coin: 150,
+        intro: "又稱魚藤坪斷橋，由紅磚與糯米灰漿精工砌成，曾被譽為台灣鐵路藝術極品。歷經地震後長滿青翠樹根的紅磚拱橋依然壯麗迷人！",
+        desc: "在紅磚古蹟斷橋展開探險，抽一張「環島運氣卡」！" },
+      { id: 9,  countyId: "O", fill: "#f472b6", landmark: "東門城",       svgKey: "dongmen",  ax: 393, ay: 230, nx: 246, ny: 138, type: "retreat", delta: -2, coin: 0,
+        intro: "正式名稱為「迎曦門」，是建於清代的國定古蹟古城門，也是台灣保存最完整的石造城門之一，現結合下沉式親水廣場成為人氣地標！",
+        desc: "迎曦門九降風太強把帽子吹跑啦！急忙追帽子倒退 2 步！" },
+      { id: 10, countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",   ax: 446, ay: 254, nx: 450, ny: 246, type: "normal",  delta: 0,  coin: 150,
+        intro: "橫跨清澈油羅溪的雙橋墩大吊橋，全長 147 公尺，走起來微微晃動充滿樂趣。橋旁就是熱鬧山城老街，能品嚐野薑花粽與擂茶！",
+        desc: "走過山谷大吊橋吃熱騰騰野薑花粽，輕鬆收集地標戳章！" },
+      { id: 11, countyId: "H", fill: "#bef264", landmark: "大溪老街",     svgKey: "daxi",     ax: 450, ay: 178, nx: 386, ny: 66,  type: "chance",  delta: 0,  coin: 150,
+        intro: "保留全台最華麗的巴洛克式牌樓立面，每棟老屋山牆上都雕滿花鳥與吉祥圖案。走在古色古香街道上，處處飄散現滷黑豆干香氣！",
+        desc: "在華麗巴洛克老街邊逛邊試手氣，抽一張「環島運氣卡」！" },
+      { id: 12, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",   ax: 548, ay: 112, nx: 540, ny: 64,  type: "normal",  delta: 0,  coin: 150,
+        intro: "歷經數千年海浪與東北季風雕塑而成的奇特蕈狀岩，從側面看宛如優雅高貴的女王頭像，周邊還有燭台石、仙女鞋等大自然鬼斧神工！",
+        desc: "在北海岸奇岩女王頭前留影打卡，欣賞大自然的藝術傑作！" },
+      { id: 13, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",     ax: 538, ay: 152, nx: 706, ny: 114, type: "again",   delta: 0,  coin: 300,
+        intro: "高達 508 公尺的竹節造型摩天大樓，象徵節節高升，曾蟬聯世界第一高樓。高空觀景台與巨大的金色風阻尼球是全台最閃耀的天際線！",
+        desc: "登上全台最高地標好運加倍！獲得「再擲一次」機會！" },
+      { id: 14, countyId: "C", fill: "#38bdf8", landmark: "正濱彩虹屋",   svgKey: "zhengbin", ax: 574, ay: 144, nx: 720, ny: 222, type: "chance",  delta: 0,  coin: 150,
+        intro: "漁港岸邊一整排漆上紅、黃、藍、粉的繽紛彩色小屋，倒映在平靜海面上宛如歐洲威尼斯彩色島，是最夢幻的打卡漁港秘境！",
+        desc: "在繽紛彩色漁港屋遇見意外驚喜，抽一張「環島運氣卡」！" },
+      { id: 15, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",  ax: 578, ay: 266, nx: 710, ny: 336, type: "rest",    delta: 0,  coin: 100,
+        intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
+        desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
+      { id: 16, countyId: "U", fill: "#86efac", landmark: "太魯閣牌坊",   svgKey: "taroko",   ax: 530, ay: 502, nx: 650, ny: 502, type: "chance",  delta: 0,  coin: 150,
+        intro: "東西橫貫公路東端起點的經典中式大牌坊，後方緊鄰鬼斧神工的大理石立霧溪峽谷。高聳峭壁與碧綠溪水交織出世界級自然奇景！",
+        desc: "大理石峽谷充滿冒險氣息，抽一張「環島運氣卡」！" },
+      { id: 17, countyId: "V", fill: "#fdba74", landmark: "鹿野熱氣球",   svgKey: "luye",     ax: 456, ay: 726, nx: 616, ny: 726, type: "boost",   delta: 1,  coin: 150,
+        intro: "廣闊翠綠的山谷大草原，每年夏天都會升起數十顆繽紛造型熱氣球，在藍天白雲下緩緩飄浮，是台灣最浪漫夢幻的空中嘉年華！",
+        desc: "搭彩色熱氣球乘風翱翔！搶先前進 1 步逼近終點！" },
+      { id: 18, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",  ax: 358, ay: 916, nx: 402, ny: 972, type: "retreat", delta: -3, coin: 0,
+        intro: "聳立在台灣最南端岬角的純白燈塔，建於 1883 年，因燈光射程極遠而被譽為「東亞之光」。周圍環繞椰林草原與湛藍大海！",
+        desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
     ];
 
     const CHANCE_CARDS = [
-      { title: "大耳狗的雲朵順風車", icon: "☁️", charId: "cinna",  text: "大耳狗載著你飛越中央山脈，軟綿綿超舒服！", effect: "move", value: 2, coin: 100 },
-      { title: "凱蒂貓的幸運蝴蝶結", icon: "🎀", charId: "kitty",  text: "凱蒂貓送你紅蝴蝶結護身符，好運連連！", effect: "again", value: 0, coin: 200 },
-      { title: "庫洛米的調皮路標",   icon: "😈", charId: "kuromi", text: "庫洛米偷偷把路標轉了方向！只好退回，但撿到旅費！", effect: "move", value: -2, coin: 150 },
-      { title: "蠟筆小新的夜市動感舞", icon: "🕺", charId: "shin", text: "蠟筆小新在夜市大跳動感舞，路人拍手打賞旅費！", effect: "move", value: 1, coin: 400 },
-      { title: "熱情的台灣在地阿嬤", icon: "🍍", charId: "kitty",  text: "阿嬤怕你環島餓到，塞滿水果與點心，元氣大進！", effect: "move", value: 2, coin: 200 },
-      { title: "午後雷陣雨躲超商",   icon: "☔", charId: "cinna",  text: "突然下起西北雨！在超商喝熱可可等雨停，休息 1 回合。", effect: "rest", value: 0, coin: 150 },
-      { title: "抽中台灣高鐵升等券", icon: "🚄", charId: "shin",   text: "幸運抽中免費高鐵座位！一口氣往前衝刺 3 格！", effect: "move", value: 3, coin: 0 },
-      { title: "夜市套圈圈神準大獎", icon: "🎯", charId: "kuromi", text: "一出手就套中最大隻娃娃，老闆加碼發獎金！", effect: "coin", value: 0, coin: 500 },
-      { title: "相機忘在民宿啦！",   icon: "📷", charId: "shin",   text: "哎呀迷糊鬼～急忙跑回上一站拿相機！", effect: "move", value: -1, coin: 0 },
-      { title: "全體旅人環島大合照", icon: "📸", charId: "kitty",  text: "大家一起拍下超可愛合照！全員領旅費 +200，你前進 1 格！", effect: "allCoins", value: 1, coin: 200 },
-      { title: "發現隱藏紀念印章！", icon: "📮", charId: "cinna",  text: "找到景點限定隱藏戳章！戳章 +2、旅費 +250！", effect: "stamps", value: 2, coin: 250 },
-      { title: "彩繪觀光列車卡拉OK", icon: "🎤", charId: "kuromi", text: "搭上萌萌環島彩繪列車一路歡唱，開心前進 2 格！", effect: "move", value: 2, coin: 100 }
+      { title: "搭上台灣高鐵順風車", icon: "🚄", charId: "shin",   text: "幸運搶到早鳥高鐵座位，沿路風馳電掣一路超車！", effect: "move", value: 3, coin: 150 },
+      { title: "大耳狗的雲朵順風車", icon: "☁️", charId: "cinna",  text: "大耳狗載著你飛越中央山脈，軟綿綿超舒服一路領先！", effect: "move", value: 2, coin: 100 },
+      { title: "熱情的台灣在地阿嬤", icon: "🍍", charId: "kitty",  text: "阿嬤怕你環島餓到，塞滿香甜鳳梨與便當，元氣大進！", effect: "move", value: 2, coin: 200 },
+      { title: "騎上微笑單車順風行", icon: "🚲", charId: "cinna",  text: "順著涼爽海風一路踩踏板，速度飛快越騎越起勁！", effect: "move", value: 2, coin: 100 },
+      { title: "彩繪觀光列車卡拉OK", icon: "🎤", charId: "kuromi", text: "搭上萌萌環島彩繪列車一路歡唱，開心直達前方景點！", effect: "move", value: 2, coin: 100 },
+      { title: "珍奶加珍珠電力滿格", icon: "🧋", charId: "kitty",  text: "喝完冰涼珍珠奶茶瞬間元氣 100%，大步往前衝刺！", effect: "move", value: 1, coin: 150 },
+      { title: "蠟筆小新的夜市動感舞", icon: "🕺", charId: "shin", text: "小新在夜市大跳動感舞贏得滿堂彩，大家幫你開路前進！", effect: "move", value: 1, coin: 300 },
+      { title: "凱蒂貓的幸運蝴蝶結", icon: "🎀", charId: "kitty",  text: "凱蒂貓送你閃亮紅蝴蝶結護身符，好運爆發立刻再擲一次！", effect: "again", value: 0, coin: 200 },
+      { title: "相機忘在民宿啦！",   icon: "📷", charId: "shin",   text: "哎呀迷糊鬼～剛拍完照才發現相機忘記拿，急忙跑回上一站！", effect: "move", value: -1, coin: 0 },
+      { title: "排隊名店排太久啦！", icon: "🍜", charId: "kuromi", text: "為了吃超人氣牛肉麵跟臭豆腐排了兩小時，被大家超車啦！", effect: "move", value: -1, coin: 100 },
+      { title: "庫洛米的調皮路標",   icon: "😈", charId: "kuromi", text: "庫洛米偷偷把指標轉了方向，繞了一大圈才發現走回頭路！", effect: "move", value: -2, coin: 150 },
+      { title: "搭錯南下區間車啦！", icon: "🚂", charId: "cinna",  text: "看錯月台指示搭成反方向列車，趕快下車往回搭！", effect: "move", value: -2, coin: 0 },
+      { title: "遇到午後大雷陣雨",   icon: "⛈️", charId: "cinna",  text: "突然下起超大西北雨！只好退回躲雨順便喝杯熱可可！", effect: "move", value: -2, coin: 150 },
+      { title: "伴手禮買太多提不動", icon: "🛍️", charId: "shin",   text: "鳳梨酥、太陽餅塞爆行李箱，只好走回頭路去寄宅急便！", effect: "move", value: -3, coin: 200 }
     ];
 
     // =========================================================================
@@ -1123,7 +1170,7 @@
     // =========================================================================
     const state = {
       playerCount: 2,
-      mode: "adventure",
+      mode: "classic",
       exactFinish: false,
       setupSlots: [
         { charId: "kuromi", name: "庫洛米",   isAI: false },
@@ -1253,7 +1300,7 @@
         case "retreat": return { pillBg: "#fff1f2", stroke: "#be123c", badgeBg: "#e11d48", badgeText: `${st.delta}` };
         case "again":   return { pillBg: "#fefce8", stroke: "#b45309", badgeBg: "#f59e0b", badgeText: "再擲!" };
         case "rest":    return { pillBg: "#faf5ff", stroke: "#6d28d9", badgeBg: "#8b5cf6", badgeText: "休1回" };
-        case "chance":  return { pillBg: "#fff7ed", stroke: "#c2410c", badgeBg: "#f97316", badgeText: "奇遇!" };
+        case "chance":  return { pillBg: "#fff7ed", stroke: "#c2410c", badgeBg: "#f97316", badgeText: "運氣卡" };
         default:        return { pillBg: "#fffdf9", stroke: "#4a3548", badgeBg: "", badgeText: "" };
       }
     }
@@ -1473,7 +1520,7 @@
 
         // Special Event Pill (top-right)
         if (meta.badgeText) {
-          const bw = meta.badgeText.length > 2 ? 46 : 34;
+          const bw = meta.badgeText.length > 2 ? 50 : 34;
           const badge = document.createElementNS(ns, "rect");
           badge.setAttribute("x", w / 2 - bw + 6);
           badge.setAttribute("y", -h / 2 - 11);
@@ -1501,12 +1548,16 @@
       });
     }
 
-    function showTilePopover(st) {
+    function showTilePopover(st, customPrefix = "") {
       $("popLandmarkSvg").innerHTML = LANDMARK_SVGS[st.svgKey] || "";
-      $("popTileHeader").textContent = `${st.id === 0 ? "★ 起點＆終點" : `第 ${st.id} 站`}・${st.landmark}`;
+      $("popTileHeader").textContent = customPrefix
+        ? `${customPrefix}・${st.landmark}`
+        : `${st.id === 0 ? "★ 起點＆終點" : `第 ${st.id} 站`}・${st.landmark}`;
       const meta = getBadgeMeta(st);
-      $("popTileEffect").textContent = meta.badgeText ? `✨ 特殊事件：${meta.badgeText}` : `💰 觀光景點（旅費 +${st.coin}）`;
-      $("popTileDesc").textContent = st.desc;
+      $("popTileEffect").textContent = meta.badgeText
+        ? `✨ 站點特色：${meta.badgeText}`
+        : (state.mode === "adventure" ? `📍 台灣知名景點（旅費 +${st.coin}💰）` : "📍 台灣知名景點簡介");
+      $("popTileDesc").textContent = st.intro || st.desc;
       $("tilePopover").classList.remove("hidden");
     }
 
@@ -2028,9 +2079,9 @@
     }
 
     // =========================================================================
-    // 12. EVENT POSTCARD MODAL & CORE TURN FLOW
+    // 12. EVENT & LANDMARK INTRO POSTCARD MODAL + CORE TURN FLOW
     // =========================================================================
-    function showEventModal({ ribbon, ribbonBg, charId, landmarkSvg, bigEmoji, title, subtitle, body, badgeText, badgeBg, canShield, isAI }) {
+    function showEventModal({ ribbon, ribbonBg, charId, landmarkSvg, bigEmoji, title, subtitle, introTitle, introText, body, badgeText, badgeBg, canShield, isAI }) {
       const ch = getChar(charId);
       $("eventTopRibbon").textContent = ribbon;
       $("eventTopRibbon").style.background = ribbonBg || "#fce7f3";
@@ -2038,7 +2089,23 @@
       $("eventLandmarkBox").innerHTML = landmarkSvg ? landmarkSvg : `<span class="text-5xl">${bigEmoji || "✨"}</span>`;
       $("eventTitle").textContent = title;
       $("eventSubtitle").textContent = subtitle;
-      $("eventBody").textContent = body;
+
+      const introBox = $("eventIntroBox");
+      if (introText) {
+        $("eventIntroLabel").textContent = introTitle || "📍 景點簡介";
+        $("eventIntroText").textContent = introText;
+        introBox.classList.remove("hidden");
+      } else {
+        introBox.classList.add("hidden");
+      }
+
+      const bodyEl = $("eventBody");
+      if (body) {
+        bodyEl.textContent = body;
+        bodyEl.classList.remove("hidden");
+      } else {
+        bodyEl.classList.add("hidden");
+      }
 
       const badge = $("eventEffectBadge");
       if (badgeText) {
@@ -2073,6 +2140,17 @@
       });
     }
 
+    function showSecondaryArrivalIntro(player) {
+      if (player.pos > 0 && player.pos < STATIONS.length) {
+        const destSt = STATIONS[player.pos];
+        if (!player.visited.has(destSt.id)) {
+          player.visited.add(destSt.id);
+          player.stamps++;
+        }
+        showTilePopover(destSt, `📍 ${player.name} 抵達`);
+      }
+    }
+
     async function executeTurn() {
       if (state.isBusy || state.gameOver) return;
       state.isBusy = true;
@@ -2084,13 +2162,13 @@
         player.skipTurns--;
         Sound.rest();
         const curSt = STATIONS[player.pos % STATIONS.length];
-        addLog(`💤 ${player.name} 在【${curSt.landmark}】悠閒休息一次！`);
         renderPlayersPanel();
         updateTurnControls();
         await showEventModal({
           ribbon: "♨️ 悠閒休息中", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[curSt.svgKey],
           title: `${player.name} 休息一回合`, subtitle: `📍 ${curSt.landmark}`,
+          introTitle: `📍 ${curSt.landmark}・景點簡介`, introText: curSt.intro,
           body: "吃太飽＆玩太開心啦！充完電下回合繼續環島衝刺！",
           badgeText: "跳過本回合", badgeBg: "#e9d5ff", canShield: false, isAI: player.isAI
         });
@@ -2102,7 +2180,6 @@
         if (Math.random() < 0.45 || player.pos >= 15) {
           player.coins -= 400;
           state.boostActive = true;
-          addLog(`🚄 ${player.name} 買了高鐵加速券！本次擲骰 +2 步！`);
           renderPlayersPanel();
         }
       }
@@ -2117,7 +2194,6 @@
 
       const totalSteps = rollVal + bonusSteps;
       showFloatingRollBadge(rollVal, bonusSteps);
-      addLog(`🎲 ${player.name} 擲出 ${rollVal} 點${bonusSteps ? `（+高鐵2步＝${totalSteps}步）` : ""}！`);
 
       await sleep(320);
       await movePlayerSteps(player, totalSteps);
@@ -2131,10 +2207,19 @@
       let extraTurn = false;
 
       if (st.type === "normal") {
+        Sound.hop(5);
         if (state.mode === "adventure" && st.coin > 0) player.coins += st.coin;
-        addLog(`📍 ${player.name} 抵達【${st.landmark}】${state.mode === "adventure" ? `，旅費 +${st.coin}💰` : "，收集地標戳章！"}`);
         renderPlayersPanel();
-        await sleep(300);
+        await showEventModal({
+          ribbon: "📍 抵達知名景點！", ribbonBg: "#e0f2fe",
+          charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
+          title: st.landmark,
+          subtitle: `${player.name} 抵達第 ${st.id} 站・戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          body: "",
+          badgeText: "📸 觀光打卡完成！", badgeBg: "#bae6fd",
+          canShield: false, isAI: player.isAI
+        });
       } else if (st.type === "boost") {
         Sound.boost();
         player.boostsHit++;
@@ -2144,33 +2229,34 @@
           ribbon: "🚀 幸運升站！", ribbonBg: "#dcfce7",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
-          subtitle: `地標戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
-          body: st.desc, badgeText: `✨ 順風前進 +${st.delta} 格！`, badgeBg: "#bbf7d0",
+          subtitle: `${player.name} 抵達第 ${st.id} 站${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          body: st.desc, badgeText: `✨ 順風前進 +${st.delta} 步！`, badgeBg: "#bbf7d0",
           canShield: false, isAI: player.isAI
         });
-        addLog(`🚀 ${player.name} 在【${st.landmark}】幸運前進 ${st.delta} 格！`);
         await movePlayerSteps(player, st.delta);
         renderPlayersPanel();
         if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
+        showSecondaryArrivalIntro(player);
       } else if (st.type === "retreat") {
         Sound.retreat();
         player.trapsHit++;
         const canShield = state.mode === "adventure" && player.coins >= 300;
         const usedShield = await showEventModal({
-          ribbon: "🌀 搞笑退站陷阱！", ribbonBg: "#ffe4e6",
+          ribbon: "🌀 搞笑退站插曲！", ribbonBg: "#ffe4e6",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
-          title: st.landmark, subtitle: "哎呀遇到環島小插曲！",
-          body: st.desc, badgeText: `💨 後退 ${Math.abs(st.delta)} 格`, badgeBg: "#fecdd3",
+          title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・遇到小插曲！`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
+          body: st.desc, badgeText: `💨 倒退 ${Math.abs(st.delta)} 步`, badgeBg: "#fecdd3",
           canShield, isAI: player.isAI
         });
         if (usedShield) {
           player.coins -= 300;
-          addLog(`☂️ ${player.name} 花 300💰 撐保護傘，平安留在【${st.landmark}】！`);
           renderPlayersPanel();
         } else {
-          addLog(`🌀 ${player.name} 在【${st.landmark}】後退了 ${Math.abs(st.delta)} 格！`);
           await movePlayerSteps(player, st.delta);
           renderPlayersPanel();
+          showSecondaryArrivalIntro(player);
         }
       } else if (st.type === "again") {
         Sound.boost();
@@ -2181,11 +2267,11 @@
           ribbon: "⭐ 環島幸運星！", ribbonBg: "#fef9c3",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
-          subtitle: `好運降臨！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
+          subtitle: `${player.name} 抵達第 ${st.id} 站${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
           body: st.desc, badgeText: "🎲 獲得「再擲一次」機會！", badgeBg: "#fde047",
           canShield: false, isAI: player.isAI
         });
-        addLog(`⭐ ${player.name} 抵達【${st.landmark}】，獲得再擲一次！`);
       } else if (st.type === "rest") {
         Sound.rest();
         player.skipTurns = 1;
@@ -2194,11 +2280,11 @@
         await showEventModal({
           ribbon: "♨️ 太好玩了！", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
-          title: st.landmark, subtitle: "流連忘返的知名景點",
+          title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・流連忘返`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
           body: st.desc, badgeText: "💤 下回合休息 1 次", badgeBg: "#e9d5ff",
           canShield: false, isAI: player.isAI
         });
-        addLog(`♨️ ${player.name} 在【${st.landmark}】流連忘返，下回合休息一次！`);
       } else if (st.type === "chance") {
         Sound.chance();
         const card = CHANCE_CARDS[Math.floor(Math.random() * CHANCE_CARDS.length)];
@@ -2207,59 +2293,36 @@
         const isNegativeMove = card.effect === "move" && card.value < 0;
 
         if (card.effect === "move") {
-          badgeTxt = card.value > 0 ? `🚀 前進 +${card.value} 格` : `🌀 後退 ${Math.abs(card.value)} 格`;
+          badgeTxt = card.value > 0 ? `🚀 前進 +${card.value} 步` : `🌀 倒退 ${Math.abs(card.value)} 步`;
           badgeColor = card.value > 0 ? "#bbf7d0" : "#fecdd3";
           if (state.mode === "adventure" && card.coin > 0) badgeTxt += `・旅費 +${card.coin}💰`;
         } else if (card.effect === "again") {
           badgeTxt = `⭐ 再擲一次！${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
           badgeColor = "#fde047";
-        } else if (card.effect === "rest") {
-          badgeTxt = `☔ 休息 1 回合${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
-          badgeColor = "#e9d5ff";
-        } else if (card.effect === "coin") {
-          badgeTxt = state.mode === "adventure" ? `💰 獲得旅費 +${card.coin}！` : "✨ 獲得幸運歡呼！前進 +1 格！";
-          badgeColor = "#fef08a";
-        } else if (card.effect === "allCoins") {
-          badgeTxt = state.mode === "adventure" ? `📸 全員 +${card.coin}💰・你前進 +1 格！` : "📸 全員大合照・你前進 +1 格！";
-          badgeColor = "#bae6fd";
-        } else if (card.effect === "stamps") {
-          badgeTxt = `📮 紀念戳章 +${card.value}${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
-          badgeColor = "#fbcfe8";
         }
 
         const canShield = isNegativeMove && state.mode === "adventure" && player.coins >= 300;
         const usedShield = await showEventModal({
-          ribbon: `🎁 環島奇遇卡（${st.landmark}）`, ribbonBg: "#ffedd5",
-          charId: card.charId, bigEmoji: card.icon,
-          title: card.title, subtitle: `${player.name} 抽中了角色奇遇事件！`,
+          ribbon: `🍀 環島運氣卡（${st.landmark}）`, ribbonBg: "#ffedd5",
+          charId: card.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
+          title: `${card.icon} ${card.title}`,
+          subtitle: `${player.name} 在【${st.landmark}】抽中運氣卡！`,
+          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro,
           body: card.text, badgeText: badgeTxt, badgeBg: badgeColor,
           canShield, isAI: player.isAI
         });
 
-        if (state.mode === "adventure" && card.coin > 0 && card.effect !== "allCoins") player.coins += card.coin;
-        if (card.effect === "allCoins") {
-          if (state.mode === "adventure") state.players.forEach((pl) => { pl.coins += card.coin; });
-          addLog(`📸 ${card.title}！${player.name} 前進 1 格！`);
-          await movePlayerSteps(player, 1);
-        } else if (card.effect === "coin") {
-          if (state.mode === "classic") { addLog(`🎯 ${card.title}！${player.name} 前進 1 格！`); await movePlayerSteps(player, 1); }
-          else addLog(`🎯 ${player.name} 抽中「${card.title}」，旅費 +${card.coin}💰！`);
-        } else if (card.effect === "stamps") {
-          player.stamps += card.value;
-          addLog(`📮 ${player.name} 收集隱藏印章 +${card.value}！`);
-        } else if (card.effect === "again") {
+        if (state.mode === "adventure" && card.coin > 0) player.coins += card.coin;
+        if (card.effect === "again") {
           extraTurn = true;
-          addLog(`🎀 ${player.name} 抽中「${card.title}」，再擲一次！`);
-        } else if (card.effect === "rest") {
-          player.skipTurns = 1;
-          addLog(`☔ ${player.name} 遇到午後雷陣雨，下回合休息一次！`);
         } else if (card.effect === "move") {
           if (usedShield) {
             player.coins -= 300;
-            addLog(`☂️ ${player.name} 用保護傘擋下了「${card.title}」！`);
           } else {
-            addLog(`🎁 ${player.name} 抽中「${card.title}」，${card.value > 0 ? "前進" : "後退"} ${Math.abs(card.value)} 格！`);
+            if (card.value > 0) player.boostsHit++;
+            else player.trapsHit++;
             await movePlayerSteps(player, card.value);
+            if (player.pos < STATIONS.length) showSecondaryArrivalIntro(player);
           }
         }
         renderPlayersPanel();
