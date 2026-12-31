@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>環島大冒險</title>
-  <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從龍虎塔出發環島一周！" />
+  <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從 85大樓出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
   <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="環島大冒險" />
-  <link rel="manifest" href="./manifest.json?v=7" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=7" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=7" />
+  <link rel="manifest" href="./manifest.json?v=8" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
@@ -379,7 +379,7 @@
           環島大冒險
         </h1>
         <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1">
-          從龍虎塔出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
+          從 85大樓出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
         </p>
       </div>
 
@@ -415,7 +415,7 @@
           </div>
           <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#5a4358] cursor-pointer">
             <input type="checkbox" id="exactFinishToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
-            <span>須剛好點數停在龍虎塔才獲勝</span>
+            <span>須剛好點數停在 85大樓才獲勝</span>
           </label>
         </div>
       </div>
@@ -435,7 +435,7 @@
           📖 玩法說明
         </button>
         <button id="btnStartGame" type="button" class="kawaii-btn bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-9 py-3 text-lg">
-          🚀 從龍虎塔出發去環島！
+          🚀 從 85大樓出發去環島！
         </button>
       </div>
     </div>
@@ -649,7 +649,7 @@
   <div id="victoryModal" class="hidden fixed inset-0 z-60 bg-[#2d1e2b]/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="kawaii-card w-full max-w-lg p-6 text-center anim-pop relative overflow-hidden">
       <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548] mb-3">
-        🏆 環島一周・凱旋回到龍虎塔！
+        🏆 環島一周・凱旋回到 85大樓！
       </div>
       <div class="relative inline-block mb-1">
         <div class="text-4xl -mb-3 relative z-10 anim-float">👑</div>
@@ -684,15 +684,15 @@
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標與操作</div>
-          點擊左下角 <strong>3D 骰子</strong> 擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong>龍虎塔</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先環島一周回到龍虎塔就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
+          點擊左下角 <strong>3D 骰子</strong> 擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong> 85大樓</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先環島一周回到 85大樓就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件（經典競速）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🍀 <strong>運氣卡（5 站）</strong>：安平古堡、西螺大橋、高美濕地、大溪老街、太魯閣牌坊，抽出趣味旅遊理由讓你前進、倒退或再擲一次！</li>
-            <li>🚀 <strong>+1 / +2 升站</strong>：阿里山小火車（+2）、鹿野熱氣球（+1），順風前進！</li>
+            <li>🍀 <strong>運氣卡（5 站）</strong>：安平古堡、北港朝天宮、台中歌劇院、石門水庫、太魯閣，抽出趣味旅遊理由讓你前進、倒退或再擲一次！</li>
+            <li>🚀 <strong>+1 / +2 升站</strong>：阿里山（+2）、三仙台（+1），順風前進！</li>
             <li>🌀 <strong>-2 / -3 退站</strong>：龍騰斷橋（-2）、鵝鑾鼻燈塔（-3），遇到小插曲倒退！</li>
-            <li>⭐ <strong>再擲一次</strong>：日月潭纜車、101大樓，獲得額外一次擲骰機會！</li>
+            <li>⭐ <strong>再擲一次</strong>：日月潭、101大樓，獲得額外一次擲骰機會！</li>
             <li>♨️ <strong>休 1 回</strong>：八卦山大佛、龜山島，流連忘返休息 1 回合！</li>
           </ul>
         </div>
@@ -719,36 +719,36 @@
 
     const CHARACTERS = [
       {
-        id: "kuromi", name: "庫洛米", shortName: "庫洛米", subtitle: "小惡魔粉骷髏兔",
+        id: "kuromi", name: "庫洛米", shortName: "庫洛米", subtitle: "粉骷髏俏皮小惡魔",
         color: "#9333ea", beacon: "#c084fc", bg: "#f5e8ff",
         activeBg: "linear-gradient(135deg, #ead4ff 0%, #d4a6ff 100%)", activeBorder: "#7e22ce",
         quote: "哼哼，本小姐可是環島第一名！",
-        img: "./icons/char-kuromi.png?v=7",
-        svg: mkAvatarImg("./icons/char-kuromi.png?v=7", "庫洛米")
+        img: "./icons/char-kuromi.png?v=8",
+        svg: mkAvatarImg("./icons/char-kuromi.png?v=8", "庫洛米")
       },
       {
         id: "kitty", name: "凱蒂貓", shortName: "凱蒂貓", subtitle: "紅蝴蝶結小白貓",
         color: "#e11d48", beacon: "#fb7185", bg: "#ffe8ee",
         activeBg: "linear-gradient(135deg, #ffd1dc 0%, #ffa0b6 100%)", activeBorder: "#be123c",
         quote: "帶著紅蝴蝶結環遊台灣最開心♪",
-        img: "./icons/char-kitty.png?v=7",
-        svg: mkAvatarImg("./icons/char-kitty.png?v=7", "凱蒂貓")
+        img: "./icons/char-kitty.png?v=8",
+        svg: mkAvatarImg("./icons/char-kitty.png?v=8", "凱蒂貓")
       },
       {
         id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
         color: "#0284c7", beacon: "#38bdf8", bg: "#e0f4ff",
         activeBg: "linear-gradient(135deg, #c2ebff 0%, #7dd3fc 100%)", activeBorder: "#0369a1",
         quote: "乘著軟綿綿白雲飛遍全台灣囉～",
-        img: "./icons/char-cinna.png?v=7",
-        svg: mkAvatarImg("./icons/char-cinna.png?v=7", "大耳狗")
+        img: "./icons/char-cinna.png?v=8",
+        svg: mkAvatarImg("./icons/char-cinna.png?v=8", "大耳狗")
       },
       {
         id: "shin", name: "蠟筆小新", shortName: "小新", subtitle: "濃眉動感小頑童",
         color: "#ea580c", beacon: "#fb923c", bg: "#ffedd5",
         activeBg: "linear-gradient(135deg, #ffe0b5 0%, #fdb674 100%)", activeBorder: "#c2410c",
         quote: "動感光波～出發去吃遍台灣美食！",
-        img: "./icons/char-shin.png?v=7",
-        svg: mkAvatarImg("./icons/char-shin.png?v=7", "蠟筆小新")
+        img: "./icons/char-shin.png?v=8",
+        svg: mkAvatarImg("./icons/char-shin.png?v=8", "蠟筆小新")
       }
     ];
 
@@ -776,20 +776,22 @@
     };
 
     // =========================================================================
-    // 3. 19 HAND-CRAFTED RECOGNIZABLE TAIWAN LANDMARK SVG ICONS (48x48)
+    // 3. HAND-CRAFTED RECOGNIZABLE TAIWAN LANDMARK SVG ICONS (48x48)
     // =========================================================================
     const LANDMARK_SVGS = {
-      longhu: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="24" cy="40" rx="20" ry="5" fill="#7dd3fc" stroke="#4a3548" stroke-width="2"/>
-        <rect x="9" y="21" width="10" height="17" fill="#fef08a" stroke="#4a3548" stroke-width="2"/>
-        <path d="M6 22 L14 14 L22 22 Z" fill="#f43f5e" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M8 15 L14 8 L20 15 Z" fill="#f43f5e" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
-        <rect x="29" y="21" width="10" height="17" fill="#fef08a" stroke="#4a3548" stroke-width="2"/>
-        <path d="M26 22 L34 14 L42 22 Z" fill="#fb923c" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M28 15 L34 8 L40 15 Z" fill="#fb923c" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M11 38 Q14 29 17 38 Z" fill="#22c55e" stroke="#4a3548" stroke-width="1.8"/>
-        <path d="M31 38 Q34 29 37 38 Z" fill="#f97316" stroke="#4a3548" stroke-width="1.8"/>
-        <line x1="19" y1="34" x2="29" y2="34" stroke="#f43f5e" stroke-width="2.6"/>
+      t85: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="24" cy="42" rx="19" ry="4" fill="#7dd3fc" stroke="#4a3548" stroke-width="1.8"/>
+        <line x1="24" y1="3" x2="24" y2="10" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="3.5" r="1.8" fill="#fb7185"/>
+        <path d="M18 14 L24 9 L30 14 L30 22 L38 22 L38 41 L29 41 L29 29 L19 29 L19 41 L10 41 L10 22 L18 22 Z" fill="#38bdf8" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="20" y="14" width="8" height="12" fill="#7dd3fc"/>
+        <g fill="#fef08a">
+          <rect x="21.5" y="16" width="2" height="2.4"/><rect x="24.5" y="16" width="2" height="2.4"/>
+          <rect x="21.5" y="20" width="2" height="2.4"/><rect x="24.5" y="20" width="2" height="2.4"/>
+          <rect x="13" y="26" width="3" height="3"/><rect x="13" y="32" width="3" height="3"/>
+          <rect x="32" y="26" width="3" height="3"/><rect x="32" y="32" width="3" height="3"/>
+        </g>
+        <path d="M19 41 L19 29 L29 29 L29 41" fill="none" stroke="#4a3548" stroke-width="2"/>
       </svg>`,
       anping: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="27" width="36" height="14" rx="2" fill="#dc6843" stroke="#4a3548" stroke-width="2.2"/>
@@ -799,32 +801,31 @@
         <rect x="21" y="17" width="6" height="6" rx="1" fill="#38bdf8" stroke="#4a3548" stroke-width="1.6"/>
         <path d="M21 41 L21 33 Q24 30 27 33 L27 41 Z" fill="#7c2d12" stroke="#4a3548" stroke-width="1.8"/>
       </svg>`,
-      sheri: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="39" width="28" height="4" rx="2" fill="#94a3b8" stroke="#4a3548" stroke-width="1.8"/>
-        <path d="M15 39 L15 12 L22 7 L22 39 Z" fill="#b45309" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M26 39 L26 9 L33 15 L33 39 Z" fill="#d97706" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="24" cy="21" r="4" fill="#fde047" stroke="#f97316" stroke-width="1.6"/>
-        <line x1="24" y1="12" x2="24" y2="36" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>`,
       alishan: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="38" cy="14" r="6" fill="#fbcfe8" stroke="#4a3548" stroke-width="1.8"/>
-        <circle cx="33" cy="18" r="4.5" fill="#f9a8d4" stroke="#4a3548" stroke-width="1.8"/>
-        <line x1="37" y1="20" x2="37" y2="34" stroke="#92400e" stroke-width="2.6"/>
-        <circle cx="14" cy="13" r="3.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="19" cy="10" r="4.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-        <rect x="11" y="16" width="5" height="8" rx="1" fill="#4a3548"/>
-        <rect x="8" y="23" width="26" height="12" rx="3" fill="#ef4444" stroke="#4a3548" stroke-width="2.2"/>
-        <rect x="23" y="17" width="11" height="10" rx="2" fill="#dc2626" stroke="#4a3548" stroke-width="2.2"/>
-        <rect x="25.5" y="19.5" width="6" height="5" rx="1" fill="#bae6fd" stroke="#4a3548" stroke-width="1.5"/>
-        <circle cx="14" cy="37" r="4" fill="#fde047" stroke="#4a3548" stroke-width="2.2"/>
-        <circle cx="28" cy="37" r="4" fill="#fde047" stroke="#4a3548" stroke-width="2.2"/>
+        <circle cx="15" cy="12" r="6.5" fill="#fde047" stroke="#f97316" stroke-width="1.8"/>
+        <path d="M3 29 L16 14 L28 29 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M17 29 L30 12 L44 29 Z" fill="#22c55e" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="38" cy="16" r="5" fill="#fbcfe8" stroke="#4a3548" stroke-width="1.6"/>
+        <circle cx="34" cy="19" r="3.5" fill="#f9a8d4" stroke="#4a3548" stroke-width="1.5"/>
+        <path d="M4 30 Q10 25 16 29 Q22 24 29 29 Q36 25 44 30 L44 35 L4 35 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+        <rect x="10" y="29" width="23" height="9" rx="2.5" fill="#ef4444" stroke="#4a3548" stroke-width="2"/>
+        <rect x="23" y="24" width="10" height="8" rx="2" fill="#dc2626" stroke="#4a3548" stroke-width="2"/>
+        <rect x="25.5" y="26" width="5" height="4" rx="1" fill="#bae6fd" stroke="#4a3548" stroke-width="1.3"/>
+        <circle cx="15" cy="39.5" r="3.2" fill="#fde047" stroke="#4a3548" stroke-width="1.8"/>
+        <circle cx="28" cy="39.5" r="3.2" fill="#fde047" stroke="#4a3548" stroke-width="1.8"/>
       </svg>`,
-      xiluo: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 35 Q14 32 24 35 T44 35 L44 41 L4 41 Z" fill="#7dd3fc"/>
-        <path d="M5 31 Q14 14 24 31 Q34 14 43 31" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linejoin="round"/>
-        <path d="M9 31 L14 20 L19 31 M29 31 L34 20 L39 31" fill="none" stroke="#dc2626" stroke-width="2.2"/>
-        <line x1="4" y1="31" x2="44" y2="31" stroke="#b91c1c" stroke-width="3.8" stroke-linecap="round"/>
-        <line x1="24" y1="31" x2="24" y2="40" stroke="#4a3548" stroke-width="3"/>
+      beigang: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="38" width="36" height="4.5" rx="1.5" fill="#cbd5e1" stroke="#4a3548" stroke-width="1.8"/>
+        <rect x="10" y="24" width="28" height="14" fill="#fef3c7" stroke="#4a3548" stroke-width="2"/>
+        <rect x="12" y="24" width="3.5" height="14" fill="#ef4444" stroke="#4a3548" stroke-width="1.4"/>
+        <rect x="32.5" y="24" width="3.5" height="14" fill="#ef4444" stroke="#4a3548" stroke-width="1.4"/>
+        <path d="M20 38 L20 30 Q24 27 28 30 L28 38 Z" fill="#991b1b" stroke="#4a3548" stroke-width="1.8"/>
+        <path d="M4 25 Q12 22 15 17 L33 17 Q36 22 44 25 Z" fill="#f97316" stroke="#4a3548" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M9 17 Q16 14 19 9 L29 9 Q32 14 39 17 Z" fill="#fbbf24" stroke="#4a3548" stroke-width="2.1" stroke-linejoin="round"/>
+        <line x1="17" y1="9" x2="31" y2="9" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="18" y="20" width="12" height="4.2" rx="1" fill="#fde047" stroke="#4a3548" stroke-width="1.5"/>
+        <circle cx="8" cy="30" r="3" fill="#ef4444" stroke="#4a3548" stroke-width="1.5"/>
+        <circle cx="40" cy="30" r="3" fill="#ef4444" stroke="#4a3548" stroke-width="1.5"/>
       </svg>`,
       bagua: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="17" r="11" fill="#fef08a" opacity="0.85"/>
@@ -836,35 +837,29 @@
         <path d="M21 19 Q24 21 27 19" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>
       </svg>`,
       sunmoon: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 33 L16 20 L28 33 Z" fill="#86efac" stroke="#4a3548" stroke-width="2"/>
-        <path d="M22 33 L34 18 L44 33 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2"/>
-        <ellipse cx="24" cy="37" rx="20" ry="6" fill="#38bdf8" stroke="#4a3548" stroke-width="2"/>
-        <line x1="4" y1="12" x2="44" y2="7" stroke="#4a3548" stroke-width="2.4"/>
-        <line x1="24" y1="9.5" x2="24" y2="16" stroke="#4a3548" stroke-width="2.2"/>
-        <rect x="16" y="16" width="16" height="13" rx="4" fill="#fb7185" stroke="#4a3548" stroke-width="2.2"/>
-        <rect x="19" y="19" width="10" height="5" rx="1.5" fill="#e0f2fe" stroke="#4a3548" stroke-width="1.4"/>
+        <circle cx="13" cy="11" r="4.8" fill="#fde047" stroke="#f59e0b" stroke-width="1.6"/>
+        <path d="M36 7 A4.6 4.6 0 1 0 39 14 A3.5 3.5 0 1 1 36 7 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1.3"/>
+        <path d="M3 29 L15 16 L27 29 Z" fill="#86efac" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 29 L33 15 L45 29 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="35" rx="20" ry="7.5" fill="#38bdf8" stroke="#4a3548" stroke-width="2"/>
+        <ellipse cx="24" cy="31.5" rx="7" ry="2.6" fill="#22c55e" stroke="#4a3548" stroke-width="1.5"/>
+        <rect x="21.5" y="25" width="5" height="6" fill="#fef08a" stroke="#4a3548" stroke-width="1.5"/>
+        <path d="M19 25.5 L24 20.5 L29 25.5 Z" fill="#ef4444" stroke="#4a3548" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M11 37.5 Q16 35.5 21 37.5 M27 38.5 Q33 36.5 38 38.5" fill="none" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`,
-      gaomei: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="24" cy="28" r="10" fill="#fb923c"/>
-        <rect x="4" y="29" width="40" height="12" rx="3" fill="#fde68a" stroke="#4a3548" stroke-width="2"/>
-        <path d="M18 41 L22 29 L26 29 L30 41 Z" fill="#a16207" stroke="#4a3548" stroke-width="1.8"/>
-        <line x1="13" y1="29" x2="13" y2="14" stroke="#4a3548" stroke-width="2"/>
-        <path d="M13 14 L13 6 M13 14 L20 18 M13 14 L6 18" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="35" y1="29" x2="35" y2="15" stroke="#4a3548" stroke-width="2"/>
-        <path d="M35 15 L35 8 M35 15 L41 19 M35 15 L29 19" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
+      opera: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="24" cy="40" rx="20" ry="4.5" fill="#7dd3fc" stroke="#4a3548" stroke-width="1.8"/>
+        <rect x="6" y="13" width="36" height="25" rx="4" fill="#fffdf9" stroke="#4a3548" stroke-width="2.2"/>
+        <path d="M10 38 C10 28 15 26 15 20 C15 16 12 14 10 13 L21 13 C19 15 18 17 18 20 C18 26 22 28 22 38 Z" fill="#fde68a" stroke="#4a3548" stroke-width="1.8"/>
+        <path d="M26 38 C26 28 30 26 30 20 C30 17 29 15 27 13 L38 13 C36 14 33 16 33 20 C33 26 38 28 38 38 Z" fill="#bae6fd" stroke="#4a3548" stroke-width="1.8"/>
+        <path d="M21 38 C21 31 27 31 27 38 Z" fill="#fb923c" stroke="#4a3548" stroke-width="1.8"/>
+        <line x1="6" y1="38" x2="42" y2="38" stroke="#4a3548" stroke-width="2.2"/>
       </svg>`,
       longteng: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path d="M6 40 L6 18 L12 16 L18 19 L22 15 L28 19 L35 15 L42 18 L42 40 L35 40 L35 28 Q31 22 27 28 L27 40 L21 40 L21 28 Q17 22 13 28 L13 40 Z" fill="#c2593f" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
         <circle cx="11" cy="17" r="4" fill="#4ade80" stroke="#4a3548" stroke-width="1.6"/>
         <circle cx="35" cy="16" r="4.5" fill="#22c55e" stroke="#4a3548" stroke-width="1.6"/>
         <line x1="4" y1="40" x2="44" y2="40" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>`,
-      dongmen: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="25" width="32" height="15" rx="2" fill="#e2e8f0" stroke="#4a3548" stroke-width="2.2"/>
-        <path d="M18 40 L18 32 Q24 27 30 32 L30 40 Z" fill="#4a3548"/>
-        <rect x="13" y="16" width="22" height="10" fill="#f87171" stroke="#4a3548" stroke-width="2.2"/>
-        <path d="M6 17 Q14 14 16 10 L32 10 Q34 14 42 17 Z" fill="#fbbf24" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M11 11 Q24 4 37 11" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
       </svg>`,
       neiwan: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path d="M4 37 Q24 31 44 37 L44 42 L4 42 Z" fill="#67e8f9"/>
@@ -876,12 +871,16 @@
         <line x1="24" y1="22" x2="24" y2="30" stroke="#4a3548" stroke-width="1.5"/>
         <line x1="29" y1="21" x2="29" y2="30" stroke="#4a3548" stroke-width="1.5"/>
       </svg>`,
-      daxi: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 40 L8 20 L14 20 Q24 6 34 20 L40 20 L40 40 Z" fill="#fcd34d" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="24" cy="17" r="4" fill="#f97316" stroke="#4a3548" stroke-width="1.8"/>
-        <path d="M13 40 L13 29 Q17 26 21 29 L21 40 M27 40 L27 29 Q31 26 35 29 L35 40" fill="#fef3c7" stroke="#4a3548" stroke-width="2"/>
-        <circle cx="11" cy="25" r="3" fill="#ef4444" stroke="#4a3548" stroke-width="1.5"/>
-        <circle cx="37" cy="25" r="3" fill="#ef4444" stroke="#4a3548" stroke-width="1.5"/>
+      shimen: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 22 L15 10 L26 22 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M21 22 L35 9 L45 22 Z" fill="#22c55e" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="9" cy="17" r="3.6" fill="#fb923c" stroke="#4a3548" stroke-width="1.5"/>
+        <circle cx="39" cy="16" r="3.6" fill="#f43f5e" stroke="#4a3548" stroke-width="1.5"/>
+        <rect x="5" y="21" width="38" height="17" rx="2" fill="#e2e8f0" stroke="#4a3548" stroke-width="2.1"/>
+        <path d="M12 21 L12 38 M20 21 L20 38 M28 21 L28 38 M36 21 L36 38" stroke="#64748b" stroke-width="1.8"/>
+        <path d="M13 24 L19 24 L18 39 L14 39 Z M21 24 L27 24 L26 39 L22 39 Z M29 24 L35 24 L34 39 L30 39 Z" fill="#38bdf8"/>
+        <path d="M4 38 Q12 34 20 38 Q28 34 36 38 Q41 35 44 38 L44 43 L4 43 Z" fill="#7dd3fc" stroke="#4a3548" stroke-width="1.6"/>
+        <path d="M15 26 L15 35 M24 26 L24 35 M32 26 L32 35" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`,
       yehliu: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path d="M4 37 Q14 33 24 37 T44 37 L44 42 L4 42 Z" fill="#38bdf8"/>
@@ -897,18 +896,6 @@
         <path d="M15 29 L33 29 L31 35 L17 35 Z" fill="#7dd3fc" stroke="#4a3548" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M14 35 L34 35 L35 42 L13 42 Z" fill="#0ea5e9" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
       </svg>`,
-      zhengbin: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="34" width="40" height="8" rx="3" fill="#7dd3fc"/>
-        <rect x="6" y="16" width="8" height="19" fill="#fb7185" stroke="#4a3548" stroke-width="1.8"/>
-        <rect x="14" y="13" width="8" height="22" fill="#fde047" stroke="#4a3548" stroke-width="1.8"/>
-        <rect x="22" y="17" width="8" height="18" fill="#60a5fa" stroke="#4a3548" stroke-width="1.8"/>
-        <rect x="30" y="14" width="8" height="21" fill="#4ade80" stroke="#4a3548" stroke-width="1.8"/>
-        <rect x="38" y="18" width="5" height="17" fill="#fb923c" stroke="#4a3548" stroke-width="1.8"/>
-        <g fill="#ffffff">
-          <rect x="8.5" y="21" width="3" height="3"/><rect x="16.5" y="18" width="3" height="3"/>
-          <rect x="24.5" y="22" width="3" height="3"/><rect x="32.5" y="19" width="3" height="3"/>
-        </g>
-      </svg>`,
       guishan: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <path d="M4 33 Q14 29 24 33 T44 33 L44 41 L4 41 Z" fill="#38bdf8"/>
         <path d="M7 33 C10 21 19 14 27 17 C31 19 32 23 35 23 C39 23 42 26 42 33 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2.3" stroke-linejoin="round"/>
@@ -916,19 +903,22 @@
         <circle cx="38" cy="27.5" r="1.4" fill="#4a3548"/>
       </svg>`,
       taroko: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 40 L3 14 L14 22 L12 40 Z" fill="#cbd5e1" stroke="#4a3548" stroke-width="2"/>
-        <path d="M45 40 L45 12 L34 22 L36 40 Z" fill="#cbd5e1" stroke="#4a3548" stroke-width="2"/>
-        <rect x="13" y="21" width="3.5" height="19" fill="#ef4444" stroke="#4a3548" stroke-width="1.8"/>
-        <rect x="31.5" y="21" width="3.5" height="19" fill="#ef4444" stroke="#4a3548" stroke-width="1.8"/>
+        <path d="M16 42 Q24 34 32 42 Z" fill="#2dd4bf"/>
+        <path d="M3 41 L3 9 L16 18 L13 41 Z" fill="#cbd5e1" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M45 41 L45 8 L32 18 L35 41 Z" fill="#e2e8f0" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15 41 Q24 31 33 41" fill="#38bdf8" stroke="#4a3548" stroke-width="1.6"/>
+        <rect x="13" y="21" width="3.5" height="19" fill="#ef4444" stroke="#4a3548" stroke-width="1.7"/>
+        <rect x="31.5" y="21" width="3.5" height="19" fill="#ef4444" stroke="#4a3548" stroke-width="1.7"/>
         <path d="M9 21 L24 14 L39 21 Z" fill="#dc2626" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
         <rect x="18" y="21" width="12" height="5" fill="#fde047" stroke="#4a3548" stroke-width="1.6"/>
       </svg>`,
-      luye: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 40 Q16 32 28 38 T44 37 L44 42 L4 42 Z" fill="#86efac"/>
-        <path d="M24 5 C34 5 39 12 39 20 C39 27 31 32 28 35 L20 35 C17 32 9 27 9 20 C9 12 14 5 24 5 Z" fill="#fb7185" stroke="#4a3548" stroke-width="2.2"/>
-        <path d="M24 5 C29 9 29 27 26 35 L22 35 C19 27 19 9 24 5 Z" fill="#fde047" stroke="#4a3548" stroke-width="1.6"/>
-        <path d="M12 18 Q24 22 36 18" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
-        <rect x="20" y="37" width="8" height="5" rx="1.5" fill="#d97706" stroke="#4a3548" stroke-width="1.8"/>
+      sanxiantai: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="13" r="6" fill="#fde047" stroke="#fb923c" stroke-width="1.8"/>
+        <path d="M27 33 L32 17 L37 25 L41 15 L45 33 Z" fill="#4ade80" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M3 34 Q14 30 24 34 T45 34 L45 42 L3 42 Z" fill="#38bdf8" stroke="#4a3548" stroke-width="1.6"/>
+        <path d="M4 34 Q8 22 12 33 Q16 20 20 33 Q24 22 28 33 Q32 23 36 33" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 34 Q8 22 12 33 Q16 20 20 33 Q24 22 28 33 Q32 23 36 33" fill="none" stroke="#fef3c7" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M8 38.5 Q16 36.5 24 38.5 T40 38.5" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
       </svg>`,
       eluanbi: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <line x1="22" y1="10" x2="10" y2="7" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
@@ -946,52 +936,52 @@
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
     const STATIONS = [
-      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "龍虎塔",       svgKey: "longhu",   ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
-        intro: "位在蓮池潭畔的七層雙寶塔，塔前設有巨大的龍口與虎口通道。在地習俗「入龍喉、出虎口」象徵趨吉避凶、好運滿滿！",
-        desc: "從熱鬧的龍虎塔起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
-      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",   ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
+      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "85大樓",       svgKey: "t85",        ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
+        intro: "高雄最具代表性的港灣地標摩天大樓，高達 378 公尺，獨特的雙柱造型巧妙融入「高」字意象，曾是全台灣最高建築，也是最閃耀的南台灣天際線！",
+        desc: "從氣勢十足的 85大樓起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
+      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
         intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
         desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
-      { id: 2,  countyId: "Q", fill: "#a3d977", landmark: "阿里山小火車", svgKey: "alishan",  ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
-        intro: "世界少見的百年高山森林鐵路，以可愛的鮮紅車廂與「之字形」爬坡工法聞名。春天穿梭粉紅櫻花林間，還能欣賞壯觀日出與雲海！",
-        desc: "搭上紅色森林小火車穿越櫻花林，順風加速前進 2 步！" },
-      { id: 3,  countyId: "P", fill: "#c792ea", landmark: "西螺大橋",     svgKey: "xiluo",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
-        intro: "橫跨濁水溪的大紅色鋼架拱橋，1953 年完工時曾是遠東第一大橋。醒目紅橋配上一望無際的河岸綠田，是台灣最經典的懷舊地標之一！",
-        desc: "漫步經典大紅鋼架拱橋碰運氣，抽一張「環島運氣卡」！" },
-      { id: 4,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",    ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
+      { id: 2,  countyId: "Q", fill: "#a3d977", landmark: "阿里山",       svgKey: "alishan",    ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
+        intro: "享譽國際的高山森林勝地，以「日出、雲海、晚霞、森林、高山小火車」五奇聞名。春天滿山粉紅櫻花綻放，搭著紅色小火車穿梭神木間超夢幻！",
+        desc: "在阿里山迎著曙光搭小火車穿越雲海，順風加速前進 2 步！" },
+      { id: 3,  countyId: "P", fill: "#c792ea", landmark: "北港朝天宮",   svgKey: "beigang",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
+        intro: "建於清康熙年間的國定古蹟，是台灣歷史最悠久的媽祖信仰中心之一。華麗剪黏屋脊、精雕木構與熱鬧老街美食，洋溢滿滿在地人情味！",
+        desc: "在北港朝天宮虔誠祈福求好運，抽一張「環島運氣卡」！" },
+      { id: 4,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",      ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
         intro: "高約 22 公尺的莊嚴黑色釋迦牟尼大佛坐落山頭，是台灣最具代表性的宗教名勝之一。從佛前廣場能遠眺廣闊平原與金色夕陽！",
         desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
-      { id: 5,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭纜車",   svgKey: "sunmoon",  ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
-        intro: "串聯湖畔與山谷的高空景觀纜車，能從空中 360 度俯瞰如翠綠寶石般的湖水與層層山巒，搭乘透明水晶車廂更是夢幻又刺激！",
-        desc: "搭水晶纜車俯瞰絕美湖景超好運，獲得「再擲一次」機會！" },
-      { id: 6,  countyId: "B", fill: "#7dd3fc", landmark: "高美濕地",     svgKey: "gaomei",   ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
-        intro: "擁有豐富潮間帶生態與招潮蟹的海岸濕地，長長木棧道一路延伸入海。傍晚時整排白色風車倒映在金色水面，被譽為「台灣天空之鏡」！",
-        desc: "在夢幻天空之鏡邊賞夕陽邊試手氣，抽一張「環島運氣卡」！" },
-      { id: 7,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng", ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
+      { id: 5,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭",       svgKey: "sunmoon",    ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
+        intro: "台灣面積最大的天然高山湖泊，以拉魯島為界，北半湖形如日輪、南半湖狀似月鉤。群山環抱碧綠湖水，搭船遊湖與環湖單車道都美如仙境！",
+        desc: "漫遊如詩如畫的日月潭超好運，獲得「再擲一次」機會！" },
+      { id: 6,  countyId: "B", fill: "#7dd3fc", landmark: "台中歌劇院",   svgKey: "opera",      ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
+        intro: "由建築大師伊東豊雄設計的世界級藝術殿堂，整座建築以流暢有機的無樑柱「曲牆」與「壺中居」美聲涵洞聞名，被譽為世界九大新地標！",
+        desc: "在夢幻曲牆建築台中歌劇院欣賞演出試手氣，抽一張「環島運氣卡」！" },
+      { id: 7,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng",   ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
         intro: "又稱魚藤坪斷橋，由紅磚與糯米灰漿精工砌成，曾被譽為台灣鐵路藝術極品。歷經地震後長滿青翠樹根的紅磚拱橋依然壯麗迷人！",
         desc: "走到斷橋發現前方沒路啦！只好繞道回頭倒退 2 步！" },
-      { id: 8,  countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",   ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
+      { id: 8,  countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",     ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
         intro: "橫跨清澈油羅溪的雙橋墩大吊橋，全長 147 公尺，走起來微微晃動充滿樂趣。橋旁就是熱鬧山城老街，能品嚐野薑花粽與擂茶！",
         desc: "走過山谷大吊橋吃熱騰騰野薑花粽，輕鬆收集地標戳章！" },
-      { id: 9,  countyId: "H", fill: "#bef264", landmark: "大溪老街",     svgKey: "daxi",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
-        intro: "保留全台最華麗的巴洛克式牌樓立面，每棟老屋山牆上都雕滿花鳥與吉祥圖案。走在古色古香街道上，處處飄散現滷黑豆干香氣！",
-        desc: "在華麗巴洛克老街邊逛邊試手氣，抽一張「環島運氣卡」！" },
-      { id: 10, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",   ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
+      { id: 9,  countyId: "H", fill: "#bef264", landmark: "石門水庫",     svgKey: "shimen",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
+        intro: "北台灣重要的多功能水庫，擁有氣勢壯觀的溢洪道大壩與碧綠寬闊湖景。四季景色迷人，秋冬滿山楓紅映照湖面，還能品嚐特色活魚料理！",
+        desc: "在風景壯闊的石門水庫大壩賞湖試手氣，抽一張「環島運氣卡」！" },
+      { id: 10, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",     ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
         intro: "歷經數千年海浪與東北季風雕塑而成的奇特蕈狀岩，從側面看宛如優雅高貴的女王頭像，周邊還有燭台石、仙女鞋等大自然鬼斧神工！",
         desc: "在北海岸奇岩女王頭前留影打卡，欣賞大自然的藝術傑作！" },
-      { id: 11, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",     ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
+      { id: 11, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",       ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
         intro: "高達 508 公尺的竹節造型摩天大樓，象徵節節高升，曾蟬聯世界第一高樓。高空觀景台與巨大的金色風阻尼球是全台最閃耀的天際線！",
         desc: "登上全台最高地標好運加倍！獲得「再擲一次」機會！" },
-      { id: 12, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",  ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
+      { id: 12, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
         intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
         desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
-      { id: 13, countyId: "U", fill: "#86efac", landmark: "太魯閣牌坊",   svgKey: "taroko",   ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
-        intro: "東西橫貫公路東端起點的經典中式大牌坊，後方緊鄰鬼斧神工的大理石立霧溪峽谷。高聳峭壁與碧綠溪水交織出世界級自然奇景！",
-        desc: "大理石峽谷充滿冒險氣息，抽一張「環島運氣卡」！" },
-      { id: 14, countyId: "V", fill: "#fdba74", landmark: "鹿野熱氣球",   svgKey: "luye",     ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
-        intro: "廣闊翠綠的山谷大草原，每年夏天都會升起數十顆繽紛造型熱氣球，在藍天白雲下緩緩飄浮，是台灣最浪漫夢幻的空中嘉年華！",
-        desc: "搭彩色熱氣球乘風翱翔！搶先前進 1 步逼近終點！" },
-      { id: 15, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",  ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
+      { id: 13, countyId: "U", fill: "#86efac", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
+        intro: "世界級的大理石峽谷自然奇景，由立霧溪數百萬年切鑿出高聳陡峭的壯麗斷崖。經典紅金大牌坊、高聳峭壁與碧綠溪水令人嘆為觀止！",
+        desc: "穿梭壯麗的太魯閣大理石峽谷，抽一張「環島運氣卡」！" },
+      { id: 14, countyId: "V", fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
+        intro: "由離岸小島與珊瑚礁海岸構成的東海岸勝景，最醒目的是橫跨碧海、如巨龍般起伏的八拱跨海步橋，更是迎接太平洋第一道曙光的絕佳聖地！",
+        desc: "走過三仙台八拱跨海步橋迎向曙光！搶先前進 1 步逼近終點！" },
+      { id: 15, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",    ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
         intro: "聳立在台灣最南端岬角的純白燈塔，建於 1883 年，因燈光射程極遠而被譽為「東亞之光」。周圍環繞椰林草原與湛藍大海！",
         desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
     ];
@@ -2312,7 +2302,7 @@
       startConfetti();
 
       const ch = getChar(winner.charId);
-      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到龍虎塔，勇奪冠軍！！`);
+      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到 85大樓，勇奪冠軍！！`);
       renderPlayersPanel();
       updateTurnControls();
 
@@ -2371,7 +2361,7 @@
       updateTurnControls();
 
       $("diceCube").style.transform = `rotateX(${state.diceRot.x}deg) rotateY(${state.diceRot.y}deg)`;
-      addLog("🏁 全部旅人在【龍虎塔】集合完畢！點擊地標可看景點介紹！");
+      addLog("🏁 全部旅人在【85大樓】集合完畢！點擊地標可看景點介紹！");
 
       if (state.players[0].isAI) setTimeout(() => executeTurn(), 800);
     }
