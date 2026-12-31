@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>台灣環島萌萌大冒險｜高雄出發・平板同樂桌遊</title>
+  <meta name="description" content="適合 2 至 4 人在平板遊玩的可愛台灣環島桌遊，從高雄出發環島一周，融合環島遊台灣與小青蛙遊台灣經典玩法。" />
+  <meta name="theme-color" content="#dff6ff" />
+  <meta name="application-name" content="環島萌萌旅" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="環島萌萌旅" />
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: "PingFang TC", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Microsoft JhengHei", "Noto Sans TC", ui-rounded, system-ui, sans-serif;
+      color: #4a3548;
+      background: linear-gradient(155deg, #dff6ff 0%, #c8effc 45%, #daf7ee 100%);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Kawaii tactile 3D button style */
+    .kawaii-btn {
+      position: relative;
+      border: 3px solid #4a3548;
+      border-radius: 9999px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 5px 0 #4a3548, 0 8px 18px rgba(74, 53, 72, 0.16);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .kawaii-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #4a3548, 0 12px 22px rgba(74, 53, 72, 0.2);
+    }
+    .kawaii-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #4a3548, 0 3px 8px rgba(74, 53, 72, 0.15);
+    }
+    .kawaii-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #4a3548;
+    }
+
+    .kawaii-card {
+      background: rgba(255, 253, 250, 0.94);
+      border: 3px solid #4a3548;
+      border-radius: 24px;
+      box-shadow: 0 5px 0 rgba(74, 53, 72, 0.15), 0 10px 24px rgba(74, 53, 72, 0.1);
+    }
+
+    .kawaii-pill {
+      border: 2.5px solid #4a3548;
+      border-radius: 18px;
+      box-shadow: 0 3px 0 rgba(74, 53, 72, 0.14);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .kawaii-pill:active {
+      transform: translateY(2px);
+    }
+
+    /* Gentle floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes waveBob {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(8px, -3px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes activeBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.05); }
+    }
+    @keyframes starPop {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(140deg); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -12px) scale(1.12); }
+      80% { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+
+    .anim-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .anim-cloud { animation: cloudDrift 9s ease-in-out infinite; }
+    .anim-wave { animation: waveBob 5s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-active-token { animation: activeBounce 1.4s ease-in-out infinite; }
+
+    /* True 3D Dice Stage */
+    .dice-stage {
+      perspective: 680px;
+      width: 112px;
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .dice-shadow {
+      position: absolute;
+      bottom: 6px;
+      width: 64px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(74, 53, 72, 0.32) 0%, rgba(74, 53, 72, 0) 72%);
+      transform-origin: center;
+      pointer-events: none;
+    }
+    .dice-cube-wrap {
+      width: 66px;
+      height: 66px;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .dice-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .dice-face {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff 0%, #fff6f9 62%, #ffe6f0 100%);
+      border: 3px solid #4a3548;
+      box-shadow: inset 0 4px 6px rgba(255, 255, 255, 0.9), inset 0 -5px 8px rgba(244, 114, 182, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 9px;
+      gap: 2px;
+      backface-visibility: hidden;
+    }
+    .dice-face::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      width: 22px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+    .face-1 { transform: rotateY(0deg) translateZ(33px); }
+    .face-2 { transform: rotateY(90deg) translateZ(33px); }
+    .face-3 { transform: rotateX(90deg) translateZ(33px); }
+    .face-4 { transform: rotateX(-90deg) translateZ(33px); }
+    .face-5 { transform: rotateY(-90deg) translateZ(33px); }
+    .face-6 { transform: rotateY(180deg) translateZ(33px); }
+
+    .pip {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #7c5678, #4a3548);
+      align-self: center;
+      justify-self: center;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+    .pip-heart {
+      width: 22px;
+      height: 22px;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: center;
+      justify-self: center;
+    }
+    .pip-pink {
+      background: radial-gradient(circle at 35% 32%, #fb7185, #e11d48);
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: starPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .roll-result-float {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      z-index: 30;
+      pointer-events: none;
+      white-space: nowrap;
+      animation: floatUpFade 1.15s ease-out forwards;
+    }
+
+    /* Board container responsive layout — fits 100% in tablet landscape! */
+    .game-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 334px;
+      gap: 12px;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px), (max-height: 640px) {
+      .game-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 10px;
+        gap: 12px;
+      }
+    }
+
+    .board-canvas-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #dff7ff 0%, #c1ecfb 58%, #aedff6 100%);
+      border: 3.5px solid #4a3548;
+      border-radius: 28px;
+      box-shadow: 0 7px 0 rgba(74, 53, 72, 0.16), inset 0 0 0 5px rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 8px 34px 8px;
+      min-height: 0;
+    }
+
+    /* Tile hover/active states inside SVG */
+    .map-tile {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .map-tile:hover {
+      filter: brightness(1.05) drop-shadow(0 4px 6px rgba(74, 53, 72, 0.22));
+    }
+
+    /* Custom cute scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(74, 53, 72, 0.06); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.45); border-radius: 99px; }
+
+    /* Setup character card selection */
+    .char-choice {
+      border: 2.5px solid rgba(74, 53, 72, 0.22);
+      border-radius: 18px;
+      background: #ffffff;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .char-choice:hover:not(.char-taken) {
+      transform: translateY(-2px);
+      border-color: #f472b6;
+    }
+    .char-choice.char-selected {
+      border: 3px solid #4a3548;
+      box-shadow: 0 4px 0 #4a3548;
+      transform: translateY(-2px);
+    }
+    .char-choice.char-taken {
+      opacity: 0.36;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ==================== SETUP SCREEN ==================== -->
+  <div id="setupScreen" class="min-h-screen w-full flex items-center justify-center p-3 sm:p-6">
+    <div class="kawaii-card w-full max-w-4xl p-5 sm:p-7 relative overflow-hidden">
+      <!-- Pastel corner decorations -->
+      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-pink-200/45 blur-xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-12 w-48 h-48 rounded-full bg-sky-200/50 blur-xl"></div>
+
+      <!-- Title Banner -->
+      <div class="relative text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-100 border-2 border-[#4a3548] text-xs font-extrabold text-[#4a3548] mb-2 shadow-sm">
+          <span>🚂 高雄出發</span>
+          <span>•</span>
+          <span>環島一周凱旋爭霸</span>
+          <span>•</span>
+          <span>2～4人平板同樂</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-wide text-[#4a3548] drop-shadow-sm">
+          台灣環島萌萌大冒險
+        </h1>
+        <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1">
+          融合《環島遊台灣》與《小青蛙遊台灣》經典玩法・可愛夥伴一起環遊寶島！
+        </p>
+      </div>
+
+      <!-- Step 1: Player Count & Mode -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 relative">
+        <!-- Player count -->
+        <div class="bg-[#fff7fb] border-2 border-[#4a3548]/20 rounded-2xl p-4">
+          <div class="text-xs font-black text-[#8a5d84] mb-2.5 flex items-center gap-1.5">
+            <span>👥</span> 第一步：選擇遊玩人數
+          </div>
+          <div class="grid grid-cols-3 gap-2.5" id="playerCountBtns">
+            <button type="button" data-count="2" class="kawaii-pill py-2.5 font-black text-base bg-white hover:bg-pink-50">2 人</button>
+            <button type="button" data-count="3" class="kawaii-pill py-2.5 font-black text-base bg-white hover:bg-pink-50">3 人</button>
+            <button type="button" data-count="4" class="kawaii-pill py-2.5 font-black text-base bg-white hover:bg-pink-50">4 人</button>
+          </div>
+          <p class="text-xs text-[#7c6279] mt-2.5 font-medium">
+            💡 點擊角色卡片右上的「真人 / 電腦」可切換 AI 陪玩喔！
+          </p>
+        </div>
+
+        <!-- Mode selection -->
+        <div class="bg-[#f4fbff] border-2 border-[#4a3548]/20 rounded-2xl p-4">
+          <div class="text-xs font-black text-[#477998] mb-2.5 flex items-center gap-1.5">
+            <span>🎮</span> 第二步：選擇經典玩法
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 mb-2.5" id="modeBtns">
+            <button type="button" data-mode="adventure" class="kawaii-pill p-2.5 text-left bg-white">
+              <div class="font-black text-sm text-[#4a3548]">💰 環島旅費模式</div>
+              <div class="text-xs text-[#765b73] mt-0.5 leading-snug">賺旅費買高鐵券＆保護傘</div>
+            </button>
+            <button type="button" data-mode="classic" class="kawaii-pill p-2.5 text-left bg-white">
+              <div class="font-black text-sm text-[#4a3548]">🐸 小青蛙競速</div>
+              <div class="text-xs text-[#765b73] mt-0.5 leading-snug">純粹擲骰升退站最單純</div>
+            </button>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold text-[#5a4358] cursor-pointer select-none">
+            <input type="checkbox" id="exactFinishToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+            <span>進階規則：須「剛好點數」停在高雄才獲勝（超過倒退）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Step 2: Character Roster -->
+      <div class="mb-6 relative">
+        <div class="text-xs font-black text-[#765b73] mb-2.5 flex items-center justify-between">
+          <span>🎀 第三步：為每位旅人挑選可愛角色與暱稱</span>
+          <span class="text-[#db2777]">共 6 位手繪萌角色可選！</span>
+        </div>
+        <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Start CTA -->
+      <div class="flex flex-wrap items-center justify-center gap-3 relative">
+        <button id="btnShowRulesFromSetup" type="button" class="kawaii-btn bg-white text-[#4a3548] px-6 py-3 text-sm sm:text-base">
+          📖 查看玩法說明
+        </button>
+        <button id="btnStartGame" type="button" class="kawaii-btn bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-10 py-3.5 text-lg sm:text-xl">
+          🚀 從高雄出發去環島！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN GAME SCREEN ==================== -->
+  <div id="gameScreen" class="hidden w-full">
+    <div class="game-shell">
+      <!-- LEFT: Illustrated Taiwan Board Map -->
+      <div class="board-canvas-card" id="boardCard">
+        <!-- Floating Top Map Bar -->
+        <div class="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto flex items-center gap-2 bg-white/92 backdrop-blur-sm border-2 border-[#4a3548] rounded-full px-3.5 py-1.5 shadow-sm">
+            <span class="text-base">🏝️</span>
+            <span class="font-black text-xs sm:text-sm text-[#4a3548]">台灣環島萌萌大冒險</span>
+            <span id="modeBadge" class="hidden sm:inline-block text-xs font-extrabold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 border border-pink-300">旅費模式</span>
+          </div>
+          <div class="pointer-events-auto flex items-center gap-1.5">
+            <button id="btnSound" type="button" title="開關音效" class="w-9 h-9 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-base shadow-sm hover:bg-amber-50 active:translate-y-0.5 transition">🔊</button>
+            <button id="btnRules" type="button" title="玩法說明" class="w-9 h-9 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-base shadow-sm hover:bg-sky-50 active:translate-y-0.5 transition">📖</button>
+            <button id="btnBackSetup" type="button" title="重新開局" class="h-9 px-3 rounded-full bg-white/95 border-2 border-[#4a3548] flex items-center justify-center text-xs font-extrabold shadow-sm hover:bg-pink-50 active:translate-y-0.5 transition">🔄 重選</button>
+          </div>
+        </div>
+
+        <!-- Subtle Legend Pill at Bottom-Left of Map -->
+        <div class="absolute bottom-2.5 left-3 z-20 hidden sm:flex items-center gap-2 bg-white/88 backdrop-blur-sm border-2 border-[#4a3548]/25 rounded-full px-3 py-1 text-xs font-bold text-[#5d455b] pointer-events-none">
+          <span>🚀 升站</span>
+          <span>🌀 退站</span>
+          <span>⭐ 再擲</span>
+          <span>♨️ 休一回</span>
+          <span>🎁 奇遇卡</span>
+          <span class="text-[#db2777]">｜點擊任一縣市可看介紹</span>
+        </div>
+
+        <!-- Main Vector Taiwan Board -->
+        <svg id="boardSvg" viewBox="0 0 1060 850" preserveAspectRatio="xMidYMid meet" class="w-full h-full select-none" aria-label="台灣環島桌遊地圖">
+          <defs>
+            <!-- Soft Ocean & Island Gradients -->
+            <radialGradient id="islandGrad" cx="46%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#e5f9c7" />
+              <stop offset="55%" stop-color="#bfeaa1" />
+              <stop offset="100%" stop-color="#8fd98a" />
+            </radialGradient>
+            <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9ad88c" />
+              <stop offset="100%" stop-color="#69b86c" />
+            </linearGradient>
+            <linearGradient id="kaohsiungGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe57f" />
+              <stop offset="100%" stop-color="#ff9eb5" />
+            </linearGradient>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+              <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#3c6e78" flood-opacity="0.22" />
+            </filter>
+            <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#4a3548" flood-opacity="0.2" />
+            </filter>
+            <filter id="tokenShadow" x="-30%" y="-20%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-color="#4a3548" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- Decorative Ocean Ripples & Clouds -->
+          <g id="oceanDecor" opacity="0.92">
+            <!-- Soft waves -->
+            <g class="anim-wave" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65">
+              <path d="M55 120 q14 -8 28 0 t28 0" />
+              <path d="M930 125 q14 -8 28 0 t28 0" />
+              <path d="M40 735 q16 -8 32 0 t32 0" />
+              <path d="M905 760 q15 -8 30 0 t30 0" />
+              <path d="M250 320 q12 -6 24 0 t24 0" />
+              <path d="M775 450 q12 -6 24 0 t24 0" />
+            </g>
+
+            <!-- Cute Puffy Clouds -->
+            <g transform="translate(215, 225) scale(0.85)" opacity="0.88">
+              <g class="anim-cloud">
+                <path d="M0 24 a14 14 0 0 1 12 -14 a18 18 0 0 1 34 -4 a15 15 0 0 1 22 14 a11 11 0 0 1 -5 21 h-54 a12 12 0 0 1 -9 -17z" fill="#ffffff" stroke="#8ecae6" stroke-width="2.2"/>
+              </g>
+            </g>
+            <g transform="translate(755, 270) scale(0.9)" opacity="0.88">
+              <g class="anim-cloud" style="animation-delay: -3s">
+                <path d="M0 24 a14 14 0 0 1 12 -14 a18 18 0 0 1 34 -4 a15 15 0 0 1 22 14 a11 11 0 0 1 -5 21 h-54 a12 12 0 0 1 -9 -17z" fill="#ffffff" stroke="#8ecae6" stroke-width="2.2"/>
+              </g>
+            </g>
+
+            <!-- Cute Smiling Pastel Whale in the Pacific (East Sea) -->
+            <g transform="translate(755, 515) scale(0.9)">
+              <g class="anim-float">
+                <path d="M28 -6 q-5 -12 -14 -8 M28 -6 q5 -12 14 -8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M28 -19 c-3 -4 -9 -2 -9 3 c0 5 9 9 9 9 c0 0 9 -4 9 -9 c0 -5 -6 -7 -9 -3z" fill="#ff8fab" stroke="#4a3548" stroke-width="1.8"/>
+                <path d="M0 24 C0 4 22 -4 44 2 C60 6 66 20 76 16 C82 13 84 4 88 8 C90 12 84 22 76 26 C84 28 90 34 86 38 C81 40 72 34 64 32 C54 38 14 40 0 24 Z" fill="#8ecae6" stroke="#4a3548" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M4 25 C16 34 38 35 50 30 C44 22 22 21 4 25 Z" fill="#e0f7ff"/>
+                <circle cx="19" cy="18" r="2.7" fill="#4a3548"/>
+                <circle cx="20" cy="17" r="0.9" fill="#fff"/>
+                <ellipse cx="26" cy="23" rx="4" ry="2.2" fill="#fda4af" opacity="0.8"/>
+                <path d="M13 24 q4 3 8 0" stroke="#4a3548" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+
+            <!-- Cute Sailboat in Taiwan Strait (West Sea) -->
+            <g transform="translate(222, 472) scale(0.88)">
+              <g class="anim-float" style="animation-delay: -1.4s">
+                <path d="M4 34 L50 34 L43 44 L11 44 Z" fill="#ff9eb5" stroke="#4a3548" stroke-width="2.4" stroke-linejoin="round"/>
+                <line x1="27" y1="34" x2="27" y2="6" stroke="#4a3548" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M27 8 L48 29 L27 29 Z" fill="#fff5ba" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M25 13 L10 29 L25 29 Z" fill="#c8e7ff" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M0 47 q10 -4 20 0 t20 0 t18 0" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+
+            <!-- Penghu Island (澎湖) -->
+            <g transform="translate(245, 382)">
+              <ellipse cx="14" cy="14" rx="22" ry="15" fill="#e9f5c9" stroke="#7eb87a" stroke-width="2.5"/>
+              <circle cx="35" cy="26" r="7" fill="#e9f5c9" stroke="#7eb87a" stroke-width="2"/>
+              <text x="14" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#527954">澎湖</text>
+            </g>
+
+            <!-- Green Island & Lanyu (綠島・蘭嶼) -->
+            <g transform="translate(736, 616)">
+              <circle cx="0" cy="0" r="11" fill="#d8f3b8" stroke="#7eb87a" stroke-width="2.2"/>
+              <text x="0" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#3a6b78">綠島</text>
+              <circle cx="28" cy="40" r="12" fill="#d8f3b8" stroke="#7eb87a" stroke-width="2.2"/>
+              <text x="28" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#3a6b78">蘭嶼</text>
+            </g>
+          </g>
+
+          <!-- ==================== ILLUSTRATED TAIWAN ISLAND ==================== -->
+          <g id="taiwanIsland" filter="url(#softShadow)">
+            <!-- Soft sandy beach glow outline -->
+            <path d="M578 164
+                     C612 162, 650 185, 672 214
+                     C688 236, 682 272, 676 310
+                     C668 358, 666 410, 650 462
+                     C632 518, 610 568, 578 616
+                     C556 648, 534 680, 508 694
+                     C492 702, 474 696, 466 676
+                     C456 652, 444 624, 418 602
+                     C386 574, 356 542, 344 494
+                     C332 446, 336 392, 354 342
+                     C374 286, 404 242, 448 206
+                     C486 174, 536 165, 578 164 Z"
+                  fill="#fff2cc" stroke="#fff9e6" stroke-width="14" stroke-linejoin="round" />
+
+            <!-- Main Lush Taiwan Island -->
+            <path d="M578 168
+                     C610 166, 646 188, 667 216
+                     C683 238, 677 273, 671 310
+                     C663 356, 661 408, 645 460
+                     C628 514, 606 564, 575 612
+                     C553 644, 532 675, 507 689
+                     C492 697, 476 691, 468 672
+                     C458 648, 446 620, 421 598
+                     C390 571, 361 540, 349 492
+                     C338 446, 342 394, 359 344
+                     C379 290, 408 246, 451 211
+                     C488 180, 536 169, 578 168 Z"
+                  fill="url(#islandGrad)" stroke="#5b9c5c" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- Central Mountain Range (玉山 & 中央山脈) -->
+            <g opacity="0.88">
+              <path d="M506 385 L546 312 L586 385 Z" fill="#7fc97f" stroke="#4f8b52" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M462 435 L522 332 L582 435 Z" fill="url(#mountainGrad)" stroke="#4a3548" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M502 366 L522 332 L542 366 Q532 372 522 364 Q512 372 502 366 Z" fill="#ffffff" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M438 468 Q468 430 498 468 Q532 428 564 468 Z" fill="#9de08d" stroke="#5b9c5c" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="522" y="454" text-anchor="middle" font-size="13" font-weight="900" fill="#3a6b3d">玉山</text>
+            </g>
+
+            <!-- Sun Moon Lake mini blue pool -->
+            <ellipse cx="460" cy="368" rx="22" ry="11" fill="#7dd3fc" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M450 368 q5 -3 10 0 t10 0" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+            <!-- Cute Mini Taipei 101 (North) -->
+            <g transform="translate(566, 178)">
+              <rect x="6" y="34" width="16" height="16" rx="2" fill="#7dd3fc" stroke="#4a3548" stroke-width="2"/>
+              <path d="M5 34 L23 34 L20 22 L8 22 Z" fill="#bae6fd" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M6 22 L22 22 L19 10 L9 10 Z" fill="#7dd3fc" stroke="#4a3548" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="14" y1="10" x2="14" y2="-2" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="14" cy="-3" r="2.5" fill="#fb7185"/>
+            </g>
+
+            <!-- Cute Mini Bubble Tea (Taichung / Central West) -->
+            <g transform="translate(402, 294) scale(0.9)">
+              <path d="M6 12 L26 12 L23 38 L9 38 Z" fill="#fde68a" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="4" y="9" width="24" height="5" rx="2.5" fill="#fda4af" stroke="#4a3548" stroke-width="2"/>
+              <line x1="18" y1="9" x2="21" y2="-2" stroke="#4a3548" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="12" cy="33" r="2.2" fill="#4a3548"/>
+              <circle cx="17" cy="34" r="2.2" fill="#4a3548"/>
+              <circle cx="20" cy="30" r="2.2" fill="#4a3548"/>
+              <circle cx="14" cy="28" r="2.2" fill="#4a3548"/>
+            </g>
+
+            <!-- Cute Mini Sakura Tree (Alishan) -->
+            <g transform="translate(404, 434)">
+              <rect x="13" y="20" width="6" height="14" rx="2" fill="#a16207" stroke="#4a3548" stroke-width="1.8"/>
+              <circle cx="16" cy="14" r="11" fill="#fbcfe8" stroke="#4a3548" stroke-width="2"/>
+              <circle cx="8" cy="18" r="8" fill="#f9a8d4" stroke="#4a3548" stroke-width="2"/>
+              <circle cx="24" cy="18" r="8" fill="#f9a8d4" stroke="#4a3548" stroke-width="2"/>
+            </g>
+
+            <!-- Cute Mini Hot Air Balloon (Taitung / East) -->
+            <g transform="translate(578, 466)">
+              <g class="anim-float" style="animation-delay: -0.7s">
+                <path d="M16 0 C26 0 32 8 32 17 C32 25 23 32 21 35 L11 35 C9 32 0 25 0 17 C0 8 6 0 16 0 Z" fill="#fda4af" stroke="#4a3548" stroke-width="2.2"/>
+                <path d="M16 0 C21 4 21 26 18 35 L14 35 C11 26 11 4 16 0 Z" fill="#fde047" stroke="#4a3548" stroke-width="1.6"/>
+                <rect x="12" y="38" width="8" height="6" rx="1.5" fill="#d97706" stroke="#4a3548" stroke-width="1.8"/>
+              </g>
+            </g>
+
+            <!-- Cute Mini Kaohsiung 85 Sky Tower + Ferris Wheel (SW Kaohsiung) -->
+            <g transform="translate(418, 530)">
+              <path d="M4 42 L4 14 L12 14 L12 4 L20 4 L20 14 L28 14 L28 42 L20 42 L20 28 L12 28 L12 42 Z" fill="#c4b5fd" stroke="#4a3548" stroke-width="2.1" stroke-linejoin="round"/>
+              <circle cx="43" cy="28" r="11" fill="none" stroke="#f472b6" stroke-width="2.5"/>
+              <circle cx="43" cy="28" r="3" fill="#4a3548"/>
+              <line x1="43" y1="39" x2="36" y2="44" stroke="#4a3548" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="43" y1="39" x2="50" y2="44" stroke="#4a3548" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Cute Mini Lighthouse (Kenting / South) -->
+            <g transform="translate(486, 616)">
+              <path d="M8 34 L12 8 L20 8 L24 34 Z" fill="#ffffff" stroke="#4a3548" stroke-width="2.1" stroke-linejoin="round"/>
+              <rect x="11" y="16" width="10" height="5" fill="#fb7185"/>
+              <path d="M10 8 L16 2 L22 8 Z" fill="#fb7185" stroke="#4a3548" stroke-width="2"/>
+            </g>
+
+            <!-- Center Title Stamp on Taiwan -->
+            <g transform="translate(522, 265)">
+              <rect x="-64" y="-22" width="128" height="44" rx="22" fill="rgba(255,255,255,0.86)" stroke="#4a3548" stroke-width="2.6"/>
+              <text x="0" y="-1" text-anchor="middle" font-size="16" font-weight="900" fill="#4a3548">FORMOSA</text>
+              <text x="0" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#db2777">順時針環島一周 ↻</text>
+            </g>
+          </g>
+
+          <!-- Dotted Railway Track Layer (generated by JS) -->
+          <g id="trackLayer"></g>
+
+          <!-- 30 Stepping Tiles Layer (generated by JS) -->
+          <g id="tilesLayer"></g>
+
+          <!-- Active Tile Highlight Ring -->
+          <g id="highlightLayer" pointer-events="none"></g>
+
+          <!-- Player Mascot Tokens Layer (generated & animated by JS) -->
+          <g id="tokensLayer"></g>
+
+          <!-- Particle FX Layer inside SVG -->
+          <g id="fxLayer" pointer-events="none"></g>
+        </svg>
+
+        <!-- Tile Info Popover (when tapping any tile) -->
+        <div id="tilePopover" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-30 kawaii-card px-4 py-3 max-w-xs w-[90%] anim-pop">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div id="popTileHeader" class="font-black text-sm text-[#4a3548] flex items-center gap-1.5"></div>
+              <div id="popTileRegion" class="text-xs font-bold text-[#db2777] mt-0.5"></div>
+            </div>
+            <button id="btnClosePopover" type="button" class="w-6 h-6 rounded-full bg-pink-100 text-[#4a3548] font-black text-xs flex items-center justify-center">✕</button>
+          </div>
+          <p id="popTileDesc" class="text-xs text-[#644c62] font-bold mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Tablet Control Dock -->
+      <div class="flex flex-col gap-2.5 min-w-0 min-h-0">
+        <!-- Players Panel -->
+        <div class="kawaii-card p-3 flex-shrink-0">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-black text-[#765b73]">🎒 環島旅人進度</span>
+            <span id="roundCounter" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300">第 1 回合</span>
+          </div>
+          <div id="playersPanel" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- Dice & Action Dock -->
+        <div class="kawaii-card p-3 flex flex-col items-center relative overflow-hidden flex-shrink-0" id="diceDock">
+          <!-- Current Turn Banner -->
+          <div id="turnBanner" class="w-full flex items-center justify-center gap-2 py-1 px-3 rounded-2xl border-2 border-[#4a3548] mb-2 transition-colors">
+            <div id="turnAvatarMini" class="w-7 h-7 flex-shrink-0"></div>
+            <div class="min-w-0">
+              <div id="turnTitle" class="font-black text-sm text-[#4a3548] truncate leading-tight">輪到小庫洛！</div>
+              <div id="turnSub" class="text-[11px] font-bold text-[#6e526b] truncate">點擊下方按鈕擲骰子出發</div>
+            </div>
+          </div>
+
+          <!-- Plush Pastel Dice Tray -->
+          <div id="diceTray" class="w-full rounded-2xl bg-gradient-to-b from-[#fff1f7] to-[#ffe4ef] border-2 border-dashed border-[#f472b6] py-1.5 flex flex-col items-center justify-center relative mb-2">
+            <div class="dice-stage" id="diceStage" title="點我也可以擲骰子！">
+              <div class="dice-shadow" id="diceShadow"></div>
+              <div class="dice-cube-wrap" id="diceWrap">
+                <div class="dice-cube" id="diceCube">
+                  <!-- Face 1: Big Cute Heart Pip -->
+                  <div class="dice-face face-1">
+                    <svg class="pip-heart" viewBox="0 0 32 32">
+                      <path d="M16 28 C16 28 4 20 4 11.5 C4 7 7.5 4 11.5 4 C13.8 4 15.4 5.2 16 6.8 C16.6 5.2 18.2 4 20.5 4 C24.5 4 28 7 28 11.5 C28 20 16 28 16 28 Z" fill="#fb4d7a" stroke="#4a3548" stroke-width="2.2"/>
+                      <circle cx="11" cy="10.5" r="2" fill="#fff" opacity="0.7"/>
+                    </svg>
+                  </div>
+                  <!-- Face 2 -->
+                  <div class="dice-face face-2">
+                    <span class="pip" style="grid-area:1/1"></span>
+                    <span class="pip" style="grid-area:3/3"></span>
+                  </div>
+                  <!-- Face 3 -->
+                  <div class="dice-face face-3">
+                    <span class="pip" style="grid-area:1/1"></span>
+                    <span class="pip pip-pink" style="grid-area:2/2"></span>
+                    <span class="pip" style="grid-area:3/3"></span>
+                  </div>
+                  <!-- Face 4 -->
+                  <div class="dice-face face-4">
+                    <span class="pip pip-pink" style="grid-area:1/1"></span>
+                    <span class="pip pip-pink" style="grid-area:1/3"></span>
+                    <span class="pip pip-pink" style="grid-area:3/1"></span>
+                    <span class="pip pip-pink" style="grid-area:3/3"></span>
+                  </div>
+                  <!-- Face 5 -->
+                  <div class="dice-face face-5">
+                    <span class="pip" style="grid-area:1/1"></span>
+                    <span class="pip" style="grid-area:1/3"></span>
+                    <span class="pip pip-pink" style="grid-area:2/2"></span>
+                    <span class="pip" style="grid-area:3/1"></span>
+                    <span class="pip" style="grid-area:3/3"></span>
+                  </div>
+                  <!-- Face 6 -->
+                  <div class="dice-face face-6">
+                    <span class="pip" style="grid-area:1/1"></span>
+                    <span class="pip" style="grid-area:1/3"></span>
+                    <span class="pip" style="grid-area:2/1"></span>
+                    <span class="pip" style="grid-area:2/3"></span>
+                    <span class="pip" style="grid-area:3/1"></span>
+                    <span class="pip" style="grid-area:3/3"></span>
+                  </div>
+                </div>
+              </div>
+              <div id="diceSparkles" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+            <div id="diceHintText" class="text-[11px] font-extrabold text-[#b4537c]">✨ 輕觸骰子或下方大按鈕 ✨</div>
+          </div>
+
+          <!-- Optional HSR Boost Ticket (Adventure Mode only) -->
+          <button id="btnBuyBoost" type="button" class="hidden w-full mb-2 py-1.5 px-3 rounded-2xl border-2 border-[#4a3548] bg-gradient-to-r from-[#fef08a] to-[#fde047] font-black text-xs text-[#4a3548] shadow-sm hover:brightness-105 active:translate-y-0.5 transition flex items-center justify-center gap-1.5">
+            <span>🚄</span>
+            <span id="boostBtnLabel">買高鐵加速券 (-400💰｜本次擲骰 +2 步)</span>
+          </button>
+
+          <!-- Main Chunky Roll Button -->
+          <button id="btnRollDice" type="button" class="kawaii-btn w-full py-2.5 text-base sm:text-lg text-white bg-gradient-to-b from-[#ff88b5] to-[#f15591] flex items-center justify-center gap-2">
+            <span class="text-xl">🎲</span>
+            <span id="rollBtnText">擲骰子出發！</span>
+          </button>
+        </div>
+
+        <!-- Travel Diary Log -->
+        <div class="kawaii-card p-3 flex-1 flex flex-col min-h-[90px] overflow-hidden">
+          <div class="text-xs font-black text-[#765b73] mb-1 flex items-center justify-between flex-shrink-0">
+            <span>📔 環島即時日記</span>
+            <span class="text-[11px] font-bold text-[#9c8199]">最新動態</span>
+          </div>
+          <div id="travelLog" class="flex flex-col gap-1 text-xs font-bold text-[#563e54] overflow-y-auto flex-1 pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EVENT POSTCARD MODAL ==================== -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#2d1e2b]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="eventCardBox" class="kawaii-card w-full max-w-md p-5 sm:p-6 text-center anim-pop relative overflow-hidden">
+      <div id="eventTopRibbon" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border-2 border-[#4a3548] text-xs font-black mb-3">
+        <span>✨ 環島奇遇</span>
+      </div>
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <div id="eventCharSvg" class="w-16 h-16"></div>
+        <div id="eventBigIcon" class="text-5xl">🚂</div>
+      </div>
+      <h2 id="eventTitle" class="text-xl sm:text-2xl font-black text-[#4a3548] mb-1">阿里山森林小火車</h2>
+      <div id="eventSubtitle" class="text-xs font-extrabold text-[#db2777] mb-3">嘉義縣 • 紀念戳章 GET！</div>
+      <p id="eventBody" class="text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3.5 leading-relaxed mb-4"></p>
+      <div id="eventEffectBadge" class="inline-block px-4 py-1.5 rounded-full font-black text-sm border-2 border-[#4a3548] mb-4"></div>
+      <div id="eventActions" class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <button id="btnEventShield" type="button" class="hidden kawaii-btn w-full sm:w-auto px-5 py-2.5 text-sm bg-gradient-to-b from-[#bae6fd] to-[#38bdf8] text-[#4a3548]">
+          ☂️ 花 300💰 用保護傘免後退！
+        </button>
+        <button id="btnEventOk" type="button" class="kawaii-btn w-full sm:w-auto px-8 py-2.5 text-base bg-gradient-to-b from-[#ff94bc] to-[#f25c95] text-white">
+          太棒了！繼續前進
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY MODAL ==================== -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-60 bg-[#2d1e2b]/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="kawaii-card w-full max-w-lg p-6 text-center anim-pop relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548] mb-3">
+        🏆 環島一周・凱旋回到高雄！
+      </div>
+      <div class="relative inline-block mb-1">
+        <div class="text-4xl -mb-3 relative z-10 anim-float">👑</div>
+        <div id="winnerAvatar" class="w-28 h-28 mx-auto"></div>
+      </div>
+      <h2 id="winnerName" class="text-2xl sm:text-3xl font-black text-[#4a3548] mt-1"></h2>
+      <p id="winnerQuote" class="text-sm font-bold text-[#db2777] mt-1 mb-4"></p>
+
+      <!-- Final Standings -->
+      <div class="bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-3.5 mb-5 text-left">
+        <div class="text-xs font-black text-[#765b73] mb-2">🎖️ 環島旅遊護照總結算</div>
+        <div id="victoryRankings" class="flex flex-col gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btnPlayAgainSame" type="button" class="kawaii-btn px-7 py-3 text-base bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white">
+          🎲 原班人馬再玩一局
+        </button>
+        <button id="btnPlayAgainSetup" type="button" class="kawaii-btn px-6 py-3 text-base bg-white text-[#4a3548]">
+          🎀 回首頁重新選角
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RULES MODAL ==================== -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-70 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="kawaii-card w-full max-w-lg p-5 sm:p-6 anim-pop max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-black text-[#4a3548]">📖 台灣環島萌萌大冒險・玩法說明</h2>
+        <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-full bg-pink-100 border-2 border-[#4a3548] font-black text-sm">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標</div>
+          所有旅人從<strong>高雄</strong>出發，依<strong>順時針方向</strong>環遊台灣各大縣市（高雄 → 台南 → 嘉義 → 台中 → 台北 → 宜蘭 → 花蓮 → 台東 → 屏東 → 回到高雄），<strong>誰最先環島一周回到高雄就是冠軍！</strong>
+        </div>
+        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">🗺️ 經典格子效果（參考《小青蛙遊台灣》＆《環島遊台灣》）</div>
+          <ul class="space-y-1 list-none pl-0">
+            <li>🚀 <strong>幸運升站</strong>：搭小火車、順風船或熱氣球，立刻往前多走 2～3 格！</li>
+            <li>🌀 <strong>搞笑退站</strong>：遇到新竹九降風、七星潭大浪或東港塞車，後退 2～4 格！</li>
+            <li>⭐ <strong>幸運星格</strong>：日月潭、台北101、鵝鑾鼻，獲得「再擲一次」機會！</li>
+            <li>♨️ <strong>太好玩休息</strong>：鹿港買伴手禮、礁溪泡溫泉太舒服，暫停休息 1 回合！</li>
+            <li>🎁 <strong>奇遇事件格</strong>：抽出可愛角色專屬環島奇遇卡，驚喜事件隨機發生！</li>
+          </ul>
+        </div>
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+          <div class="font-black text-[#4a3548] mb-1">💰 旅費大冒險模式專屬功能</div>
+          <ul class="space-y-1 list-none pl-0">
+            <li>• 開局每人領取 <strong>1000 旅費</strong>，抵達觀光縣市還會賺旅費與集紀念戳章。</li>
+            <li>• <strong>🚄 高鐵加速券（400💰）</strong>：擲骰前可購買，讓這回合點數直接 <strong>+2 步</strong>！</li>
+            <li>• <strong>☂️ 幸運保護傘（300💰）</strong>：踩到退站陷阱時可選擇付費撐傘，<strong>免於後退</strong>！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <button id="btnCloseRulesBottom" type="button" class="kawaii-btn px-8 py-2.5 text-base bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white">
+          我知道了！出發去玩
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. BESPOKE KAWAII SVG CHARACTERS (Kuromi / Hello Kitty / Cinnamoroll /
+    //    Crayon Shin-chan / Pompompurin / Classic Little Frog inspired!)
+    // =========================================================================
+    const CHARACTERS = [
+      {
+        id: "kuromi",
+        name: "小庫洛",
+        subtitle: "紫帽小惡魔兔",
+        color: "#a855f7",
+        bg: "#f5e8ff",
+        ring: "#d8b4fe",
+        quote: "哼哼，本小姐可是環島第一名！",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left & Right Jester Ears -->
+            <path d="M32 34 C16 14 8 10 12 24 C15 35 20 44 28 48 Z" fill="#3f3149" stroke="#2c2035" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M68 34 C84 14 92 10 88 24 C85 35 80 44 72 48 Z" fill="#3f3149" stroke="#2c2035" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="11" cy="14" r="6.5" fill="#f9a8d4" stroke="#2c2035" stroke-width="2.5"/>
+            <circle cx="89" cy="14" r="6.5" fill="#f9a8d4" stroke="#2c2035" stroke-width="2.5"/>
+            <!-- Purple Jester Collar -->
+            <path d="M24 76 L35 89 L45 80 L50 91 L55 80 L65 89 L76 76 Z" fill="#c084fc" stroke="#2c2035" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="35" cy="89" r="3" fill="#fbcfe8" stroke="#2c2035" stroke-width="1.6"/>
+            <circle cx="50" cy="91" r="3" fill="#fbcfe8" stroke="#2c2035" stroke-width="1.6"/>
+            <circle cx="65" cy="89" r="3" fill="#fbcfe8" stroke="#2c2035" stroke-width="1.6"/>
+            <!-- Main Hood -->
+            <ellipse cx="50" cy="54" rx="31" ry="27" fill="#3f3149" stroke="#2c2035" stroke-width="3"/>
+            <!-- Cute Pink Skull Emblem -->
+            <circle cx="50" cy="36" r="6.2" fill="#f472b6" stroke="#2c2035" stroke-width="2"/>
+            <rect x="46.5" y="40" width="7" height="3.5" rx="1.5" fill="#f472b6" stroke="#2c2035" stroke-width="1.6"/>
+            <circle cx="48" cy="35.5" r="1.2" fill="#2c2035"/>
+            <circle cx="52" cy="35.5" r="1.2" fill="#2c2035"/>
+            <!-- Cream Face -->
+            <path d="M26 57 C26 44 38 43 50 48 C62 43 74 44 74 57 C74 71 64 78 50 78 C36 78 26 71 26 57 Z" fill="#fffaf5" stroke="#2c2035" stroke-width="2.6"/>
+            <!-- Mischievous Sparkly Eyes -->
+            <ellipse cx="38" cy="59" rx="4.2" ry="5" fill="#2c2035"/>
+            <ellipse cx="62" cy="59" rx="4.2" ry="5" fill="#2c2035"/>
+            <circle cx="36.8" cy="57" r="1.6" fill="#ffffff"/>
+            <circle cx="60.8" cy="57" r="1.6" fill="#ffffff"/>
+            <path d="M32 54 L36 56 M68 54 L64 56" stroke="#2c2035" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Pink Blush & Nose & Cute Smirk -->
+            <ellipse cx="32" cy="66" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.72"/>
+            <ellipse cx="68" cy="66" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.72"/>
+            <ellipse cx="50" cy="63" rx="3" ry="2" fill="#f472b6"/>
+            <path d="M44 69 Q50 73 56 68" fill="none" stroke="#2c2035" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: "kitty",
+        name: "凱蒂喵",
+        subtitle: "蝴蝶結小白貓",
+        color: "#fb7185",
+        bg: "#ffe8ee",
+        ring: "#fda4af",
+        quote: "帶著紅蝴蝶結環遊台灣超幸福♪",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cute Pink Overalls Body Peek -->
+            <path d="M30 75 C30 88 70 88 70 75 Z" fill="#fb7185" stroke="#4a3548" stroke-width="3"/>
+            <circle cx="40" cy="81" r="2.6" fill="#fde047" stroke="#4a3548" stroke-width="1.5"/>
+            <circle cx="60" cy="81" r="2.6" fill="#fde047" stroke="#4a3548" stroke-width="1.5"/>
+            <!-- Kitty Ears -->
+            <path d="M22 44 L23 18 Q24 14 29 17 L44 30 Z" fill="#ffffff" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M78 44 L77 18 Q76 14 71 17 L56 30 Z" fill="#ffffff" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Plump Round Kitty Head -->
+            <ellipse cx="50" cy="54" rx="33" ry="26" fill="#ffffff" stroke="#4a3548" stroke-width="3"/>
+            <!-- Iconic Plump Cherry-Red Bow on Right Ear (viewer's right) -->
+            <g transform="translate(66, 26) rotate(22)">
+              <ellipse cx="-10" cy="0" rx="10" ry="8" fill="#ff4d79" stroke="#4a3548" stroke-width="2.6"/>
+              <ellipse cx="10" cy="0" rx="10" ry="8" fill="#ff4d79" stroke="#4a3548" stroke-width="2.6"/>
+              <circle cx="-11" cy="-2" r="2" fill="#fff" opacity="0.5"/>
+              <circle cx="11" cy="-2" r="2" fill="#fff" opacity="0.5"/>
+              <circle cx="0" cy="0" r="5.5" fill="#ff7597" stroke="#4a3548" stroke-width="2.5"/>
+            </g>
+            <!-- Sweet Bean Eyes -->
+            <ellipse cx="36" cy="56" rx="3.8" ry="4.8" fill="#4a3548"/>
+            <ellipse cx="64" cy="56" rx="3.8" ry="4.8" fill="#4a3548"/>
+            <circle cx="35" cy="54.2" r="1.4" fill="#ffffff"/>
+            <circle cx="63" cy="54.2" r="1.4" fill="#ffffff"/>
+            <!-- Golden Oval Nose -->
+            <ellipse cx="50" cy="61" rx="4.2" ry="2.8" fill="#fbbf24" stroke="#4a3548" stroke-width="2"/>
+            <!-- Rosy Blush -->
+            <ellipse cx="31" cy="63" rx="5" ry="2.8" fill="#fda4af" opacity="0.72"/>
+            <ellipse cx="69" cy="63" rx="5" ry="2.8" fill="#fda4af" opacity="0.72"/>
+            <!-- Whiskers -->
+            <g stroke="#4a3548" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="51" x2="23" y2="53"/>
+              <line x1="10" y1="58" x2="22" y2="58"/>
+              <line x1="13" y1="65" x2="24" y2="63"/>
+              <line x1="88" y1="51" x2="77" y2="53"/>
+              <line x1="90" y1="58" x2="78" y2="58"/>
+              <line x1="87" y1="65" x2="76" y2="63"/>
+            </g>
+          </svg>`
+      },
+      {
+        id: "cinna",
+        name: "大耳雲",
+        subtitle: "雲朵大耳小狗",
+        color: "#0ea5e9",
+        bg: "#e0f4ff",
+        ring: "#7dd3fc",
+        quote: "乘著軟綿綿白雲飛去環島囉～",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Big Swooping Floppy Cloud Ears -->
+            <path d="M26 48 C8 44 2 56 6 68 C10 79 25 75 30 62 Z" fill="#ffffff" stroke="#4a5d73" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M74 48 C92 44 98 56 94 68 C90 79 75 75 70 62 Z" fill="#ffffff" stroke="#4a5d73" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Tiny Sky-Blue Bow on Top -->
+            <g transform="translate(50, 26)">
+              <ellipse cx="-8" cy="0" rx="7" ry="5" fill="#7dd3fc" stroke="#4a5d73" stroke-width="2.2"/>
+              <ellipse cx="8" cy="0" rx="7" ry="5" fill="#7dd3fc" stroke="#4a5d73" stroke-width="2.2"/>
+              <circle cx="0" cy="0" r="3.6" fill="#bae6fd" stroke="#4a5d73" stroke-width="2"/>
+            </g>
+            <!-- Fluffy Cloud Puppy Body Peek -->
+            <ellipse cx="50" cy="80" rx="18" ry="11" fill="#e0f2fe" stroke="#4a5d73" stroke-width="2.6"/>
+            <!-- Main Soft Round Head -->
+            <ellipse cx="50" cy="54" rx="28" ry="23" fill="#ffffff" stroke="#4a5d73" stroke-width="3"/>
+            <!-- Sky Blue Shiny Eyes -->
+            <ellipse cx="38" cy="54" rx="4" ry="4.6" fill="#38bdf8" stroke="#365470" stroke-width="1.6"/>
+            <ellipse cx="62" cy="54" rx="4" ry="4.6" fill="#38bdf8" stroke="#365470" stroke-width="1.6"/>
+            <circle cx="36.8" cy="52.4" r="1.6" fill="#ffffff"/>
+            <circle cx="60.8" cy="52.4" r="1.6" fill="#ffffff"/>
+            <!-- Soft Pink Oval Blush -->
+            <ellipse cx="31" cy="61" rx="5.2" ry="3" fill="#fbcfe8"/>
+            <ellipse cx="69" cy="61" rx="5.2" ry="3" fill="#fbcfe8"/>
+            <!-- Happy w Mouth -->
+            <path d="M44 59 Q47 64 50 60 Q53 64 56 59" fill="none" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Tiny Star Sparkle -->
+            <path d="M82 28 L84 33 L89 35 L84 37 L82 42 L80 37 L75 35 L80 33 Z" fill="#fde047" stroke="#4a5d73" stroke-width="1.3"/>
+          </svg>`
+      },
+      {
+        id: "shin",
+        name: "小新醬",
+        subtitle: "濃眉頑皮小子",
+        color: "#f97316",
+        bg: "#ffedd5",
+        ring: "#fdba74",
+        quote: "動感光波～出發去吃遍台灣夜市！",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Iconic Red Shirt & Yellow Shorts Peek -->
+            <path d="M27 78 C29 68 71 68 73 78 L75 90 L25 90 Z" fill="#ef4444" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="30" y="85" width="40" height="7" rx="3" fill="#facc15" stroke="#4a3548" stroke-width="2.2"/>
+            <!-- Left Ear -->
+            <circle cx="22" cy="52" r="7" fill="#ffd9b3" stroke="#4a3548" stroke-width="2.8"/>
+            <!-- Signature Chunky Side-Bulge Head Silhouette -->
+            <path d="M26 44 C26 24 40 18 55 20 C70 22 77 33 77 45 C86 48 87 63 77 70 C68 77 40 78 30 71 C22 65 24 53 26 44 Z" fill="#ffd9b3" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Short Buzz-Cut Hair -->
+            <path d="M26 42 C26 23 41 17 56 19 C70 21 76 31 76 40 C66 31 44 30 26 42 Z" fill="#2d2633" stroke="#2d2633" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Iconic BOLD Thick Expressive Eyebrows -->
+            <path d="M34 38 Q42 32 49 38" fill="none" stroke="#2d2633" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M55 38 Q63 32 70 38" fill="none" stroke="#2d2633" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- Big Round Eyes -->
+            <circle cx="42" cy="49" r="5.4" fill="#ffffff" stroke="#2d2633" stroke-width="2.4"/>
+            <circle cx="62" cy="49" r="5.4" fill="#ffffff" stroke="#2d2633" stroke-width="2.4"/>
+            <circle cx="43" cy="49" r="2.8" fill="#2d2633"/>
+            <circle cx="63" cy="49" r="2.8" fill="#2d2633"/>
+            <circle cx="44" cy="47.8" r="1" fill="#ffffff"/>
+            <circle cx="64" cy="47.8" r="1" fill="#ffffff"/>
+            <!-- Rosy Cheeks & Cheeky Open Grin -->
+            <ellipse cx="35" cy="59" rx="4.8" ry="2.8" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="73" cy="59" rx="4.8" ry="2.8" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="55" cy="64" rx="6.5" ry="5" fill="#fb7185" stroke="#4a3548" stroke-width="2.4"/>
+          </svg>`
+      },
+      {
+        id: "purin",
+        name: "布丁汪",
+        subtitle: "貝雷帽甜點犬",
+        color: "#eab308",
+        bg: "#fef9c3",
+        ring: "#fde047",
+        quote: "聽說每個縣市都有超好吃的甜點！",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Plump Golden Body Peek -->
+            <ellipse cx="50" cy="80" rx="25" ry="13" fill="#fde047" stroke="#5c3d2e" stroke-width="3"/>
+            <!-- Droopy Golden Ears -->
+            <ellipse cx="20" cy="56" rx="10" ry="16" transform="rotate(20 20 56)" fill="#fde047" stroke="#5c3d2e" stroke-width="3"/>
+            <ellipse cx="80" cy="56" rx="10" ry="16" transform="rotate(-20 80 56)" fill="#fde047" stroke="#5c3d2e" stroke-width="3"/>
+            <!-- Plump Buttercup Head -->
+            <ellipse cx="50" cy="56" rx="30" ry="24" fill="#fef08a" stroke="#5c3d2e" stroke-width="3"/>
+            <!-- Chocolate Beret Hat -->
+            <ellipse cx="50" cy="31" rx="20" ry="8.5" fill="#7c4a2d" stroke="#4a2c1d" stroke-width="2.8"/>
+            <line x1="50" y1="22" x2="50" y2="17" stroke="#4a2c1d" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Tiny Brown Eyes & Nose & Cute Mouth -->
+            <circle cx="38" cy="54" r="3.4" fill="#4a2c1d"/>
+            <circle cx="62" cy="54" r="3.4" fill="#4a2c1d"/>
+            <circle cx="37" cy="52.8" r="1.1" fill="#fff"/>
+            <circle cx="61" cy="52.8" r="1.1" fill="#fff"/>
+            <ellipse cx="50" cy="57" rx="3.4" ry="2.2" fill="#4a2c1d"/>
+            <path d="M44 62 Q47 66 50 61 Q53 66 56 62" fill="none" stroke="#4a2c1d" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="32" cy="61" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.72"/>
+            <ellipse cx="68" cy="61" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.72"/>
+          </svg>`
+      },
+      {
+        id: "frog",
+        name: "阿蛙旅人",
+        subtitle: "懷舊小青蛙",
+        color: "#10b981",
+        bg: "#d1fae5",
+        ring: "#6ee7b7",
+        quote: "呱呱！重溫經典《小青蛙遊台灣》！",
+        svg: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Red Adventurer Bandana -->
+            <path d="M27 74 Q50 86 73 74 L68 88 L50 82 L32 88 Z" fill="#fb7185" stroke="#37513d" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Big Froggy Eye Bumps -->
+            <circle cx="33" cy="34" r="13" fill="#86efac" stroke="#37513d" stroke-width="3"/>
+            <circle cx="67" cy="34" r="13" fill="#86efac" stroke="#37513d" stroke-width="3"/>
+            <!-- Main Round Frog Head -->
+            <ellipse cx="50" cy="57" rx="33" ry="23" fill="#86efac" stroke="#37513d" stroke-width="3"/>
+            <!-- Cream Belly Chin -->
+            <ellipse cx="50" cy="68" rx="20" ry="9" fill="#ecfdf5"/>
+            <!-- Cute Mini Straw Hat -->
+            <ellipse cx="50" cy="24" rx="18" ry="5" fill="#fde047" stroke="#37513d" stroke-width="2.4"/>
+            <path d="M39 23 C39 14 61 14 61 23 Z" fill="#fde047" stroke="#37513d" stroke-width="2.4"/>
+            <path d="M39 22 Q50 25 61 22" stroke="#fb7185" stroke-width="3" fill="none"/>
+            <!-- Big Sparkling Eyes -->
+            <circle cx="33" cy="35" r="7.5" fill="#ffffff" stroke="#37513d" stroke-width="2"/>
+            <circle cx="67" cy="35" r="7.5" fill="#ffffff" stroke="#37513d" stroke-width="2"/>
+            <circle cx="34" cy="35" r="4" fill="#37513d"/>
+            <circle cx="66" cy="35" r="4" fill="#37513d"/>
+            <circle cx="35.4" cy="33.2" r="1.5" fill="#ffffff"/>
+            <circle cx="67.4" cy="33.2" r="1.5" fill="#ffffff"/>
+            <!-- Big Cheerful Smile & Blush -->
+            <ellipse cx="29" cy="58" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.78"/>
+            <ellipse cx="71" cy="58" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.78"/>
+            <path d="M37 56 Q50 67 63 56" fill="none" stroke="#37513d" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 2. 30 TAIWAN CLOCKWISE ROUTE TILES (Start & Finish at Kaohsiung!)
+    // =========================================================================
+    const TILES = [
+      { id: 0,  name: "高雄起點", region: "高雄市", icon: "🏁", type: "start",   delta: 0,  coin: 0,   desc: "從熱情的港都高雄出發！順時針環遊台灣一圈，最先回到高雄的人就是冠軍！" },
+      { id: 1,  name: "旗津渡輪", region: "高雄市", icon: "⛴️", type: "normal",  delta: 0,  coin: 100, desc: "搭渡輪吹著海風吃炭烤小卷，開啟超棒的環島之旅！" },
+      { id: 2,  name: "台南安平", region: "台南市", icon: "🏰", type: "boost",   delta: 2,  coin: 150, desc: "喝到神級溫體牛肉湯元氣大爆發！腳步輕盈前進 2 格！" },
+      { id: 3,  name: "嘉義夜市", region: "嘉義市", icon: "🎁", type: "chance",  delta: 0,  coin: 0,   desc: "文化路夜市人聲鼎沸，吃碗火雞肉飯並抽一張「環島奇遇卡」！" },
+      { id: 4,  name: "阿里山",   region: "嘉義縣", icon: "🚂", type: "boost",   delta: 3,  coin: 150, desc: "搭上夢幻森林小火車穿梭櫻花林！一路順風前進 3 格！" },
+      { id: 5,  name: "西螺大橋", region: "雲林縣", icon: "🌉", type: "normal",  delta: 0,  coin: 100, desc: "漫步經典大紅鐵橋，順手買瓶古早味蔭油當伴手禮！" },
+      { id: 6,  name: "彰化鹿港", region: "彰化縣", icon: "🏮", type: "rest",    delta: 0,  coin: 100, desc: "鹿港老街麵線糊、牛舌餅買到提不動！原地整理行李休息 1 回合！" },
+      { id: 7,  name: "台中逢甲", region: "台中市", icon: "🧋", type: "normal",  delta: 0,  coin: 150, desc: "珍珠奶茶配香酥雞排大滿貫，幸福值爆表！" },
+      { id: 8,  name: "日月潭",   region: "南投縣", icon: "🚡", type: "again",   delta: 0,  coin: 150, desc: "搭水晶纜車俯瞰絕美湖光山色！心情超好，獲得「再擲一次」！" },
+      { id: 9,  name: "高美濕地", region: "台中市", icon: "🦀", type: "retreat", delta: -2, coin: 0,   desc: "看夕陽跟招潮蟹太入迷沒注意漲潮！急忙往回退 2 格！" },
+      { id: 10, name: "苗栗勝興", region: "苗栗縣", icon: "🚲", type: "normal",  delta: 0,  coin: 100, desc: "騎著舊山線鐵道自行車穿過彩繪隧道，超好玩！" },
+      { id: 11, name: "新竹風城", region: "新竹市", icon: "💨", type: "retreat", delta: -3, coin: 0,   desc: "呼呼呼～新竹九降風太強把帽子吹飛啦！追帽子後退 3 格！" },
+      { id: 12, name: "桃園大溪", region: "桃園市", icon: "🎁", type: "chance",  delta: 0,  coin: 0,   desc: "走進巴洛克老街吃現滷豆干，抽一張「環島奇遇卡」！" },
+      { id: 13, name: "淡水夕陽", region: "新北市", icon: "⛵", type: "boost",   delta: 2,  coin: 150, desc: "搭上順風藍色公路渡輪看金色夕陽！愉快前進 2 格！" },
+      { id: 14, name: "台北101",  region: "台北市", icon: "🏙️", type: "again",   delta: 0,  coin: 300, desc: "抵達環島北端半程大站！領取半程獎金 +300💰 並「再擲一次」！" },
+      { id: 15, name: "九份老街", region: "新北市", icon: "🏮", type: "normal",  delta: 0,  coin: 150, desc: "在紅燈籠山城吃熱呼呼芋圓，順便許個環島第一名的願望！" },
+      { id: 16, name: "基隆廟口", region: "基隆市", icon: "🍧", type: "retreat", delta: -2, coin: 0,   desc: "泡泡冰跟天婦羅攤位太多逛到迷路！繞回頭退 2 格！" },
+      { id: 17, name: "宜蘭礁溪", region: "宜蘭縣", icon: "♨️", type: "rest",    delta: 0,  coin: 100, desc: "泡美人湯溫泉實在太舒服，不小心睡著啦！休息 1 回合！" },
+      { id: 18, name: "羅東夜市", region: "宜蘭縣", icon: "🥞", type: "normal",  delta: 0,  coin: 100, desc: "現煎三星蔥油餅外酥內嫩，一口咬下超滿足！" },
+      { id: 19, name: "蘇澳冷泉", region: "宜蘭縣", icon: "🫧", type: "boost",   delta: 2,  coin: 150, desc: "泡完碳酸冷泉瞬間精神百倍！活力衝刺前進 2 格！" },
+      { id: 20, name: "太魯閣",   region: "花蓮縣", icon: "🎁", type: "chance",  delta: 0,  coin: 0,   desc: "壯麗峽谷鬼斧神工，打開旅行背包抽一張「環島奇遇卡」！" },
+      { id: 21, name: "七星潭",   region: "花蓮縣", icon: "🌊", type: "retreat", delta: -3, coin: 0,   desc: "在海邊疊石頭被太平洋調皮大浪打濕鞋子！趕緊後退 3 格！" },
+      { id: 22, name: "瑞穗牧場", region: "花蓮縣", icon: "🐄", type: "normal",  delta: 0,  coin: 150, desc: "跟乳牛打招呼，喝杯香醇鮮奶配起司蛋糕！" },
+      { id: 23, name: "伯朗大道", region: "台東縣", icon: "🌾", type: "boost",   delta: 3,  coin: 150, desc: "騎著可愛協力車順風穿越金黃稻浪！直衝前進 3 格！" },
+      { id: 24, name: "鹿野高台", region: "台東縣", icon: "🎈", type: "boost",   delta: 3,  coin: 150, desc: "搭上夢幻彩色熱氣球升空乘風飛翔！帥氣前進 3 格！" },
+      { id: 25, name: "知本溫泉", region: "台東縣", icon: "🛁", type: "normal",  delta: 0,  coin: 100, desc: "沉浸山谷溫泉舒緩環島疲勞，準備最後衝刺！" },
+      { id: 26, name: "多良車站", region: "台東縣", icon: "🎁", type: "chance",  delta: 0,  coin: 0,   desc: "在台灣最美海景車站拍火車，抽一張「環島奇遇卡」！" },
+      { id: 27, name: "屏東墾丁", region: "屏東縣", icon: "🏖️", type: "retreat", delta: -3, coin: 0,   desc: "南灣沙灘陽光太迷人，玩水玩到忘記時間啦！後退 3 格！" },
+      { id: 28, name: "鵝鑾鼻",   region: "屏東縣", icon: "🗼", type: "again",   delta: 0,  coin: 200, desc: "台灣最南端燈塔點亮好運光束！馬上「再擲一次」衝向高雄！" },
+      { id: 29, name: "東港華僑", region: "屏東縣", icon: "🐟", type: "retreat", delta: -4, coin: 0,   desc: "高雄就在眼前卻遇到排黑鮪魚大塞車！驚險倒退 4 格！" }
+    ];
+
+    // 14 Adorable Character-Themed Chance Cards
+    const CHANCE_CARDS = [
+      { title: "大耳雲的雲朵順風車", icon: "☁️", charId: "cinna",  text: "大耳雲載著你飛越山頭，軟綿綿超舒服！", effect: "move", value: 3, coin: 100 },
+      { title: "凱蒂喵的幸運蝴蝶結", icon: "🎀", charId: "kitty",  text: "凱蒂喵送你草莓蝴蝶結護身符，好運連連！", effect: "again", value: 0, coin: 200 },
+      { title: "小庫洛的調皮路標",   icon: "😈", charId: "kuromi", text: "小庫洛偷偷把路標轉了方向！只好往回走，但撿到旅費！", effect: "move", value: -2, coin: 150 },
+      { title: "小新醬的夜市動感舞", icon: "🕺", charId: "shin",   text: "小新醬在夜市大跳動感舞，路人歡呼打賞滿滿旅費！", effect: "move", value: 1, coin: 400 },
+      { title: "布丁汪的限量焦糖布丁", icon: "🍮", charId: "purin", text: "布丁汪請吃超綿密布丁，吃飽有力氣大步向前！", effect: "move", value: 2, coin: 100 },
+      { title: "阿蛙旅人的秘密捷徑", icon: "🐸", charId: "frog",   text: "阿蛙旅人帶你走《小青蛙遊台灣》的傳說捷徑！", effect: "move", value: 3, coin: 0 },
+      { title: "熱情的台灣在地阿嬤", icon: "🍍", charId: "kitty",  text: "阿嬤怕你環島餓到，塞給你整袋鳳梨跟蓮霧！精神滿滿！", effect: "move", value: 2, coin: 200 },
+      { title: "午後雷陣雨躲便利商店", icon: "☔", charId: "cinna", text: "突然下起西北雨！在超商喝熱可可等雨停，休息 1 回合。", effect: "rest", value: 0, coin: 150 },
+      { title: "抽中台灣高鐵升等券", icon: "🚄", charId: "shin",   text: "幸運抽中免費高鐵自由座！飛速往前衝刺！", effect: "move", value: 4, coin: 0 },
+      { title: "夜市套圈圈神準大獎", icon: "🎯", charId: "kuromi", text: "一出手就套中最大隻娃娃，老闆加碼發獎金！", effect: "coin", value: 0, coin: 500 },
+      { title: "相機忘在民宿啦！",   icon: "📷", charId: "purin",  text: "哎呀迷糊鬼～急忙跑回上一間民宿拿相機！", effect: "move", value: -2, coin: 0 },
+      { title: "全體旅人環島大合照", icon: "📸", charId: "frog",   text: "大家一起在風景區拍下超可愛合照！全員領旅費 +200！", effect: "allCoins", value: 1, coin: 200 },
+      { title: "收集隱藏版紀念戳章", icon: "📮", charId: "kitty",  text: "找到車站隱藏印章！紀念戳章 +2、旅費 +250！", effect: "stamps", value: 2, coin: 250 },
+      { title: "彩繪觀光列車卡拉OK", icon: "🎤", charId: "cinna",  text: "搭上萌萌環島觀光列車歡唱一路，開心前進！", effect: "move", value: 3, coin: 100 }
+    ];
+
+    // =========================================================================
+    // 3. COMPUTE MATHEMATICALLY EVEN 30-TILE CLOCKWISE PATH AROUND TAIWAN
+    //    Center (530, 428), rx = 446, ry = 368, superellipse exponent = 2.35
+    //    Start (index 0 = Kaohsiung) at SW angle (~132° in SVG screen coords)
+    // =========================================================================
+    function computeTilePositions(count) {
+      const cx = 530, cy = 428, rx = 468, ry = 376, p = 2.35;
+      const samples = 1200;
+      const startAngle = (134 * Math.PI) / 180; // SW corner = Kaohsiung!
+      const pts = [];
+      let totalLen = 0;
+
+      for (let i = 0; i <= samples; i++) {
+        // Clockwise in SVG (y increases downward): increasing angle moves clockwise!
+        // Let's verify: angle=135° -> cos<0 (left), sin>0 (bottom) = SW (Kaohsiung)
+        // angle=180° -> cos=-1, sin=0 = West (Tainan/Chiayi)
+        // angle=270° -> cos=0, sin=-1 = North (Taipei)
+        // angle=360°/0° -> cos=+1, sin=0 = East (Hualien/Yilan)
+        // angle=90° -> cos=0, sin=+1 = South (Kenting)
+        // Yes! Increasing angle moves SW -> W -> N -> E -> S -> SW = CLOCKWISE!
+        const a = startAngle + (i / samples) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const x = cx + Math.sign(ca) * rx * Math.pow(Math.abs(ca), 2 / p);
+        const y = cy + Math.sign(sa) * ry * Math.pow(Math.abs(sa), 2 / p);
+        if (i > 0) {
+          totalLen += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y);
+        }
+        pts.push({ x, y, len: totalLen, angle: a });
+      }
+
+      const positions = [];
+      for (let k = 0; k < count; k++) {
+        const target = (k / count) * totalLen;
+        let idx = 0;
+        while (idx < pts.length - 1 && pts[idx].len < target) idx++;
+        const pt = pts[idx];
+        positions.push({ x: Math.round(pt.x * 10) / 10, y: Math.round(pt.y * 10) / 10 });
+      }
+      return positions;
+    }
+
+    const TILE_POS = computeTilePositions(TILES.length);
+
+    // =========================================================================
+    // 4. WEB AUDIO API CUTE SYNTHESIZER (Zero external audio dependencies!)
+    // =========================================================================
+    const Sound = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function tone(freq, dur = 0.12, type = "sine", vol = 0.14, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        get enabled() { return enabled; },
+        toggle() { enabled = !enabled; return enabled; },
+        click() { tone(660, 0.06, "triangle", 0.1); },
+        diceClack(intensity = 1) {
+          const f = 220 + Math.random() * 140;
+          tone(f, 0.045, "triangle", 0.12 * intensity);
+          tone(f * 2.1, 0.03, "sine", 0.06 * intensity, 0.008);
+        },
+        diceLand() {
+          tone(523.25, 0.11, "triangle", 0.14, 0);
+          tone(659.25, 0.12, "triangle", 0.14, 0.06);
+          tone(783.99, 0.18, "sine", 0.16, 0.12);
+        },
+        hop(stepIdx) {
+          const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+          const f = scale[stepIdx % scale.length];
+          tone(f, 0.11, "sine", 0.14);
+          tone(f * 1.5, 0.06, "triangle", 0.05, 0.02);
+        },
+        boost() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.16, "triangle", 0.15, i * 0.07));
+        },
+        retreat() {
+          [440, 392, 349.23, 293.66].forEach((f, i) => tone(f, 0.16, "sawtooth", 0.07, i * 0.08));
+        },
+        rest() {
+          tone(392, 0.18, "sine", 0.12, 0);
+          tone(329.63, 0.25, "sine", 0.12, 0.14);
+        },
+        chance() {
+          [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.14, "sine", 0.13, i * 0.06));
+        },
+        win() {
+          const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times  = [0, 0.11, 0.22, 0.34, 0.52, 0.64];
+          const durs   = [0.12, 0.12, 0.12, 0.2, 0.12, 0.45];
+          melody.forEach((f, i) => tone(f, durs[i], "triangle", 0.17, times[i]));
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 5. GAME STATE & SETUP CONFIGURATION
+    // =========================================================================
+    const state = {
+      playerCount: 2,
+      mode: "adventure", // "adventure" | "classic"
+      exactFinish: false,
+      setupSlots: [
+        { charId: "kuromi", name: "小庫洛", isAI: false },
+        { charId: "kitty",  name: "凱蒂喵", isAI: false },
+        { charId: "cinna",  name: "大耳雲", isAI: false },
+        { charId: "shin",   name: "小新醬", isAI: false }
+      ],
+      players: [],
+      currentIdx: 0,
+      round: 1,
+      isBusy: false,
+      boostActive: false,
+      gameOver: false,
+      logs: [],
+      diceRot: { x: -18, y: 24, z: 0 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const getChar = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
+
+    // =========================================================================
+    // 6. SETUP SCREEN RENDERING & INTERACTIONS
+    // =========================================================================
+    function renderSetup() {
+      // Player count buttons
+      document.querySelectorAll("#playerCountBtns button").forEach((btn) => {
+        const active = Number(btn.dataset.count) === state.playerCount;
+        btn.classList.toggle("bg-gradient-to-b", active);
+        btn.classList.toggle("from-[#ff9fc2]", active);
+        btn.classList.toggle("to-[#f4649b]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-[#4a3548]", !active);
+      });
+
+      // Mode buttons
+      document.querySelectorAll("#modeBtns button").forEach((btn) => {
+        const active = btn.dataset.mode === state.mode;
+        btn.style.background = active ? "#fff0f6" : "#ffffff";
+        btn.style.borderColor = active ? "#4a3548" : "rgba(74,53,72,0.28)";
+        btn.style.boxShadow = active ? "0 4px 0 #4a3548" : "0 2px 0 rgba(74,53,72,0.1)";
+      });
+
+      // Render player slots
+      const grid = $("setupPlayersGrid");
+      grid.innerHTML = "";
+      const activeSlots = state.setupSlots.slice(0, state.playerCount);
+      const takenIds = new Set(activeSlots.map((s) => s.charId));
+
+      activeSlots.forEach((slot, idx) => {
+        const ch = getChar(slot.charId);
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border-2 border-[#4a3548] p-3 transition-colors";
+        card.style.background = ch.bg;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-2xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">${ch.svg}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-black text-[#7a5d77]">玩家 ${idx + 1} • ${ch.subtitle}</div>
+                <input type="text" maxlength="8" value="${slot.name}" data-slot-name="${idx}"
+                  class="w-full mt-0.5 px-2.5 py-1 rounded-xl border-2 border-[#4a3548]/30 bg-white font-black text-sm text-[#4a3548] focus:outline-none focus:border-[#db2777]" />
+              </div>
+            </div>
+            <button type="button" data-toggle-ai="${idx}"
+              class="flex-shrink-0 px-2.5 py-1 rounded-full border-2 border-[#4a3548] text-xs font-black ${slot.isAI ? "bg-sky-200 text-sky-900" : "bg-white text-[#4a3548]"}">
+              ${slot.isAI ? "🤖 電腦" : "👤 真人"}
+            </button>
+          </div>
+          <div class="grid grid-cols-6 gap-1.5">
+            ${CHARACTERS.map((c) => {
+              const isSelected = c.id === slot.charId;
+              const isTaken = !isSelected && takenIds.has(c.id);
+              return `
+                <button type="button" data-pick-slot="${idx}" data-pick-char="${c.id}"
+                  ${isTaken ? "disabled" : ""}
+                  title="${c.name}（${c.subtitle}）"
+                  class="char-choice p-1 flex flex-col items-center ${isSelected ? "char-selected" : ""} ${isTaken ? "char-taken" : ""}">
+                  <div class="w-9 h-9">${c.svg}</div>
+                  <span class="text-[10px] font-black text-[#4a3548] leading-tight mt-0.5 truncate w-full text-center">${c.name}</span>
+                </button>`;
+            }).join("")}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Bind dynamic listeners
+      grid.querySelectorAll("[data-slot-name]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.slotName);
+          state.setupSlots[i].name = e.target.value.trim() || getChar(state.setupSlots[i].charId).name;
+        });
+      });
+
+      grid.querySelectorAll("[data-toggle-ai]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          Sound.click();
+          const i = Number(btn.dataset.toggleAi);
+          state.setupSlots[i].isAI = !state.setupSlots[i].isAI;
+          renderSetup();
+        });
+      });
+
+      grid.querySelectorAll("[data-pick-char]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          Sound.click();
+          const i = Number(btn.dataset.pickSlot);
+          const cid = btn.dataset.pickChar;
+          const prevChar = getChar(state.setupSlots[i].charId);
+          const newChar = getChar(cid);
+          // Update default name if user hadn't customized it
+          if (!state.setupSlots[i].name || state.setupSlots[i].name === prevChar.name) {
+            state.setupSlots[i].name = newChar.name;
+          }
+          state.setupSlots[i].charId = cid;
+          renderSetup();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. BUILD SVG BOARD TRACK & 30 TILES
+    // =========================================================================
+    function getTileStyle(tile) {
+      switch (tile.type) {
+        case "start":   return { fill: "url(#kaohsiungGold)", stroke: "#4a3548", badgeBg: "#f43f5e", badgeText: "起＆終" };
+        case "boost":   return { fill: "#d9fce6", stroke: "#15803d", badgeBg: "#16a34a", badgeText: `+${tile.delta}` };
+        case "retreat": return { fill: "#ffe4ea", stroke: "#be123c", badgeBg: "#e11d48", badgeText: `${tile.delta}` };
+        case "again":   return { fill: "#fef9c3", stroke: "#b45309", badgeBg: "#f59e0b", badgeText: "再擲!" };
+        case "rest":    return { fill: "#f3e8ff", stroke: "#6d28d9", badgeBg: "#8b5cf6", badgeText: "休1回" };
+        case "chance":  return { fill: "#ffedd5", stroke: "#c2410c", badgeBg: "#f97316", badgeText: "奇遇!" };
+        default:        return { fill: "#fffdf9", stroke: "#4a3548", badgeBg: "", badgeText: "" };
+      }
+    }
+
+    function buildBoardSVG() {
+      const ns = "http://www.w3.org/2000/svg";
+      const trackLayer = $("trackLayer");
+      const tilesLayer = $("tilesLayer");
+      trackLayer.innerHTML = "";
+      tilesLayer.innerHTML = "";
+
+      // Smooth closed path connecting all 30 tiles
+      let d = `M ${TILE_POS[0].x} ${TILE_POS[0].y}`;
+      for (let i = 1; i < TILE_POS.length; i++) {
+        d += ` L ${TILE_POS[i].x} ${TILE_POS[i].y}`;
+      }
+      d += " Z";
+
+      // Outer white railway bed
+      const roadBg = document.createElementNS(ns, "path");
+      roadBg.setAttribute("d", d);
+      roadBg.setAttribute("fill", "none");
+      roadBg.setAttribute("stroke", "rgba(255,255,255,0.88)");
+      roadBg.setAttribute("stroke-width", "18");
+      roadBg.setAttribute("stroke-linejoin", "round");
+      trackLayer.appendChild(roadBg);
+
+      // Inner pastel pink/brown storybook dashed track
+      const roadDash = document.createElementNS(ns, "path");
+      roadDash.setAttribute("d", d);
+      roadDash.setAttribute("fill", "none");
+      roadDash.setAttribute("stroke", "#f472b6");
+      roadDash.setAttribute("stroke-width", "5.5");
+      roadDash.setAttribute("stroke-dasharray", "10 9");
+      roadDash.setAttribute("stroke-linecap", "round");
+      roadDash.setAttribute("stroke-linejoin", "round");
+      trackLayer.appendChild(roadDash);
+
+      // Directional arrows every 5 tiles so clockwise direction is unmistakable
+      [0, 5, 10, 15, 20, 25].forEach((idx) => {
+        const p1 = TILE_POS[idx];
+        const p2 = TILE_POS[(idx + 1) % TILE_POS.length];
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const ang = (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI;
+        const arrow = document.createElementNS(ns, "path");
+        arrow.setAttribute("d", "M -6 -6 L 7 0 L -6 6 Z");
+        arrow.setAttribute("fill", "#fb7185");
+        arrow.setAttribute("stroke", "#4a3548");
+        arrow.setAttribute("stroke-width", "1.6");
+        arrow.setAttribute("transform", `translate(${mx}, ${my}) rotate(${ang})`);
+        trackLayer.appendChild(arrow);
+      });
+
+      // Draw all 30 kawaii sticker tiles
+      TILES.forEach((tile, i) => {
+        const pos = TILE_POS[i];
+        const st = getTileStyle(tile);
+        const isStart = tile.type === "start";
+        const w = isStart ? 78 : 66;
+        const h = isStart ? 58 : 50;
+
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "map-tile");
+        g.setAttribute("data-tile-id", i);
+        g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
+        g.setAttribute("filter", "url(#tileShadow)");
+
+        // Sticker pill rectangle
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", -w / 2);
+        rect.setAttribute("y", -h / 2);
+        rect.setAttribute("width", w);
+        rect.setAttribute("height", h);
+        rect.setAttribute("rx", isStart ? 18 : 14);
+        rect.setAttribute("fill", st.fill);
+        rect.setAttribute("stroke", st.stroke);
+        rect.setAttribute("stroke-width", isStart ? "3.2" : "2.4");
+        g.appendChild(rect);
+
+        // Tile number mini circle (top-left)
+        const numCircle = document.createElementNS(ns, "circle");
+        numCircle.setAttribute("cx", -w / 2 + 8);
+        numCircle.setAttribute("cy", -h / 2 + 8);
+        numCircle.setAttribute("r", "8.5");
+        numCircle.setAttribute("fill", isStart ? "#f43f5e" : "#4a3548");
+        g.appendChild(numCircle);
+
+        const numTxt = document.createElementNS(ns, "text");
+        numTxt.setAttribute("x", -w / 2 + 8);
+        numTxt.setAttribute("y", -h / 2 + 11.4);
+        numTxt.setAttribute("text-anchor", "middle");
+        numTxt.setAttribute("font-size", "9.5");
+        numTxt.setAttribute("font-weight", "900");
+        numTxt.setAttribute("fill", "#ffffff");
+        numTxt.textContent = isStart ? "★" : String(i);
+        g.appendChild(numTxt);
+
+        // Cute Icon
+        const iconTxt = document.createElementNS(ns, "text");
+        iconTxt.setAttribute("x", 3);
+        iconTxt.setAttribute("y", isStart ? -1 : -3);
+        iconTxt.setAttribute("text-anchor", "middle");
+        iconTxt.setAttribute("font-size", isStart ? "20" : "17");
+        iconTxt.textContent = tile.icon;
+        g.appendChild(iconTxt);
+
+        // City/Spot Name
+        const nameTxt = document.createElementNS(ns, "text");
+        nameTxt.setAttribute("x", 0);
+        nameTxt.setAttribute("y", isStart ? 18 : 16);
+        nameTxt.setAttribute("text-anchor", "middle");
+        nameTxt.setAttribute("font-size", isStart ? "12.5" : "11.5");
+        nameTxt.setAttribute("font-weight", "900");
+        nameTxt.setAttribute("fill", "#4a3548");
+        nameTxt.textContent = tile.name;
+        g.appendChild(nameTxt);
+
+        // Special Action Badge (top-right pill)
+        if (st.badgeText) {
+          const bw = st.badgeText.length > 2 ? 34 : 26;
+          const badge = document.createElementNS(ns, "rect");
+          badge.setAttribute("x", w / 2 - bw + 3);
+          badge.setAttribute("y", -h / 2 - 8);
+          badge.setAttribute("width", bw);
+          badge.setAttribute("height", 15.5);
+          badge.setAttribute("rx", 7.8);
+          badge.setAttribute("fill", st.badgeBg);
+          badge.setAttribute("stroke", "#4a3548");
+          badge.setAttribute("stroke-width", "1.5");
+          g.appendChild(badge);
+
+          const bTxt = document.createElementNS(ns, "text");
+          bTxt.setAttribute("x", w / 2 - bw / 2 + 3);
+          bTxt.setAttribute("y", -h / 2 + 3.2);
+          bTxt.setAttribute("text-anchor", "middle");
+          bTxt.setAttribute("font-size", "9.5");
+          bTxt.setAttribute("font-weight", "900");
+          bTxt.setAttribute("fill", "#ffffff");
+          bTxt.textContent = st.badgeText;
+          g.appendChild(bTxt);
+        }
+
+        // Tap tile to preview details
+        g.addEventListener("click", () => {
+          Sound.click();
+          showTilePopover(tile);
+        });
+
+        tilesLayer.appendChild(g);
+      });
+    }
+
+    function showTilePopover(tile) {
+      $("popTileHeader").innerHTML = `<span class="text-lg">${tile.icon}</span><span>${tile.id === 0 ? "起點／終點" : `第 ${tile.id} 站`}・${tile.name}</span>`;
+      $("popTileRegion").textContent = `📍 ${tile.region}`;
+      $("popTileDesc").textContent = tile.desc;
+      $("tilePopover").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 8. PLAYER TOKENS ON SVG MAP (Smooth Parabolic Hop Animation!)
+    // =========================================================================
+    const tokenEls = new Map();
+
+    // Neat cluster offsets when multiple players share the same tile
+    function getClusterOffset(sameTilePlayers, myPlayerId) {
+      const n = sameTilePlayers.length;
+      const idx = sameTilePlayers.findIndex((p) => p.id === myPlayerId);
+      if (n <= 1) return { dx: 0, dy: -8 };
+      if (n === 2) return idx === 0 ? { dx: -17, dy: -8 } : { dx: 17, dy: -8 };
+      if (n === 3) {
+        const pts = [{ dx: 0, dy: -20 }, { dx: -19, dy: 4 }, { dx: 19, dy: 4 }];
+        return pts[idx] || { dx: 0, dy: 0 };
+      }
+      const pts = [{ dx: -17, dy: -18 }, { dx: 17, dy: -18 }, { dx: -17, dy: 7 }, { dx: 17, dy: 7 }];
+      return pts[idx] || { dx: 0, dy: 0 };
+    }
+
+    function createTokensOnBoard() {
+      const ns = "http://www.w3.org/2000/svg";
+      const layer = $("tokensLayer");
+      layer.innerHTML = "";
+      tokenEls.clear();
+
+      state.players.forEach((p) => {
+        const ch = getChar(p.charId);
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("filter", "url(#tokenShadow)");
+
+        // Inner wrapper for bounce & squash-stretch
+        const inner = document.createElementNS(ns, "g");
+        inner.setAttribute("class", "token-inner");
+
+        // Cute white/pastel circular token pedestal
+        const ring = document.createElementNS(ns, "circle");
+        ring.setAttribute("cx", "0");
+        ring.setAttribute("cy", "0");
+        ring.setAttribute("r", "23");
+        ring.setAttribute("fill", ch.bg);
+        ring.setAttribute("stroke", "#4a3548");
+        ring.setAttribute("stroke-width", "3");
+        inner.appendChild(ring);
+
+        // Active glow ring (toggled for current player)
+        const glow = document.createElementNS(ns, "circle");
+        glow.setAttribute("class", "token-glow");
+        glow.setAttribute("cx", "0");
+        glow.setAttribute("cy", "0");
+        glow.setAttribute("r", "27");
+        glow.setAttribute("fill", "none");
+        glow.setAttribute("stroke", ch.color);
+        glow.setAttribute("stroke-width", "3.8");
+        glow.setAttribute("stroke-dasharray", "7 5");
+        glow.setAttribute("opacity", "0");
+        inner.appendChild(glow);
+
+        // Embedded character SVG explicitly sized so nested SVG never inherits parent 100% viewport!
+        const temp = document.createElement("div");
+        temp.innerHTML = ch.svg.trim();
+        const nestedSvg = temp.querySelector("svg");
+        if (nestedSvg) {
+          nestedSvg.setAttribute("x", "-21");
+          nestedSvg.setAttribute("y", "-22");
+          nestedSvg.setAttribute("width", "42");
+          nestedSvg.setAttribute("height", "42");
+          inner.appendChild(nestedSvg);
+        }
+
+        // Tiny player number tag at bottom
+        const tag = document.createElementNS(ns, "rect");
+        tag.setAttribute("x", "-14");
+        tag.setAttribute("y", "15");
+        tag.setAttribute("width", "28");
+        tag.setAttribute("height", "12.5");
+        tag.setAttribute("rx", "6.2");
+        tag.setAttribute("fill", ch.color);
+        tag.setAttribute("stroke", "#4a3548");
+        tag.setAttribute("stroke-width", "1.6");
+        inner.appendChild(tag);
+
+        const tagTxt = document.createElementNS(ns, "text");
+        tagTxt.setAttribute("x", "0");
+        tagTxt.setAttribute("y", "24.5");
+        tagTxt.setAttribute("text-anchor", "middle");
+        tagTxt.setAttribute("font-size", "9.5");
+        tagTxt.setAttribute("font-weight", "900");
+        tagTxt.setAttribute("fill", "#ffffff");
+        tagTxt.textContent = `P${p.id + 1}`;
+        inner.appendChild(tagTxt);
+
+        g.appendChild(inner);
+        layer.appendChild(g);
+        tokenEls.set(p.id, { root: g, inner, glow });
+      });
+
+      syncAllTokenPositions(true);
+    }
+
+    function syncAllTokenPositions(bringActiveFront = false) {
+      state.players.forEach((p) => {
+        const tileIdx = p.pos % TILES.length;
+        const base = TILE_POS[tileIdx];
+        const same = state.players.filter((o) => (o.pos % TILES.length) === tileIdx);
+        const off = getClusterOffset(same, p.id);
+        const el = tokenEls.get(p.id);
+        if (!el) return;
+        el.root.setAttribute("transform", `translate(${base.x + off.dx}, ${base.y + off.dy})`);
+        const isCurrent = p.id === state.players[state.currentIdx]?.id && !state.gameOver;
+        el.glow.setAttribute("opacity", isCurrent ? "0.95" : "0");
+        if (isCurrent) {
+          el.inner.classList.add("anim-active-token");
+        } else {
+          el.inner.classList.remove("anim-active-token");
+        }
+      });
+
+      if (bringActiveFront && state.players[state.currentIdx]) {
+        const activeEl = tokenEls.get(state.players[state.currentIdx].id);
+        if (activeEl) $("tokensLayer").appendChild(activeEl.root);
+      }
+    }
+
+    function highlightTile(tileIdx, color = "#f472b6") {
+      const ns = "http://www.w3.org/2000/svg";
+      const layer = $("highlightLayer");
+      layer.innerHTML = "";
+      if (tileIdx == null) return;
+      const pos = TILE_POS[tileIdx % TILES.length];
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", pos.x);
+      c.setAttribute("cy", pos.y);
+      c.setAttribute("r", "42");
+      c.setAttribute("fill", "none");
+      c.setAttribute("stroke", color);
+      c.setAttribute("stroke-width", "5");
+      c.setAttribute("opacity", "0.85");
+      layer.appendChild(c);
+    }
+
+    function spawnMapPuff(x, y, color) {
+      const ns = "http://www.w3.org/2000/svg";
+      const fx = $("fxLayer");
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = 16 + Math.random() * 14;
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+        dot.setAttribute("r", String(3.5 + Math.random() * 2.5));
+        dot.setAttribute("fill", i % 2 === 0 ? color : "#fde047");
+        fx.appendChild(dot);
+
+        const start = performance.now();
+        const dur = 360;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          dot.setAttribute("cx", x + Math.cos(ang) * dist * ease);
+          dot.setAttribute("cy", y + Math.sin(ang) * dist * ease);
+          dot.setAttribute("opacity", String(1 - t));
+          dot.setAttribute("r", String((1 - t * 0.5) * 4.5));
+          if (t < 1) requestAnimationFrame(tick);
+          else dot.remove();
+        }
+        requestAnimationFrame(tick);
+      }
+    }
+
+    function animateSingleHop(player, fromIdx, toIdx, stepNum) {
+      return new Promise((resolve) => {
+        const el = tokenEls.get(player.id);
+        const ch = getChar(player.charId);
+        if (!el) return resolve();
+        el.inner.classList.remove("anim-active-token");
+        $("tokensLayer").appendChild(el.root);
+
+        const pFrom = TILE_POS[fromIdx % TILES.length];
+        const pTo = TILE_POS[toIdx % TILES.length];
+        const start = performance.now();
+        const dur = 240;
+
+        Sound.hop(stepNum);
+        highlightTile(toIdx, ch.color);
+
+        function frame(now) {
+          const t = Math.min(1, (now - start) / dur);
+          // Smooth ease-in-out horizontal
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const x = pFrom.x + (pTo.x - pFrom.x) * ease;
+          const yBase = pFrom.y + (pTo.y - pFrom.y) * ease - 8;
+          // Parabolic jump arc
+          const jump = Math.sin(t * Math.PI) * 32;
+          // Kawaii squash & stretch
+          let sx = 1, sy = 1;
+          if (t < 0.2) { sx = 1.12; sy = 0.88; }
+          else if (t < 0.75) { sx = 0.94; sy = 1.1; }
+          else { sx = 1.08; sy = 0.92; }
+
+          el.root.setAttribute("transform", `translate(${x}, ${yBase - jump})`);
+          el.inner.setAttribute("transform", `scale(${sx}, ${sy})`);
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            el.inner.setAttribute("transform", "scale(1, 1)");
+            spawnMapPuff(pTo.x, pTo.y, ch.color);
+            resolve();
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    async function movePlayerSteps(player, steps) {
+      const dir = steps >= 0 ? 1 : -1;
+      const count = Math.abs(steps);
+
+      for (let s = 0; s < count; s++) {
+        const prevPos = player.pos;
+        let nextPos = prevPos + dir;
+
+        // Handle reaching / overshooting Kaohsiung finish line (pos === TILES.length)
+        if (dir > 0 && nextPos > TILES.length) {
+          if (state.exactFinish) {
+            // Bounce back from finish line!
+            const remaining = count - s;
+            for (let b = 0; b < remaining; b++) {
+              const bFrom = player.pos;
+              player.pos = Math.max(0, player.pos - 1);
+              await animateSingleHop(player, bFrom, player.pos, s + b);
+            }
+            break;
+          } else {
+            player.pos = TILES.length;
+            break;
+          }
+        }
+
+        if (nextPos < 0) {
+          nextPos = 0;
+          break;
+        }
+
+        player.pos = nextPos;
+        await animateSingleHop(player, prevPos, nextPos, s);
+
+        if (dir > 0 && player.pos >= TILES.length) {
+          if (!state.exactFinish || s === count - 1) {
+            player.pos = TILES.length;
+            break;
+          }
+        }
+      }
+
+      highlightTile(null);
+      syncAllTokenPositions(true);
+    }
+
+    // =========================================================================
+    // 9. BUTTERY-SMOOTH 60FPS PHYSICS 3D DICE ROLL ANIMATION
+    // =========================================================================
+    // Exact final Euler rotations so each face (1..6) faces the camera cleanly
+    const FACE_ROTATIONS = {
+      1: { x: 0,    y: 0   },
+      2: { x: 0,    y: -90 },
+      3: { x: -90,  y: 0   },
+      4: { x: 90,   y: 0   },
+      5: { x: 0,    y: 90  },
+      6: { x: 0,    y: 180 }
+    };
+
+    function spawnDiceSparkles() {
+      const box = $("diceSparkles");
+      box.innerHTML = "";
+      const symbols = ["✨", "⭐", "💖", "🌸", "🌟"];
+      for (let i = 0; i < 10; i++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle-particle text-base";
+        sp.textContent = symbols[i % symbols.length];
+        const ang = (i / 10) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = 42 + Math.random() * 28;
+        sp.style.left = "50%";
+        sp.style.top = "50%";
+        sp.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+        sp.style.setProperty("--dy", `${Math.sin(ang) * dist - 8}px`);
+        box.appendChild(sp);
+      }
+      setTimeout(() => { box.innerHTML = ""; }, 700);
+    }
+
+    function showFloatingRollBadge(rollVal, bonus) {
+      const tray = $("diceTray");
+      const badge = document.createElement("div");
+      badge.className = "roll-result-float px-4 py-1 rounded-full bg-amber-300 border-2 border-[#4a3548] font-black text-base text-[#4a3548] shadow-md";
+      badge.textContent = bonus > 0 ? `🎲 ${rollVal} + 🚄${bonus} = ${rollVal + bonus} 步！` : `🎲 擲出 ${rollVal} 步！`;
+      tray.appendChild(badge);
+      setTimeout(() => badge.remove(), 1200);
+    }
+
+    function rollDice3D(targetValue) {
+      return new Promise((resolve) => {
+        const cube = $("diceCube");
+        const wrap = $("diceWrap");
+        const shadow = $("diceShadow");
+
+        const startX = state.diceRot.x;
+        const startY = state.diceRot.y;
+        const startZ = state.diceRot.z;
+
+        const targetFace = FACE_ROTATIONS[targetValue];
+        // Add 3–4 crisp full rotations so spin feels energetic and natural
+        const spinsX = (3 + Math.floor(Math.random() * 2)) * 360;
+        const spinsY = (3 + Math.floor(Math.random() * 2)) * 360;
+        const endX = Math.round(startX / 360) * 360 + spinsX + targetFace.x;
+        const endY = Math.round(startY / 360) * 360 + spinsY + targetFace.y;
+        const endZ = Math.round(startZ / 360) * 360 + 360;
+
+        const duration = 980;
+        const startTime = performance.now();
+        let bounce1Sound = false;
+        let bounce2Sound = false;
+
+        Sound.diceClack(1.0);
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          // Quintic ease-out for silky deceleration
+          const easeOut = 1 - Math.pow(1 - t, 4.2);
+
+          // Tiny spring overshoot right at the end for tactile joy
+          let settleOvershoot = 0;
+          if (t > 0.82) {
+            const st = (t - 0.82) / 0.18;
+            settleOvershoot = Math.sin(st * Math.PI * 2) * (1 - st) * 7;
+          }
+
+          const rx = startX + (endX - startX) * easeOut + settleOvershoot;
+          const ry = startY + (endY - startY) * easeOut - settleOvershoot * 0.6;
+          const rz = startZ + (endZ - startZ) * easeOut;
+
+          // Realistic multi-hop vertical bounce curve
+          let lift = 0;
+          let scale = 1;
+          if (t < 0.52) {
+            // High main toss arc
+            const u = t / 0.52;
+            lift = Math.sin(u * Math.PI) * 52;
+            scale = 1 + Math.sin(u * Math.PI) * 0.18;
+          } else if (t < 0.78) {
+            if (!bounce1Sound) { bounce1Sound = true; Sound.diceClack(0.85); }
+            const u = (t - 0.52) / 0.26;
+            lift = Math.sin(u * Math.PI) * 20;
+            scale = 1 + Math.sin(u * Math.PI) * 0.06;
+          } else if (t < 0.92) {
+            if (!bounce2Sound) { bounce2Sound = true; Sound.diceClack(0.5); }
+            const u = (t - 0.78) / 0.14;
+            lift = Math.sin(u * Math.PI) * 6;
+          }
+
+          // Subtle horizontal wiggle during tumble
+          const swayX = Math.sin(t * Math.PI * 3) * (1 - t) * 14;
+
+          cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+          wrap.style.transform = `translate3d(${swayX}px, ${-lift}px, 0) scale(${scale})`;
+
+          // Ground shadow reacts dynamically to height
+          const shadowScale = Math.max(0.52, 1 - lift / 95);
+          shadow.style.transform = `translateX(${swayX * 0.8}px) scale(${shadowScale})`;
+          shadow.style.opacity = String(Math.max(0.28, 1 - lift / 75));
+
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            state.diceRot = { x: targetFace.x, y: targetFace.y, z: 0 };
+            cube.style.transform = `rotateX(${targetFace.x}deg) rotateY(${targetFace.y}deg) rotateZ(0deg)`;
+            wrap.style.transform = "translate3d(0, 0, 0) scale(1)";
+            shadow.style.transform = "translateX(0) scale(1)";
+            shadow.style.opacity = "1";
+            Sound.diceLand();
+            spawnDiceSparkles();
+            resolve();
+          }
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // =========================================================================
+    // 10. UI PANELS & LOGGING
+    // =========================================================================
+    function addLog(text) {
+      state.logs.unshift(text);
+      if (state.logs.length > 25) state.logs.pop();
+      const el = $("travelLog");
+      el.innerHTML = state.logs.map((line, i) => `
+        <div class="px-2.5 py-1.5 rounded-xl ${i === 0 ? "bg-pink-50 border border-pink-200 text-[#4a3548]" : "bg-white/70 text-[#765b73]"}">
+          ${line}
+        </div>
+      `).join("");
+    }
+
+    function renderPlayersPanel() {
+      const panel = $("playersPanel");
+      panel.innerHTML = "";
+
+      state.players.forEach((p, idx) => {
+        const ch = getChar(p.charId);
+        const isCurrent = idx === state.currentIdx && !state.gameOver;
+        const pct = Math.min(100, Math.round((p.pos / TILES.length) * 100));
+        const tile = p.pos >= TILES.length ? TILES[0] : TILES[p.pos];
+
+        const row = document.createElement("div");
+        row.className = "rounded-2xl px-2 py-1.5 border-2 transition-all flex items-center gap-2";
+        row.style.background = isCurrent ? ch.bg : "#ffffff";
+        row.style.borderColor = isCurrent ? "#4a3548" : "rgba(74,53,72,0.16)";
+        row.style.boxShadow = isCurrent ? "0 3px 0 #4a3548" : "none";
+
+        row.innerHTML = `
+          <div class="relative w-9 h-9 rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0">
+            ${ch.svg}
+            ${isCurrent ? `<span class="absolute -top-2 -right-2 text-xs">✨</span>` : ""}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1 leading-tight">
+              <div class="font-black text-xs sm:text-sm text-[#4a3548] truncate flex items-center gap-1">
+                <span>${p.name}</span>
+                ${p.isAI ? `<span class="text-[10px] px-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300">AI</span>` : ""}
+                ${p.skipTurns > 0 ? `<span class="text-[10px] px-1.5 rounded-full bg-purple-100 text-purple-800">💤休</span>` : ""}
+              </div>
+              <span class="text-[11px] font-black text-[#db2777] flex-shrink-0">${p.pos}/${TILES.length}</span>
+            </div>
+            <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden my-1">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${ch.color};"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#6e526b] leading-tight">
+              <span class="truncate">📍 ${p.pos >= TILES.length ? "凱旋高雄🏆" : tile.name}</span>
+              <span class="flex-shrink-0 flex items-center gap-2">
+                ${state.mode === "adventure" ? `<span>💰${p.coins}</span>` : ""}
+                <span>📮${p.stamps}</span>
+              </span>
+            </div>
+          </div>
+        `;
+        panel.appendChild(row);
+      });
+
+      $("roundCounter").textContent = `第 ${state.round} 回合`;
+    }
+
+    function updateTurnControls() {
+      const p = state.players[state.currentIdx];
+      if (!p) return;
+      const ch = getChar(p.charId);
+
+      $("turnBanner").style.background = ch.bg;
+      $("turnAvatarMini").innerHTML = ch.svg;
+      $("turnTitle").textContent = state.gameOver ? "🎉 環島冠軍誕生！" : `輪到 ${p.name}！`;
+
+      const rollBtn = $("btnRollDice");
+      const boostBtn = $("btnBuyBoost");
+
+      if (state.gameOver) {
+        $("turnSub").textContent = "恭喜完成台灣環島大冒險！";
+        rollBtn.disabled = true;
+        boostBtn.classList.add("hidden");
+        return;
+      }
+
+      if (p.isAI) {
+        $("turnSub").textContent = "🤖 電腦旅人正在準備擲骰子...";
+        rollBtn.disabled = true;
+        $("rollBtnText").textContent = `${p.name} 思考中...`;
+        boostBtn.classList.add("hidden");
+      } else {
+        $("turnSub").textContent = state.boostActive
+          ? "🚄 已裝備高鐵加速券！本次點數 +2 步！"
+          : `目前在「${TILES[p.pos % TILES.length].name}」，點按擲骰！`;
+        rollBtn.disabled = state.isBusy;
+        $("rollBtnText").textContent = state.isBusy ? "環島前進中..." : `${p.name} 擲骰子！`;
+
+        if (state.mode === "adventure" && !state.isBusy) {
+          boostBtn.classList.remove("hidden");
+          const canAfford = p.coins >= 400;
+          boostBtn.disabled = !canAfford && !state.boostActive;
+          if (state.boostActive) {
+            $("boostBtnLabel").textContent = "✅ 已啟用高鐵加速 (+2步)（點此取消退費）";
+            boostBtn.className = "w-full mb-2.5 py-2 px-3 rounded-2xl border-2 border-[#4a3548] bg-gradient-to-r from-[#bbf7d0] to-[#4ade80] font-black text-xs text-[#4a3548] shadow-sm transition flex items-center justify-center gap-1.5";
+          } else {
+            $("boostBtnLabel").textContent = canAfford
+              ? "買高鐵加速券 (-400💰｜本次擲骰 +2 步)"
+              : "高鐵加速券需 400💰（旅費不足）";
+            boostBtn.className = `w-full mb-2.5 py-2 px-3 rounded-2xl border-2 border-[#4a3548] bg-gradient-to-r from-[#fef08a] to-[#fde047] font-black text-xs text-[#4a3548] shadow-sm transition flex items-center justify-center gap-1.5 ${!canAfford ? "opacity-50 cursor-not-allowed" : "hover:brightness-105"}`;
+          }
+        } else {
+          boostBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 11. EVENT POSTCARD MODAL SYSTEM
+    // =========================================================================
+    function showEventModal({ ribbon, ribbonBg, charId, bigIcon, title, subtitle, body, badgeText, badgeBg, canShield, onConfirm, isAI }) {
+      const ch = getChar(charId);
+      $("eventTopRibbon").textContent = ribbon;
+      $("eventTopRibbon").style.background = ribbonBg || "#fce7f3";
+      $("eventCharSvg").innerHTML = ch.svg;
+      $("eventBigIcon").textContent = bigIcon;
+      $("eventTitle").textContent = title;
+      $("eventSubtitle").textContent = subtitle;
+      $("eventBody").textContent = body;
+
+      const badge = $("eventEffectBadge");
+      if (badgeText) {
+        badge.textContent = badgeText;
+        badge.style.background = badgeBg || "#fef9c3";
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      const btnOk = $("btnEventOk");
+      const btnShield = $("btnEventShield");
+      btnOk.textContent = canShield ? "接受命運 (後退)" : "太棒了！繼續！";
+      if (canShield) btnShield.classList.remove("hidden");
+      else btnShield.classList.add("hidden");
+
+      $("eventModal").classList.remove("hidden");
+
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (usedShield) => {
+          if (settled) return;
+          settled = true;
+          $("eventModal").classList.add("hidden");
+          btnOk.onclick = null;
+          btnShield.onclick = null;
+          resolve(usedShield);
+        };
+
+        btnOk.onclick = () => { Sound.click(); finish(false); };
+        btnShield.onclick = () => { Sound.boost(); finish(true); };
+
+        if (isAI) {
+          setTimeout(() => {
+            // AI smartly uses umbrella shield if it can afford it on big traps
+            finish(Boolean(canShield));
+          }, 1550);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 12. CORE TURN FLOW
+    // =========================================================================
+    async function executeTurn() {
+      if (state.isBusy || state.gameOver) return;
+      state.isBusy = true;
+      $("tilePopover").classList.add("hidden");
+
+      const player = state.players[state.currentIdx];
+
+      // Check if player is resting this turn
+      if (player.skipTurns > 0) {
+        player.skipTurns--;
+        Sound.rest();
+        addLog(`💤 ${player.name} 正在享受美食溫泉，本回合休息一次！`);
+        renderPlayersPanel();
+        updateTurnControls();
+        await showEventModal({
+          ribbon: "♨️ 悠閒休息中",
+          ribbonBg: "#f3e8ff",
+          charId: player.charId,
+          bigIcon: "💤",
+          title: `${player.name} 休息一回合`,
+          subtitle: `📍 ${TILES[player.pos % TILES.length].name}`,
+          body: "吃太飽＆泡太舒服啦！充完電下回合再繼續環島衝刺！",
+          badgeText: "跳過本回合",
+          badgeBg: "#e9d5ff",
+          canShield: false,
+          isAI: player.isAI
+        });
+        advanceToNextPlayer();
+        return;
+      }
+
+      // AI decides whether to buy HSR boost ticket in adventure mode
+      if (player.isAI && state.mode === "adventure" && player.coins >= 500 && !state.boostActive) {
+        if (Math.random() < 0.5 || player.pos >= 24) {
+          player.coins -= 400;
+          state.boostActive = true;
+          addLog(`🚄 ${player.name} 買了高鐵加速券！本次擲骰 +2 步！`);
+          renderPlayersPanel();
+        }
+      }
+
+      const bonusSteps = state.boostActive ? 2 : 0;
+      state.boostActive = false;
+      updateTurnControls();
+
+      // Roll the 3D dice!
+      const rollVal = 1 + Math.floor(Math.random() * 6);
+      player.turnsTaken++;
+      await rollDice3D(rollVal);
+
+      const totalSteps = rollVal + bonusSteps;
+      showFloatingRollBadge(rollVal, bonusSteps);
+      addLog(`🎲 ${player.name} 擲出 ${rollVal} 點${bonusSteps ? `（+高鐵2步＝${totalSteps}步）` : ""}！`);
+
+      // Wait a tiny beat so players admire the dice result
+      await sleep(340);
+
+      // Hop along Taiwan!
+      await movePlayerSteps(player, totalSteps);
+      renderPlayersPanel();
+
+      // Did player reach Kaohsiung Finish Line?
+      if (player.pos >= TILES.length) {
+        triggerVictory(player);
+        return;
+      }
+
+      // Process landed tile!
+      const tile = TILES[player.pos];
+      if (!player.visited.has(tile.id)) {
+        player.visited.add(tile.id);
+        player.stamps++;
+      }
+
+      let extraTurn = false;
+
+      if (tile.type === "normal") {
+        if (state.mode === "adventure" && tile.coin > 0) {
+          player.coins += tile.coin;
+        }
+        addLog(`📍 ${player.name} 抵達【${tile.name}】${state.mode === "adventure" ? `，旅費 +${tile.coin}💰` : "，收集紀念戳章！"}`);
+        renderPlayersPanel();
+        await sleep(320);
+      } else if (tile.type === "boost") {
+        Sound.boost();
+        player.boostsHit++;
+        if (state.mode === "adventure" && tile.coin > 0) player.coins += tile.coin;
+        renderPlayersPanel();
+        await showEventModal({
+          ribbon: "🚀 幸運升站！",
+          ribbonBg: "#dcfce7",
+          charId: player.charId,
+          bigIcon: tile.icon,
+          title: `${tile.region}・${tile.name}`,
+          subtitle: `紀念戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${tile.coin}💰` : ""}`,
+          body: tile.desc,
+          badgeText: `✨ 順風前進 +${tile.delta} 格！`,
+          badgeBg: "#bbf7d0",
+          canShield: false,
+          isAI: player.isAI
+        });
+        addLog(`🚀 ${player.name} 在【${tile.name}】幸運前進 ${tile.delta} 格！`);
+        await movePlayerSteps(player, tile.delta);
+        renderPlayersPanel();
+        if (player.pos >= TILES.length) { triggerVictory(player); return; }
+      } else if (tile.type === "retreat") {
+        Sound.retreat();
+        player.trapsHit++;
+        const canShield = state.mode === "adventure" && player.coins >= 300;
+        const usedShield = await showEventModal({
+          ribbon: "🌀 搞笑退站陷阱！",
+          ribbonBg: "#ffe4e6",
+          charId: player.charId,
+          bigIcon: tile.icon,
+          title: `${tile.region}・${tile.name}`,
+          subtitle: `哎呀遇到環島小插曲！`,
+          body: tile.desc,
+          badgeText: `💨 後退 ${Math.abs(tile.delta)} 格`,
+          badgeBg: "#fecdd3",
+          canShield,
+          isAI: player.isAI
+        });
+        if (usedShield) {
+          player.coins -= 300;
+          addLog(`☂️ ${player.name} 花 300💰 撐起幸運保護傘，平安留在【${tile.name}】！`);
+          renderPlayersPanel();
+        } else {
+          addLog(`🌀 ${player.name} 在【${tile.name}】後退了 ${Math.abs(tile.delta)} 格！`);
+          await movePlayerSteps(player, tile.delta);
+          renderPlayersPanel();
+        }
+      } else if (tile.type === "again") {
+        Sound.boost();
+        extraTurn = true;
+        if (state.mode === "adventure" && tile.coin > 0) player.coins += tile.coin;
+        renderPlayersPanel();
+        await showEventModal({
+          ribbon: "⭐ 環島幸運星！",
+          ribbonBg: "#fef9c3",
+          charId: player.charId,
+          bigIcon: tile.icon,
+          title: `${tile.region}・${tile.name}`,
+          subtitle: `好運降臨！${state.mode === "adventure" ? ` • 旅費 +${tile.coin}💰` : ""}`,
+          body: tile.desc,
+          badgeText: "🎲 獲得「再擲一次」機會！",
+          badgeBg: "#fde047",
+          canShield: false,
+          isAI: player.isAI
+        });
+        addLog(`⭐ ${player.name} 抵達【${tile.name}】，獲得再擲一次！`);
+      } else if (tile.type === "rest") {
+        Sound.rest();
+        player.skipTurns = 1;
+        if (state.mode === "adventure" && tile.coin > 0) player.coins += tile.coin;
+        renderPlayersPanel();
+        await showEventModal({
+          ribbon: "♨️ 太好玩了！",
+          ribbonBg: "#f3e8ff",
+          charId: player.charId,
+          bigIcon: tile.icon,
+          title: `${tile.region}・${tile.name}`,
+          subtitle: `流連忘返的旅遊勝地`,
+          body: tile.desc,
+          badgeText: "💤 下回合休息 1 次",
+          badgeBg: "#e9d5ff",
+          canShield: false,
+          isAI: player.isAI
+        });
+        addLog(`♨️ ${player.name} 在【${tile.name}】玩太開心，下回合休息一次！`);
+      } else if (tile.type === "chance") {
+        Sound.chance();
+        const card = CHANCE_CARDS[Math.floor(Math.random() * CHANCE_CARDS.length)];
+        let badgeTxt = "";
+        let badgeColor = "#fed7aa";
+        const isNegativeMove = card.effect === "move" && card.value < 0;
+
+        if (card.effect === "move") {
+          badgeTxt = card.value > 0 ? `🚀 前進 +${card.value} 格` : `🌀 後退 ${Math.abs(card.value)} 格`;
+          badgeColor = card.value > 0 ? "#bbf7d0" : "#fecdd3";
+          if (state.mode === "adventure" && card.coin > 0) badgeTxt += `・旅費 +${card.coin}💰`;
+        } else if (card.effect === "again") {
+          badgeTxt = `⭐ 再擲一次！${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
+          badgeColor = "#fde047";
+        } else if (card.effect === "rest") {
+          badgeTxt = `☔ 休息 1 回合${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
+          badgeColor = "#e9d5ff";
+        } else if (card.effect === "coin") {
+          badgeTxt = state.mode === "adventure" ? `💰 獲得旅費 +${card.coin}！` : "✨ 獲得幸運歡呼！前進 +1 格！";
+          badgeColor = "#fef08a";
+        } else if (card.effect === "allCoins") {
+          badgeTxt = state.mode === "adventure" ? `📸 全員 +${card.coin}💰・你前進 +1 格！` : "📸 全員大合照・你前進 +1 格！";
+          badgeColor = "#bae6fd";
+        } else if (card.effect === "stamps") {
+          badgeTxt = `📮 紀念戳章 +${card.value}${state.mode === "adventure" ? `・旅費 +${card.coin}💰` : ""}`;
+          badgeColor = "#fbcfe8";
+        }
+
+        const canShield = isNegativeMove && state.mode === "adventure" && player.coins >= 300;
+        const usedShield = await showEventModal({
+          ribbon: `🎁 環島奇遇卡（${tile.name}）`,
+          ribbonBg: "#ffedd5",
+          charId: card.charId,
+          bigIcon: card.icon,
+          title: card.title,
+          subtitle: `${player.name} 抽中了角色奇遇事件！`,
+          body: card.text,
+          badgeText: badgeTxt,
+          badgeBg: badgeColor,
+          canShield,
+          isAI: player.isAI
+        });
+
+        // Apply chance card outcome
+        if (state.mode === "adventure" && card.coin > 0 && card.effect !== "allCoins") {
+          player.coins += card.coin;
+        }
+        if (card.effect === "allCoins") {
+          if (state.mode === "adventure") state.players.forEach((pl) => { pl.coins += card.coin; });
+          addLog(`📸 ${card.title}！${player.name} 前進 1 格！`);
+          await movePlayerSteps(player, 1);
+        } else if (card.effect === "coin") {
+          if (state.mode === "classic") {
+            addLog(`🎯 ${card.title}！${player.name} 開心前進 1 格！`);
+            await movePlayerSteps(player, 1);
+          } else {
+            addLog(`🎯 ${player.name} 抽中「${card.title}」，旅費 +${card.coin}💰！`);
+          }
+        } else if (card.effect === "stamps") {
+          player.stamps += card.value;
+          addLog(`📮 ${player.name} 收集隱藏印章 +${card.value}！`);
+        } else if (card.effect === "again") {
+          extraTurn = true;
+          addLog(`🎀 ${player.name} 抽中「${card.title}」，再擲一次！`);
+        } else if (card.effect === "rest") {
+          player.skipTurns = 1;
+          addLog(`☔ ${player.name} 遇到午後雷陣雨，下回合休息一次！`);
+        } else if (card.effect === "move") {
+          if (usedShield) {
+            player.coins -= 300;
+            addLog(`☂️ ${player.name} 用保護傘擋下了「${card.title}」！`);
+          } else {
+            addLog(`🎁 ${player.name} 抽中「${card.title}」，${card.value > 0 ? "前進" : "後退"} ${Math.abs(card.value)} 格！`);
+            await movePlayerSteps(player, card.value);
+          }
+        }
+        renderPlayersPanel();
+        if (player.pos >= TILES.length) { triggerVictory(player); return; }
+      }
+
+      if (extraTurn) {
+        state.isBusy = false;
+        renderPlayersPanel();
+        updateTurnControls();
+        if (player.isAI) {
+          setTimeout(() => executeTurn(), 750);
+        }
+      } else {
+        advanceToNextPlayer();
+      }
+    }
+
+    function advanceToNextPlayer() {
+      state.currentIdx = (state.currentIdx + 1) % state.players.length;
+      if (state.currentIdx === 0) state.round++;
+      state.isBusy = false;
+      syncAllTokenPositions(true);
+      renderPlayersPanel();
+      updateTurnControls();
+
+      const nextPlayer = state.players[state.currentIdx];
+      if (nextPlayer && nextPlayer.isAI && !state.gameOver) {
+        setTimeout(() => executeTurn(), 700);
+      }
+    }
+
+    // =========================================================================
+    // 13. VICTORY CELEBRATION & CONFETTI CANVAS
+    // =========================================================================
+    let confettiAnimId = null;
+
+    function startConfetti() {
+      const canvas = $("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#fb7185", "#c084fc", "#38bdf8", "#facc15", "#4ade80", "#fb923c", "#f472b6"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.2 + Math.random() * 3.4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: Math.random() < 0.35 ? "circle" : "rect"
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.shape === "circle") {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = $("confettiCanvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function triggerVictory(winner) {
+      state.gameOver = true;
+      state.isBusy = false;
+      Sound.win();
+      startConfetti();
+
+      const ch = getChar(winner.charId);
+      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到高雄，勇奪冠軍！！`);
+      renderPlayersPanel();
+      updateTurnControls();
+
+      $("winnerAvatar").innerHTML = ch.svg;
+      $("winnerName").textContent = `恭喜 ${winner.name} 奪冠！`;
+      $("winnerQuote").textContent = `「${ch.quote}」`;
+
+      // Sort rankings: highest pos -> stamps -> coins
+      const sorted = [...state.players].sort((a, b) => (b.pos - a.pos) || (b.stamps - a.stamps) || (b.coins - a.coins));
+      const medals = ["🥇", "🥈", "🥉", "🎀"];
+      $("victoryRankings").innerHTML = sorted.map((p, i) => {
+        const pch = getChar(p.charId);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border-2 border-[#4a3548]/15">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-lg">${medals[i] || "✨"}</span>
+              <div class="w-8 h-8 flex-shrink-0">${pch.svg}</div>
+              <div class="min-w-0">
+                <div class="font-black text-sm text-[#4a3548] truncate">${p.name}</div>
+                <div class="text-[11px] font-bold text-[#765b73]">進度 ${p.pos}/${TILES.length} • 升站 ${p.boostsHit}次</div>
+              </div>
+            </div>
+            <div class="text-right text-xs font-black text-[#db2777] flex-shrink-0">
+              <div>📮 ${p.stamps} 戳章</div>
+              ${state.mode === "adventure" ? `<div class="text-amber-600">💰 ${p.coins}</div>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+
+      setTimeout(() => {
+        $("victoryModal").classList.remove("hidden");
+      }, 450);
+    }
+
+    // =========================================================================
+    // 14. START / RESTART GAME
+    // =========================================================================
+    function startGame() {
+      stopConfetti();
+      state.exactFinish = $("exactFinishToggle").checked;
+      state.players = state.setupSlots.slice(0, state.playerCount).map((slot, i) => ({
+        id: i,
+        charId: slot.charId,
+        name: slot.name || getChar(slot.charId).name,
+        isAI: slot.isAI,
+        pos: 0,
+        coins: state.mode === "adventure" ? 1000 : 0,
+        stamps: 1, // Kaohsiung start stamp!
+        visited: new Set([0]),
+        skipTurns: 0,
+        turnsTaken: 0,
+        boostsHit: 0,
+        trapsHit: 0
+      }));
+      state.currentIdx = 0;
+      state.round = 1;
+      state.isBusy = false;
+      state.boostActive = false;
+      state.gameOver = false;
+      state.logs = [];
+
+      $("modeBadge").textContent = state.mode === "adventure" ? "💰 旅費大冒險" : "🐸 小青蛙競速";
+      $("setupScreen").classList.add("hidden");
+      $("victoryModal").classList.add("hidden");
+      $("gameScreen").classList.remove("hidden");
+
+      buildBoardSVG();
+      createTokensOnBoard();
+      renderPlayersPanel();
+      updateTurnControls();
+
+      // Set resting dice angle
+      $("diceCube").style.transform = `rotateX(${state.diceRot.x}deg) rotateY(${state.diceRot.y}deg)`;
+      addLog("🏁 全部旅人在【高雄】集合完畢！順時針環島一周開始！");
+
+      // If Player 1 is AI, kick off automatically
+      if (state.players[0].isAI) {
+        setTimeout(() => executeTurn(), 800);
+      }
+    }
+
+    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+    // =========================================================================
+    // 15. BIND ALL UI CONTROLS
+    // =========================================================================
+    document.querySelectorAll("#playerCountBtns button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Sound.click();
+        state.playerCount = Number(btn.dataset.count);
+        renderSetup();
+      });
+    });
+
+    document.querySelectorAll("#modeBtns button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Sound.click();
+        state.mode = btn.dataset.mode;
+        renderSetup();
+      });
+    });
+
+    $("btnStartGame").addEventListener("click", () => {
+      Sound.boost();
+      startGame();
+    });
+
+    $("btnRollDice").addEventListener("click", () => {
+      if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) {
+        executeTurn();
+      }
+    });
+
+    $("diceStage").addEventListener("click", () => {
+      if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) {
+        executeTurn();
+      }
+    });
+
+    $("btnBuyBoost").addEventListener("click", () => {
+      const p = state.players[state.currentIdx];
+      if (!p || p.isAI || state.isBusy || state.mode !== "adventure") return;
+      if (state.boostActive) {
+        state.boostActive = false;
+        p.coins += 400;
+        Sound.click();
+      } else if (p.coins >= 400) {
+        state.boostActive = true;
+        p.coins -= 400;
+        Sound.boost();
+      }
+      renderPlayersPanel();
+      updateTurnControls();
+    });
+
+    $("btnSound").addEventListener("click", () => {
+      const on = Sound.toggle();
+      $("btnSound").textContent = on ? "🔊" : "🔇";
+      if (on) Sound.click();
+    });
+
+    const openRules = () => { Sound.click(); $("rulesModal").classList.remove("hidden"); };
+    const closeRules = () => { Sound.click(); $("rulesModal").classList.add("hidden"); };
+    $("btnRules").addEventListener("click", openRules);
+    $("btnShowRulesFromSetup").addEventListener("click", openRules);
+    $("btnCloseRules").addEventListener("click", closeRules);
+    $("btnCloseRulesBottom").addEventListener("click", closeRules);
+
+    $("btnClosePopover").addEventListener("click", () => {
+      Sound.click();
+      $("tilePopover").classList.add("hidden");
+    });
+
+    $("btnBackSetup").addEventListener("click", () => {
+      Sound.click();
+      stopConfetti();
+      state.gameOver = true;
+      $("gameScreen").classList.add("hidden");
+      $("victoryModal").classList.add("hidden");
+      $("setupScreen").classList.remove("hidden");
+      renderSetup();
+    });
+
+    $("btnPlayAgainSame").addEventListener("click", () => {
+      Sound.boost();
+      startGame();
+    });
+
+    $("btnPlayAgainSetup").addEventListener("click", () => {
+      Sound.click();
+      stopConfetti();
+      $("victoryModal").classList.add("hidden");
+      $("gameScreen").classList.add("hidden");
+      $("setupScreen").classList.remove("hidden");
+      renderSetup();
+    });
+
+    // Keyboard shortcut (Space) for desktop testing convenience
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !$("gameScreen").classList.contains("hidden") && $("eventModal").classList.contains("hidden") && $("rulesModal").classList.contains("hidden")) {
+        e.preventDefault();
+        if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) {
+          executeTurn();
+        }
+      }
+    });
+
+    // Initialize setup screen
+    renderSetup();
+
+    // Register PWA Service Worker when served over HTTP/HTTPS (GitHub Pages / web host)
+    if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
