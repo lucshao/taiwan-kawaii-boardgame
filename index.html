@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>環島大冒險</title>
-  <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從 85大樓出發環島一周！" />
+  <meta name="description" content="專為直式平板打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座超大知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從森林之星出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
   <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -379,7 +379,7 @@
           環島大冒險
         </h1>
         <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1">
-          從 85大樓出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
+          從森林之星出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
         </p>
       </div>
 
@@ -415,7 +415,7 @@
           </div>
           <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#5a4358] cursor-pointer">
             <input type="checkbox" id="exactFinishToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
-            <span>須剛好點數停在 85大樓才獲勝</span>
+            <span>須剛好點數停在森林之星才獲勝</span>
           </label>
         </div>
       </div>
@@ -435,7 +435,7 @@
           📖 玩法說明
         </button>
         <button id="btnStartGame" type="button" class="kawaii-btn bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-9 py-3 text-lg">
-          🚀 從 85大樓出發去環島！
+          🚀 從森林之星出發去環島！
         </button>
       </div>
     </div>
@@ -650,7 +650,7 @@
     <div class="kawaii-card w-full max-w-lg p-6 text-center anim-pop relative overflow-hidden">
       <div class="mb-3">
         <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-xs font-black text-[#4a3548]">
-          🏆 環島一周・凱旋回到 85大樓！
+          🏆 環島一周・凱旋回到森林之星！
         </span>
       </div>
       <div class="relative flex flex-col items-center justify-center mb-1">
@@ -686,7 +686,7 @@
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標與操作</div>
-          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong> 85大樓</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先環島一周回到 85大樓就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
+          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進，底部亮起底色的玩家就是目前輪到的旅人！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先環島一周回到森林之星就是冠軍！</strong>每次抵達景點都會顯示該地標的<strong>景點簡介</strong>。
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">🗺️ 地標特殊事件（經典競速）</div>
@@ -781,19 +781,33 @@
     // 3. HAND-CRAFTED RECOGNIZABLE TAIWAN LANDMARK SVG ICONS (48x48)
     // =========================================================================
     const LANDMARK_SVGS = {
-      t85: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="24" cy="42" rx="19" ry="4" fill="#7dd3fc" stroke="#4a3548" stroke-width="1.8"/>
-        <line x1="24" y1="3" x2="24" y2="10" stroke="#4a3548" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="24" cy="3.5" r="1.8" fill="#fb7185"/>
-        <path d="M18 14 L24 9 L30 14 L30 22 L38 22 L38 41 L29 41 L29 29 L19 29 L19 41 L10 41 L10 22 L18 22 Z" fill="#38bdf8" stroke="#4a3548" stroke-width="2.2" stroke-linejoin="round"/>
-        <rect x="20" y="14" width="8" height="12" fill="#7dd3fc"/>
-        <g fill="#fef08a">
-          <rect x="21.5" y="16" width="2" height="2.4"/><rect x="24.5" y="16" width="2" height="2.4"/>
-          <rect x="21.5" y="20" width="2" height="2.4"/><rect x="24.5" y="20" width="2" height="2.4"/>
-          <rect x="13" y="26" width="3" height="3"/><rect x="13" y="32" width="3" height="3"/>
-          <rect x="32" y="26" width="3" height="3"/><rect x="32" y="32" width="3" height="3"/>
+      foreststar: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 2 L25.6 5.6 L29.5 6.1 L26.6 8.7 L27.4 12.5 L24 10.6 L20.6 12.5 L21.4 8.7 L18.5 6.1 L22.4 5.6 Z" fill="#facc15" stroke="#4a3548" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="6" y="18" width="10.5" height="23" rx="1.5" fill="#fde68a" stroke="#4a3548" stroke-width="2"/>
+        <rect x="31.5" y="16" width="10.5" height="25" rx="1.5" fill="#fed7aa" stroke="#4a3548" stroke-width="2"/>
+        <rect x="17" y="12" width="14" height="29" rx="1.8" fill="#e0f2fe" stroke="#4a3548" stroke-width="2.1"/>
+        <rect x="19.5" y="10" width="9" height="2.6" rx="1" fill="#38bdf8" stroke="#4a3548" stroke-width="1.6"/>
+        <g fill="#f59e0b">
+          <rect x="8.5" y="21" width="2.2" height="2.5"/><rect x="12" y="21" width="2.2" height="2.5"/>
+          <rect x="8.5" y="26" width="2.2" height="2.5"/><rect x="12" y="26" width="2.2" height="2.5"/>
+          <rect x="8.5" y="31" width="2.2" height="2.5"/><rect x="12" y="31" width="2.2" height="2.5"/>
         </g>
-        <path d="M19 41 L19 29 L29 29 L29 41" fill="none" stroke="#4a3548" stroke-width="2"/>
+        <g fill="#38bdf8">
+          <rect x="19.5" y="15.5" width="3.5" height="2.8"/><rect x="25" y="15.5" width="3.5" height="2.8"/>
+          <rect x="19.5" y="20.5" width="3.5" height="2.8"/><rect x="25" y="20.5" width="3.5" height="2.8"/>
+          <rect x="19.5" y="25.5" width="3.5" height="2.8"/><rect x="25" y="25.5" width="3.5" height="2.8"/>
+          <rect x="19.5" y="30.5" width="3.5" height="2.8"/><rect x="25" y="30.5" width="3.5" height="2.8"/>
+        </g>
+        <g fill="#fb923c">
+          <rect x="34" y="19.5" width="2.2" height="2.5"/><rect x="37.5" y="19.5" width="2.2" height="2.5"/>
+          <rect x="34" y="24.5" width="2.2" height="2.5"/><rect x="37.5" y="24.5" width="2.2" height="2.5"/>
+          <rect x="34" y="29.5" width="2.2" height="2.5"/><rect x="37.5" y="29.5" width="2.2" height="2.5"/>
+        </g>
+        <circle cx="6.5" cy="37.5" r="4.2" fill="#22c55e" stroke="#4a3548" stroke-width="1.7"/>
+        <circle cx="13" cy="39" r="3.4" fill="#4ade80" stroke="#4a3548" stroke-width="1.6"/>
+        <circle cx="35" cy="39" r="3.4" fill="#4ade80" stroke="#4a3548" stroke-width="1.6"/>
+        <circle cx="41.5" cy="37.5" r="4.2" fill="#22c55e" stroke="#4a3548" stroke-width="1.7"/>
+        <line x1="3" y1="42" x2="45" y2="42" stroke="#4a3548" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`,
       anping: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="27" width="36" height="14" rx="2" fill="#dc6843" stroke="#4a3548" stroke-width="2.2"/>
@@ -938,9 +952,9 @@
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
     const STATIONS = [
-      { id: 0,  countyId: "E", county: "高雄市", fill: "#ff9aa2", landmark: "85大樓",       speechLandmark: "八五大樓",   svgKey: "t85",        ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
-        intro: "高雄最具代表性的港灣地標摩天大樓，高達 378 公尺，獨特的雙柱造型巧妙融入「高」字意象，曾是全台灣最高建築，也是最閃耀的南台灣天際線！",
-        desc: "從氣勢十足的 85大樓起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
+      { id: 0,  countyId: "E", county: "高雄市", fill: "#ff9aa2", landmark: "森林之星",     svgKey: "foreststar", ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
+        intro: "森林之星是高雄市橋頭區獨具一格的地標，也被公認為恩佐跟加佑這兩隻小豬仔最溫暖的豬窩！",
+        desc: "從最溫暖的森林之星起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
       { id: 1,  countyId: "D", county: "台南市", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
         intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
         desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
@@ -977,7 +991,7 @@
       { id: 12, countyId: "G", county: "宜蘭縣", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
         intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
         desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
-      { id: 13, countyId: "U", county: "花蓮縣", fill: "#86efac", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
+      { id: 13, countyId: "U", county: "花蓮縣", fill: "#d8b4fe", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
         intro: "世界級的大理石峽谷自然奇景，由立霧溪數百萬年切鑿出高聳陡峭的壯麗斷崖。經典紅金大牌坊、高聳峭壁與碧綠溪水令人嘆為觀止！",
         desc: "穿梭壯麗的太魯閣大理石峽谷，抽一張「環島運氣卡」！" },
       { id: 14, countyId: "V", county: "台東縣", fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
@@ -1251,7 +1265,7 @@
         },
         announceAgainTurn(player) {
           if (!player) return Promise.resolve(false);
-          return speak(`還是${player.name}喲！`, { rate: 1.05, pitch: 1.18, interrupt: false, gapAfter: 220 });
+          return speak(`${player.name}再一次！`, { rate: 1.05, pitch: 1.18, interrupt: false, gapAfter: 220 });
         },
         announceArrival(st) {
           if (!st) return Promise.resolve(false);
@@ -2736,7 +2750,7 @@
       startFireworks();
 
       const ch = getChar(winner.charId);
-      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到 85大樓，勇奪冠軍！！`);
+      addLog(`🏆 恭喜【${winner.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
       renderPlayersPanel();
       updateTurnControls();
 
@@ -2796,7 +2810,7 @@
       updateTurnControls();
 
       $("diceCube").style.transform = `rotateX(${state.diceRot.x}deg) rotateY(${state.diceRot.y}deg)`;
-      addLog("🏁 全部旅人在【85大樓】集合完畢！點擊地標可看景點介紹！");
+      addLog("🏁 全部旅人在【森林之星】集合完畢！點擊地標可看景點介紹！");
 
       const firstPlayer = state.players[0];
       const startSpeech = Voice.announceFirstStart(firstPlayer);
