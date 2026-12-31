@@ -368,18 +368,19 @@
 
       <!-- Title Banner -->
       <div class="relative text-center mb-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border-2 border-[#4a3548] text-xs font-extrabold text-[#4a3548] mb-2 shadow-sm">
-          <span>🏝️ 完整台灣地圖</span>
-          <span>•</span>
-          <span>16 大地標環島</span>
-          <span>•</span>
-          <span>直式平板放大版</span>
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <div></div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#4a3548]">
+            環島大冒險
+          </h1>
+          <div class="flex justify-end">
+            <button id="btnShowRulesFromSetup" type="button" class="kawaii-btn bg-white text-[#4a3548] px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+              📖 玩法說明
+            </button>
+          </div>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#4a3548]">
-          環島大冒險
-        </h1>
-        <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1">
-          從森林之星出發・走遍全台 16 座直轄市與縣地標，最快回到起點奪冠！
+        <p class="text-xs sm:text-sm text-[#765b73] font-bold mt-1.5">
+          從森林之星出發・走遍全台16個縣市地標，最快回到起點奪冠！
         </p>
       </div>
 
@@ -404,17 +405,17 @@
             <span>🎮</span> 第二步：選擇玩法
           </div>
           <div class="grid grid-cols-3 gap-1.5 mb-2.5" id="modeBtns">
-            <button type="button" data-mode="classic" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs text-[#4a3548]">🎲 經典競速</div>
-              <div class="text-[10px] text-[#765b73] mt-0.5">運氣卡＋升退站</div>
+            <button type="button" data-mode="classic" class="kawaii-pill px-1.5 py-2 text-center bg-white">
+              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">🎲 經典競速</div>
+              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">運氣卡＋升退站</div>
             </button>
-            <button type="button" data-mode="gourmet" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs text-[#4a3548]">🍱 美食王</div>
-              <div class="text-[10px] text-[#765b73] mt-0.5">集名產拼高分</div>
+            <button type="button" data-mode="gourmet" class="kawaii-pill px-1.5 py-2 text-center bg-white">
+              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
+              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">集名產拼高分</div>
             </button>
-            <button type="button" data-mode="adventure" class="kawaii-pill p-2 text-left bg-white">
-              <div class="font-black text-xs text-[#4a3548]">💰 旅費模式</div>
-              <div class="text-[10px] text-[#765b73] mt-0.5">高鐵券＆保護傘</div>
+            <button type="button" data-mode="adventure" class="kawaii-pill px-1.5 py-2 text-center bg-white">
+              <div class="font-black text-[11px] text-[#4a3548] whitespace-nowrap">💰 旅費模式</div>
+              <div class="text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">高鐵券＆保護傘</div>
             </button>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -445,9 +446,6 @@
 
       <!-- Start CTA -->
       <div class="flex flex-wrap items-center justify-center gap-3 relative">
-        <button id="btnShowRulesFromSetup" type="button" class="kawaii-btn bg-white text-[#4a3548] px-5 py-2.5 text-sm">
-          📖 玩法說明
-        </button>
         <button id="btnStartGame" type="button" class="kawaii-btn bg-gradient-to-b from-[#ff8fb8] to-[#f45d96] text-white px-9 py-3 text-lg">
           🚀 從森林之星出發去環島！
         </button>
