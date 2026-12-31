@@ -4,24 +4,24 @@
   "description": "適合 2 至 4 人在平板同樂的可愛台灣環島桌遊，從高雄出發環島一周，融合《環島遊台灣》與《小青蛙遊台灣》經典玩法。",
   "start_url": "./index.html",
   "display": "fullscreen",
-  "orientation": "landscape",
+  "orientation": "portrait",
   "background_color": "#dff6ff",
   "theme_color": "#dff6ff",
   "lang": "zh-TW",
   "icons": [
     {
-      "src": "./icons/icon-180.png?v=1",
+      "src": "./icons/icon-180.png?v=3",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "./icons/icon-192.png?v=1",
+      "src": "./icons/icon-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icons/icon-512.png?v=1",
+      "src": "./icons/icon-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
