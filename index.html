@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="環島萌萌旅" />
-  <link rel="manifest" href="./manifest.json?v=3" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=3" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=3" />
+  <link rel="manifest" href="./manifest.json?v=4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=4" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
@@ -112,6 +112,10 @@
       0%, 100% { filter: brightness(1.06) drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
       50% { filter: brightness(1.22) drop-shadow(0 0 14px rgba(253, 224, 71, 0.98)); }
     }
+    @keyframes diceReadyPulse {
+      0%, 100% { box-shadow: 0 4px 0 #4a3548, 0 0 0 0 rgba(244, 114, 182, 0.55); }
+      50% { box-shadow: 0 4px 0 #4a3548, 0 0 0 8px rgba(244, 114, 182, 0); }
+    }
     @keyframes starPop {
       0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0deg); }
       100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(140deg); }
@@ -138,20 +142,52 @@
     .county-path { transition: filter 0.25s ease; cursor: pointer; }
     .county-path:hover { filter: brightness(1.08); }
 
-    /* Compact Smooth 3D Dice Stage (50px glossy cube!) */
+    /* Tactile Direct-Tap 3D Dice Button */
+    .dice-btn {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      border: 3px solid #4a3548;
+      background: linear-gradient(160deg, #fff6fa 0%, #ffe0ee 100%);
+      box-shadow: 0 4px 0 #4a3548, 0 6px 12px rgba(74, 53, 72, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .dice-btn.dice-ready {
+      animation: diceReadyPulse 1.6s ease-in-out infinite;
+    }
+    .dice-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+    }
+    .dice-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4a3548;
+    }
+    .dice-btn:disabled {
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    /* Smooth 3D Dice Stage (52px glossy cube!) */
     .dice-stage {
       perspective: 520px;
-      width: 78px;
-      height: 70px;
+      width: 76px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      cursor: pointer;
+      pointer-events: none;
     }
     .dice-shadow {
       position: absolute;
-      bottom: 4px;
+      bottom: 6px;
       width: 48px;
       height: 12px;
       border-radius: 50%;
@@ -160,8 +196,8 @@
       pointer-events: none;
     }
     .dice-cube-wrap {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       position: relative;
       transform-style: preserve-3d;
       will-change: transform;
@@ -175,11 +211,11 @@
     }
     .dice-face {
       position: absolute;
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
       background: linear-gradient(145deg, #ffffff 0%, #fff6f9 62%, #ffe6f0 100%);
-      border: 2.5px solid #4a3548;
+      border: 2.6px solid #4a3548;
       box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.9), inset 0 -4px 6px rgba(244, 114, 182, 0.16);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -200,24 +236,24 @@
       transform: rotate(-14deg);
       pointer-events: none;
     }
-    .face-1 { transform: rotateY(0deg) translateZ(25px); }
-    .face-2 { transform: rotateY(90deg) translateZ(25px); }
-    .face-3 { transform: rotateX(90deg) translateZ(25px); }
-    .face-4 { transform: rotateX(-90deg) translateZ(25px); }
-    .face-5 { transform: rotateY(-90deg) translateZ(25px); }
-    .face-6 { transform: rotateY(180deg) translateZ(25px); }
+    .face-1 { transform: rotateY(0deg) translateZ(26px); }
+    .face-2 { transform: rotateY(90deg) translateZ(26px); }
+    .face-3 { transform: rotateX(90deg) translateZ(26px); }
+    .face-4 { transform: rotateX(-90deg) translateZ(26px); }
+    .face-5 { transform: rotateY(-90deg) translateZ(26px); }
+    .face-6 { transform: rotateY(180deg) translateZ(26px); }
 
     .pip {
-      width: 8.5px;
-      height: 8.5px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 32%, #7c5678, #4a3548);
       align-self: center;
       justify-self: center;
     }
     .pip-heart {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       grid-column: 2;
       grid-row: 2;
       align-self: center;
@@ -232,7 +268,7 @@
     }
     .roll-result-float {
       position: absolute;
-      top: -18px;
+      top: -22px;
       left: 50%;
       z-index: 30;
       pointer-events: none;
@@ -240,15 +276,15 @@
       animation: floatUpFade 1.15s ease-out forwards;
     }
 
-    /* PORTRAIT-FIRST FULL-SCREEN SHELL: Map takes ~82% height, Compact Dock at bottom! */
+    /* ULTRA-MAXIMIZED PORTRAIT SHELL: Taiwan Map takes ~89% height, Single-Row Dock (~9%) at bottom! */
     .game-shell {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
@@ -272,12 +308,12 @@
       background: radial-gradient(circle at 50% 48%, #e4f8ff 0%, #c4effd 58%, #ade1f7 100%);
       border: 3.5px solid #4a3548;
       border-radius: 26px;
-      box-shadow: 0 6px 0 rgba(74, 53, 72, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 5px 0 rgba(74, 53, 72, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 2px 4px 2px;
+      padding: 4px 2px 4px 2px;
     }
 
     .map-station {
@@ -424,8 +460,8 @@
           </div>
         </div>
 
-        <!-- Portrait-Proportioned Giant Taiwan SVG Board (800 x 940) -->
-        <svg id="boardSvg" viewBox="0 0 800 940" preserveAspectRatio="xMidYMid meet" class="w-full h-full select-none" aria-label="完整台灣地圖桌遊">
+        <!-- Portrait-Proportioned Giant Taiwan SVG Board (800 x 1040) -->
+        <svg id="boardSvg" viewBox="0 0 800 1040" preserveAspectRatio="xMidYMid meet" class="w-full h-full select-none" aria-label="完整台灣地圖桌遊">
           <defs>
             <filter id="islandGlow" x="-12%" y="-12%" width="124%" height="124%">
               <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2c6b82" flood-opacity="0.28" />
@@ -445,21 +481,21 @@
           <!-- Soft Ocean Decor (tucked cleanly in open corners) -->
           <g id="oceanDecor" opacity="0.9">
             <g class="anim-wave" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.65">
-              <path d="M24 140 q12 -7 24 0 t24 0" />
-              <path d="M685 385 q12 -7 24 0 t24 0" />
-              <path d="M24 850 q14 -7 28 0 t28 0" />
-              <path d="M645 860 q14 -7 28 0 t28 0" />
+              <path d="M22 152 q12 -7 24 0 t24 0" />
+              <path d="M695 426 q12 -7 24 0 t24 0" />
+              <path d="M24 956 q14 -7 28 0 t28 0" />
+              <path d="M648 966 q14 -7 28 0 t28 0" />
             </g>
 
             <!-- Fluffy cloud top-left -->
-            <g transform="translate(36, 72) scale(0.88)" opacity="0.9">
+            <g transform="translate(34, 82) scale(0.9)" opacity="0.9">
               <g class="anim-cloud">
                 <path d="M0 24 a14 14 0 0 1 12 -14 a18 18 0 0 1 34 -4 a15 15 0 0 1 22 14 a11 11 0 0 1 -5 21 h-54 a12 12 0 0 1 -9 -17z" fill="#ffffff" stroke="#8ecae6" stroke-width="2.2"/>
               </g>
             </g>
 
             <!-- Cute Pastel Whale bottom-right Pacific -->
-            <g transform="translate(652, 752) scale(0.88)">
+            <g transform="translate(656, 856) scale(0.9)">
               <g class="anim-float">
                 <path d="M28 -6 q-5 -12 -14 -8 M28 -6 q5 -12 14 -8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
                 <path d="M28 -19 c-3 -4 -9 -2 -9 3 c0 5 9 9 9 9 c0 0 9 -4 9 -9 c0 -5 -6 -7 -9 -3z" fill="#ff8fab" stroke="#4a3548" stroke-width="1.8"/>
@@ -473,7 +509,7 @@
             </g>
 
             <!-- Cute Sailboat bottom-left -->
-            <g transform="translate(46, 756) scale(0.88)">
+            <g transform="translate(42, 858) scale(0.9)">
               <g class="anim-float" style="animation-delay: -1.5s">
                 <path d="M4 34 L50 34 L43 44 L11 44 Z" fill="#ff9eb5" stroke="#4a3548" stroke-width="2.4" stroke-linejoin="round"/>
                 <line x1="27" y1="34" x2="27" y2="6" stroke="#4a3548" stroke-width="2.6" stroke-linecap="round"/>
@@ -521,83 +557,58 @@
         </div>
       </div>
 
-      <!-- BOTTOM COMPACT CONTROL DOCK (~18% HEIGHT — sleek dice & player strip!) -->
-      <div class="kawaii-card p-2.5 flex-shrink-0 flex flex-col gap-2" id="portraitDock">
-        <!-- Row 1: Compact Horizontal Player Strip -->
-        <div id="playersPanel" class="grid gap-1.5"></div>
-
-        <!-- Row 2: Compact 3D Dice + Big Roll CTA + 1-Line Live Ticker -->
-        <div class="flex items-center gap-2.5">
-          <!-- Compact Pastel 3D Dice Box -->
-          <div id="diceTray" class="flex-shrink-0 rounded-2xl bg-gradient-to-b from-[#fff1f7] to-[#ffe4ef] border-2 border-dashed border-[#f472b6] px-1.5 py-0.5 flex items-center justify-center relative">
-            <div class="dice-stage" id="diceStage" title="點擊擲骰子！">
-              <div class="dice-shadow" id="diceShadow"></div>
-              <div class="dice-cube-wrap" id="diceWrap">
-                <div class="dice-cube" id="diceCube">
-                  <div class="dice-face face-1">
-                    <svg class="pip-heart" viewBox="0 0 32 32">
-                      <path d="M16 28 C16 28 4 20 4 11.5 C4 7 7.5 4 11.5 4 C13.8 4 15.4 5.2 16 6.8 C16.6 5.2 18.2 4 20.5 4 C24.5 4 28 7 28 11.5 C28 20 16 28 16 28 Z" fill="#fb4d7a" stroke="#4a3548" stroke-width="2.2"/>
-                      <circle cx="11" cy="10.5" r="2" fill="#fff" opacity="0.7"/>
-                    </svg>
-                  </div>
-                  <div class="dice-face face-2">
-                    <span class="pip" style="grid-area:1/1"></span>
-                    <span class="pip" style="grid-area:3/3"></span>
-                  </div>
-                  <div class="dice-face face-3">
-                    <span class="pip" style="grid-area:1/1"></span>
-                    <span class="pip pip-pink" style="grid-area:2/2"></span>
-                    <span class="pip" style="grid-area:3/3"></span>
-                  </div>
-                  <div class="dice-face face-4">
-                    <span class="pip pip-pink" style="grid-area:1/1"></span>
-                    <span class="pip pip-pink" style="grid-area:1/3"></span>
-                    <span class="pip pip-pink" style="grid-area:3/1"></span>
-                    <span class="pip pip-pink" style="grid-area:3/3"></span>
-                  </div>
-                  <div class="dice-face face-5">
-                    <span class="pip" style="grid-area:1/1"></span>
-                    <span class="pip" style="grid-area:1/3"></span>
-                    <span class="pip pip-pink" style="grid-area:2/2"></span>
-                    <span class="pip" style="grid-area:3/1"></span>
-                    <span class="pip" style="grid-area:3/3"></span>
-                  </div>
-                  <div class="dice-face face-6">
-                    <span class="pip" style="grid-area:1/1"></span>
-                    <span class="pip" style="grid-area:1/3"></span>
-                    <span class="pip" style="grid-area:2/1"></span>
-                    <span class="pip" style="grid-area:2/3"></span>
-                    <span class="pip" style="grid-area:3/1"></span>
-                    <span class="pip" style="grid-area:3/3"></span>
-                  </div>
+      <!-- ULTRA-SLIM SINGLE-ROW BOTTOM DOCK: Tap 3D Dice (Left) + Active-Highlighted Players (Right) -->
+      <div class="kawaii-card p-2 flex-shrink-0 flex items-center gap-2.5" id="portraitDock">
+        <!-- Direct-Tap 3D Dice Button -->
+        <button id="diceTray" type="button" class="dice-btn dice-ready flex-shrink-0" aria-label="點擊骰子擲骰子" title="點擊骰子擲骰！">
+          <div class="dice-stage" id="diceStage">
+            <div class="dice-shadow" id="diceShadow"></div>
+            <div class="dice-cube-wrap" id="diceWrap">
+              <div class="dice-cube" id="diceCube">
+                <div class="dice-face face-1">
+                  <svg class="pip-heart" viewBox="0 0 32 32">
+                    <path d="M16 28 C16 28 4 20 4 11.5 C4 7 7.5 4 11.5 4 C13.8 4 15.4 5.2 16 6.8 C16.6 5.2 18.2 4 20.5 4 C24.5 4 28 7 28 11.5 C28 20 16 28 16 28 Z" fill="#fb4d7a" stroke="#4a3548" stroke-width="2.2"/>
+                    <circle cx="11" cy="10.5" r="2" fill="#fff" opacity="0.7"/>
+                  </svg>
+                </div>
+                <div class="dice-face face-2">
+                  <span class="pip" style="grid-area:1/1"></span>
+                  <span class="pip" style="grid-area:3/3"></span>
+                </div>
+                <div class="dice-face face-3">
+                  <span class="pip" style="grid-area:1/1"></span>
+                  <span class="pip pip-pink" style="grid-area:2/2"></span>
+                  <span class="pip" style="grid-area:3/3"></span>
+                </div>
+                <div class="dice-face face-4">
+                  <span class="pip pip-pink" style="grid-area:1/1"></span>
+                  <span class="pip pip-pink" style="grid-area:1/3"></span>
+                  <span class="pip pip-pink" style="grid-area:3/1"></span>
+                  <span class="pip pip-pink" style="grid-area:3/3"></span>
+                </div>
+                <div class="dice-face face-5">
+                  <span class="pip" style="grid-area:1/1"></span>
+                  <span class="pip" style="grid-area:1/3"></span>
+                  <span class="pip pip-pink" style="grid-area:2/2"></span>
+                  <span class="pip" style="grid-area:3/1"></span>
+                  <span class="pip" style="grid-area:3/3"></span>
+                </div>
+                <div class="dice-face face-6">
+                  <span class="pip" style="grid-area:1/1"></span>
+                  <span class="pip" style="grid-area:1/3"></span>
+                  <span class="pip" style="grid-area:2/1"></span>
+                  <span class="pip" style="grid-area:2/3"></span>
+                  <span class="pip" style="grid-area:3/1"></span>
+                  <span class="pip" style="grid-area:3/3"></span>
                 </div>
               </div>
-              <div id="diceSparkles" class="absolute inset-0 pointer-events-none"></div>
             </div>
+            <div id="diceSparkles" class="absolute inset-0 pointer-events-none"></div>
           </div>
+        </button>
 
-          <!-- Compact Right Controls: Turn Strip + Roll Button + 1-Line Log -->
-          <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div id="turnBanner" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border-2 border-[#4a3548] min-w-0">
-                <div id="turnAvatarMini" class="w-5 h-5 flex-shrink-0"></div>
-                <span id="turnTitle" class="font-black text-xs text-[#4a3548] truncate">輪到庫洛米！</span>
-              </div>
-              <button id="btnBuyBoost" type="button" class="hidden flex-shrink-0 px-2.5 py-0.5 rounded-full border-2 border-[#4a3548] bg-gradient-to-r from-[#fef08a] to-[#fde047] font-black text-[11px] text-[#4a3548] shadow-sm active:translate-y-0.5 transition">
-                <span id="boostBtnLabel">🚄 高鐵+2 (-400💰)</span>
-              </button>
-            </div>
-
-            <button id="btnRollDice" type="button" class="kawaii-btn w-full py-2 text-base text-white bg-gradient-to-b from-[#ff88b5] to-[#f15591] flex items-center justify-center gap-1.5">
-              <span class="text-lg">🎲</span>
-              <span id="rollBtnText">擲骰子出發！</span>
-            </button>
-
-            <div id="travelTicker" class="text-[11px] font-bold text-[#6e526b] bg-pink-50/90 border border-pink-200 rounded-lg px-2.5 py-0.5 truncate">
-              🏁 全部旅人在【龍虎塔】集合完畢！
-            </div>
-          </div>
-        </div>
+        <!-- Players Listed Right Next to the Dice (Active Player Highlighted with Colored Background) -->
+        <div id="playersPanel" class="flex-1 min-w-0 grid gap-2 items-stretch"></div>
       </div>
     </div>
   </div>
@@ -700,6 +711,7 @@
       {
         id: "kuromi", name: "庫洛米", shortName: "庫洛米", subtitle: "紫帽小惡魔兔",
         color: "#9333ea", beacon: "#c084fc", bg: "#f5e8ff",
+        activeBg: "linear-gradient(135deg, #ead4ff 0%, #d4a6ff 100%)", activeBorder: "#7e22ce",
         quote: "哼哼，本小姐可是環島第一名！",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M32 34 C16 14 8 10 12 24 C15 35 20 44 28 48 Z" fill="#3b2b47" stroke="#23162d" stroke-width="3.2" stroke-linejoin="round"/>
@@ -730,6 +742,7 @@
       {
         id: "kitty", name: "凱蒂貓", shortName: "凱蒂貓", subtitle: "紅蝴蝶結小白貓",
         color: "#e11d48", beacon: "#fb7185", bg: "#ffe8ee",
+        activeBg: "linear-gradient(135deg, #ffd1dc 0%, #ffa0b6 100%)", activeBorder: "#be123c",
         quote: "帶著紅蝴蝶結環遊台灣最開心♪",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 75 C30 88 70 88 70 75 Z" fill="#fb7185" stroke="#4a3548" stroke-width="3"/>
@@ -761,6 +774,7 @@
       {
         id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
         color: "#0284c7", beacon: "#38bdf8", bg: "#e0f4ff",
+        activeBg: "linear-gradient(135deg, #c2ebff 0%, #7dd3fc 100%)", activeBorder: "#0369a1",
         quote: "乘著軟綿綿白雲飛遍全台灣囉～",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M26 48 C8 44 2 56 6 68 C10 79 25 75 30 62 Z" fill="#ffffff" stroke="#365470" stroke-width="3" stroke-linejoin="round"/>
@@ -785,6 +799,7 @@
       {
         id: "shin", name: "蠟筆小新", shortName: "小新", subtitle: "濃眉動感小頑童",
         color: "#ea580c", beacon: "#fb923c", bg: "#ffedd5",
+        activeBg: "linear-gradient(135deg, #ffe0b5 0%, #fdb674 100%)", activeBorder: "#c2410c",
         quote: "動感光波～出發去吃遍台灣美食！",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M27 78 C29 68 71 68 73 78 L75 90 L25 90 Z" fill="#ef4444" stroke="#4a3548" stroke-width="3" stroke-linejoin="round"/>
@@ -808,29 +823,29 @@
     ];
 
     // =========================================================================
-    // 2. PORTRAIT-SCALED REAL TAIWAN COUNTY POLYGONS (viewBox 0 0 800 940)
+    // 2. ENLARGED PORTRAIT REAL TAIWAN COUNTY POLYGONS (viewBox 0 0 800 1040)
     // =========================================================================
     const COUNTY_PATHS = {
-      "X": "M109 474L114 476L112 482L115 483L115 491L119 490L118 496L123 489L127 494L128 491L133 501L121 501L113 509L114 513L107 513L107 509L100 506L100 504L101 504L102 502L104 509L104 507L105 508L105 506L107 510L113 507L113 503L105 503L108 499L103 500L109 493L112 499L114 495L115 489L110 486L109 477L95 485L95 500L85 501L93 495L92 494L91 493L89 493L93 490L94 480L99 483L104 475L109 474ZM79 579L77 587L73 580L73 580L74 580L79 579ZM90 538L95 543L94 549L89 548L90 538Z",
-      "F": "M611 173L586 179L587 187L585 188L583 191L575 192L571 201L554 207L553 212L539 213L539 217L532 219L533 232L509 245L499 232L497 223L502 219L499 213L492 205L486 208L479 206L483 203L482 198L474 189L476 187L478 187L479 186L474 184L476 175L485 175L492 170L492 158L482 155L467 142L490 136L503 111L515 102L529 101L540 108L547 122L555 119L552 126L557 129L539 137L546 148L565 157L571 153L565 144L575 144L577 138L578 139L581 138L582 138L580 140L580 141L581 142L602 140L600 152L604 155L603 160L604 161L607 165L614 163L620 167L611 173ZM528 124L526 123L526 121L525 121L517 131L516 130L515 131L513 130L504 145L514 153L510 166L517 165L526 178L534 179L537 177L538 177L538 176L537 176L535 176L534 175L533 166L548 163L537 158L540 150L533 144L536 140L528 124Z",
-      "A": "M528 124L528 125L530 125L529 131L532 132L536 140L535 141L534 141L533 144L539 147L539 148L540 150L537 155L538 156L539 157L538 156L538 157L537 158L538 159L539 161L548 163L533 166L534 175L535 176L537 176L538 176L538 177L537 177L534 179L526 178L524 174L524 173L519 172L519 170L520 169L519 168L518 167L517 165L516 165L515 165L513 167L512 167L511 167L510 166L510 164L509 161L514 158L514 157L514 153L513 150L510 147L509 146L506 146L504 145L504 143L504 141L513 130L515 131L516 130L517 131L518 129L517 128L521 127L525 121L526 121L526 123L528 124Z",
-      "C": "M577 138L575 144L574 144L573 142L565 144L568 146L567 148L568 149L567 150L568 152L570 152L571 153L570 155L561 157L551 152L551 149L549 150L546 148L543 140L539 137L550 134L557 129L557 132L558 131L560 131L565 134L569 132L570 133L570 133L572 133L571 135L577 135L578 136L577 137L577 138Z",
-      "H": "M509 245L502 247L498 260L490 265L489 265L486 263L482 246L475 239L473 239L471 240L470 239L471 224L462 220L459 213L458 214L455 215L454 216L441 207L440 197L420 192L417 182L404 183L413 165L430 153L458 141L467 142L482 155L487 154L488 155L489 155L494 165L492 166L490 166L490 167L492 168L492 170L485 175L476 175L474 184L479 186L478 187L476 187L474 189L482 198L483 203L479 206L486 208L492 205L499 213L500 217L501 218L502 218L497 223L499 232L509 245Z",
-      "J": "M492 263L492 278L472 300L462 301L463 295L453 281L423 285L424 274L423 273L420 271L425 261L400 242L402 236L394 236L396 228L404 221L415 224L408 210L392 203L401 186L417 182L420 192L440 197L441 207L454 216L455 215L458 214L459 213L462 220L471 224L470 239L471 240L473 239L475 239L482 246L484 261L489 265L490 265L492 263Z",
-      "O": "M394 236L389 234L388 229L386 231L381 230L383 228L385 225L386 224L385 217L387 210L390 206L390 204L389 203L390 203L392 203L395 204L396 206L398 208L408 210L413 216L412 219L415 224L413 225L412 225L410 222L404 221L404 221L405 223L404 223L403 224L401 224L398 229L397 228L396 228L394 236Z",
-      "K": "M462 299L456 311L449 308L443 317L423 325L417 332L408 323L394 321L390 322L391 330L389 332L372 333L343 315L328 298L337 288L348 261L361 247L363 246L370 245L377 238L378 233L381 230L388 229L389 234L398 238L402 236L400 242L425 261L420 271L424 274L423 285L453 281L462 293L462 299Z",
-      "B": "M474 298L475 298L477 300L476 305L476 306L476 308L484 310L486 315L502 313L497 329L488 335L489 339L489 341L482 343L481 346L480 348L476 346L475 346L474 345L467 347L463 343L461 344L459 348L458 349L454 347L446 351L443 348L418 364L410 364L406 372L384 373L382 380L382 374L375 371L372 383L369 384L368 383L364 392L354 400L335 392L329 393L326 376L312 373L304 357L303 356L293 352L328 298L343 315L372 333L389 332L391 330L390 322L394 321L408 323L417 332L423 325L443 317L449 308L456 311L462 299L474 298Z",
-      "N": "M293 352L303 356L304 357L312 373L326 376L329 393L335 392L340 396L331 398L331 400L334 403L329 409L331 423L326 436L334 443L339 441L341 445L341 445L339 446L337 447L308 446L288 439L262 441L251 438L247 434L243 430L251 424L256 410L268 396L270 384L278 379L286 357L293 352Z",
-      "M": "M332 449L337 447L339 446L341 445L326 436L331 423L329 409L331 410L333 408L332 397L351 397L353 399L354 400L364 392L368 383L369 384L372 383L375 371L382 374L382 380L384 373L406 372L410 364L418 364L443 348L446 351L454 347L458 349L459 348L461 344L463 343L467 347L474 345L475 346L476 346L480 348L481 351L481 354L468 359L467 368L477 373L476 380L467 387L462 401L466 407L466 420L465 421L464 421L462 422L464 426L455 443L456 448L451 451L458 463L455 486L453 488L452 492L440 495L436 511L422 510L416 521L418 522L418 523L420 523L420 524L419 525L418 526L411 529L409 523L401 521L373 521L367 506L371 495L368 491L351 489L351 487L349 486L348 485L341 489L334 488L334 485L333 484L331 487L330 487L332 462L333 460L335 460L332 449Z",
-      "P": "M243 430L247 435L251 438L262 441L288 439L332 449L335 460L333 460L332 462L330 487L331 487L333 484L334 485L334 488L341 489L348 485L352 498L334 498L334 493L319 496L308 492L303 483L287 487L281 484L272 493L269 493L267 493L267 493L267 496L266 498L258 500L254 508L248 504L247 513L228 510L226 483L225 483L225 486L223 487L222 485L221 484L232 459L230 449L243 430Z",
-      "Q": "M351 489L369 492L367 506L373 521L398 522L386 525L376 533L371 544L369 544L367 545L366 544L362 551L357 550L344 564L332 561L335 578L324 578L323 577L322 575L322 574L320 578L319 579L319 580L318 579L316 579L315 580L306 575L308 573L309 571L307 558L309 556L309 556L311 554L303 550L305 547L299 544L301 539L289 534L263 540L241 563L234 562L222 551L222 549L224 544L225 541L231 540L228 536L230 526L225 526L233 517L223 517L222 516L222 511L223 510L247 513L248 504L254 508L258 500L266 498L267 496L267 493L267 493L269 493L272 493L281 484L287 487L303 483L310 493L319 496L334 493L334 498L352 498L351 489ZM291 510L279 515L280 523L283 523L284 524L287 524L289 528L296 523L297 523L300 526L303 517L291 510Z",
-      "I": "M291 510L295 515L299 513L299 514L299 515L300 517L303 517L304 521L300 526L297 523L296 523L289 528L287 524L284 524L283 523L280 523L279 515L283 513L283 515L284 515L291 510Z",
-      "D": "M335 578L315 613L294 629L285 649L276 648L271 655L257 651L250 654L246 649L234 650L227 630L202 614L220 553L222 551L234 562L241 563L247 554L257 549L257 547L257 545L259 543L271 537L289 534L301 539L299 544L311 554L309 556L309 556L307 558L309 571L308 573L306 575L315 580L316 579L318 579L319 580L319 579L320 578L322 574L322 575L323 577L324 578L335 578Z",
-      "E": "M398 522L411 526L413 537L408 539L405 547L418 555L417 559L390 575L389 587L381 595L382 596L383 596L384 598L380 616L381 618L382 618L383 620L378 622L378 628L370 638L371 652L379 659L379 666L370 660L360 667L349 657L338 663L333 656L328 658L326 658L324 659L318 665L316 667L314 669L297 667L289 703L291 725L286 752L265 739L266 738L267 737L263 741L258 734L265 738L252 721L249 710L253 704L251 694L242 674L239 674L238 674L237 672L237 672L240 671L240 670L234 650L246 649L250 654L257 651L271 655L276 648L285 649L294 629L315 613L323 596L331 589L335 579L332 561L344 564L357 550L362 551L366 544L367 545L369 544L371 544L377 532L398 522Z",
-      "T": "M286 752L291 725L289 703L297 667L314 669L326 658L328 658L333 656L338 663L349 657L360 667L370 660L377 662L380 672L382 673L382 672L385 673L387 681L383 695L363 700L352 732L358 746L355 754L363 763L355 766L353 775L364 782L361 792L363 792L364 794L366 794L365 800L365 800L367 800L369 799L379 807L386 803L384 830L387 852L375 863L374 869L379 883L358 869L353 878L346 875L347 868L347 866L347 864L341 854L348 835L332 790L313 769L286 752Z",
-      "G": "M611 173L595 184L582 206L580 216L580 224L580 228L588 258L594 261L593 261L594 261L591 262L591 278L584 282L589 289L580 293L576 300L570 328L552 323L540 314L541 322L533 323L534 328L522 322L512 322L500 311L486 315L484 310L476 308L476 306L476 305L477 300L475 298L474 298L492 278L492 263L498 260L502 247L529 236L529 233L531 234L533 232L532 219L539 217L539 213L553 212L554 207L571 201L575 192L587 187L586 179L611 173Z",
-      "U": "M503 316L535 328L533 323L541 322L540 314L552 323L570 327L570 328L570 330L547 355L547 368L545 372L540 375L538 379L537 383L538 387L544 397L535 410L533 435L523 465L512 529L511 529L509 531L501 527L496 533L496 534L494 537L492 541L496 548L487 560L483 578L474 592L476 601L465 607L460 599L452 596L446 582L438 584L435 578L424 576L421 565L413 561L418 555L405 544L413 537L414 532L412 532L412 531L410 530L420 524L416 521L422 510L436 511L440 495L452 492L453 488L455 486L458 463L451 451L456 448L455 443L464 426L462 422L464 421L465 421L466 420L466 407L462 401L477 374L467 368L468 359L481 354L482 343L489 341L489 339L488 335L497 329L503 316Z",
-      "V": "M379 666L379 659L371 652L370 638L378 628L378 628L378 622L383 620L382 618L381 618L380 616L384 598L383 596L382 596L381 595L389 587L390 575L402 565L416 560L424 576L435 578L438 584L446 582L452 596L460 599L463 606L474 604L474 592L483 578L487 560L496 548L492 541L494 537L496 534L496 533L501 527L509 531L511 529L512 529L505 558L503 558L501 558L496 578L494 581L492 581L491 582L492 600L497 601L484 608L476 631L457 661L447 665L450 676L445 685L413 709L385 782L385 787L385 794L386 803L379 807L371 800L369 799L367 800L365 800L367 796L361 792L364 782L353 775L355 766L363 763L355 754L358 747L352 732L355 719L363 700L383 695L385 690L386 689L387 676L380 672L379 666Z"
+      "X": "M67 517L70 518L74 524L70 527L71 529L72 528L73 528L73 529L72 529L71 530L72 532L72 532L74 533L74 534L73 535L74 537L78 536L76 543L80 538L81 540L83 535L85 540L88 537L90 546L91 547L93 548L89 550L87 547L80 548L72 556L72 561L64 561L64 558L56 553L57 551L57 551L58 549L61 557L61 555L62 556L62 554L64 558L66 557L66 555L66 555L70 555L70 551L64 551L62 548L63 550L65 549L64 546L60 547L61 547L61 545L63 544L61 541L66 539L67 544L70 546L71 537L72 537L72 536L74 536L70 533L71 533L72 532L72 531L68 532L69 527L66 521L62 524L60 522L56 527L57 527L56 529L51 530L51 547L39 548L39 547L41 546L42 544L43 544L44 545L45 545L48 543L44 539L45 538L45 538L45 537L48 538L49 534L46 532L50 523L51 523L52 523L52 524L51 525L51 526L56 527L60 520L67 517ZM45 590L46 592L47 592L48 591L49 597L51 596L50 597L51 598L49 599L49 600L50 601L50 602L43 601L46 599L45 590ZM33 636L34 636L33 638L33 642L30 642L30 643L30 644L30 645L25 637L26 638L26 637L33 636Z",
+      "F": "M634 178L628 177L615 183L606 184L604 185L603 188L607 193L605 194L602 198L602 198L592 200L588 209L578 211L570 216L568 221L553 223L553 227L545 229L546 244L544 246L542 246L541 249L533 250L532 252L532 253L532 255L518 258L517 255L516 254L517 252L516 252L514 251L511 250L507 244L505 235L511 229L508 222L500 214L493 217L484 214L489 212L488 210L487 210L486 208L488 207L488 206L483 200L483 200L481 200L480 200L481 198L481 197L481 197L479 195L481 193L484 193L485 192L483 192L481 192L481 191L479 190L483 187L481 180L485 178L492 179L495 174L500 174L499 172L497 170L497 169L499 169L502 168L497 163L499 160L495 160L496 157L495 157L494 156L488 157L487 153L487 154L485 155L485 154L487 152L476 148L471 145L471 143L486 140L497 135L496 134L497 130L500 132L500 132L504 127L503 126L500 126L500 124L504 124L512 108L514 108L516 107L525 98L527 99L532 96L533 96L533 97L535 98L541 96L554 104L555 106L555 109L555 111L559 113L562 120L568 120L571 117L567 124L572 128L553 137L557 140L560 149L581 160L588 155L587 153L585 153L582 145L588 142L594 144L595 138L597 139L600 138L601 138L599 140L599 141L600 142L604 140L618 142L624 140L621 151L626 157L626 164L629 168L637 166L644 170L643 173L634 178ZM540 122L538 121L538 119L537 119L528 129L526 129L525 129L523 128L513 142L514 143L513 146L515 147L518 147L520 148L523 151L524 154L524 159L524 161L519 164L521 171L527 168L531 172L530 174L530 176L535 177L536 178L536 179L537 183L547 184L550 182L551 182L551 181L550 180L548 180L547 179L546 170L554 167L562 168L562 166L561 166L560 166L558 166L556 165L553 164L551 162L553 148L551 147L550 146L546 145L549 140L544 131L541 130L543 123L540 123L540 122Z",
+      "A": "M540 122L540 123L543 123L541 130L544 131L549 140L546 145L550 146L551 147L553 148L551 162L553 164L556 165L558 166L560 166L561 166L562 166L562 168L554 167L546 170L547 179L548 180L550 180L551 181L551 182L550 182L547 184L537 183L536 179L536 178L535 177L530 176L530 174L531 172L527 168L521 171L519 164L524 161L524 159L524 154L523 151L520 148L518 147L515 147L513 146L514 143L513 141L523 128L525 129L526 129L528 129L537 119L538 119L538 121L540 122Z",
+      "C": "M595 138L594 144L588 142L582 145L588 157L578 160L566 153L566 151L564 152L560 149L557 140L553 137L573 127L572 131L582 133L586 131L587 132L588 132L590 132L589 134L596 135L596 135L595 137L595 138Z",
+      "H": "M518 258L516 259L513 258L513 259L512 261L511 261L506 276L498 281L496 281L493 279L489 273L490 272L491 269L489 269L489 267L488 266L488 260L485 260L485 257L482 254L480 252L478 252L476 253L475 252L477 246L477 245L475 243L475 243L477 237L476 236L476 235L466 230L465 229L466 228L466 227L462 223L460 224L458 225L457 226L456 223L456 222L455 222L453 224L453 224L452 221L440 214L441 212L441 211L442 210L441 204L432 204L429 203L430 202L430 200L426 201L418 198L418 190L417 190L416 189L415 188L400 189L411 168L428 156L461 143L461 141L471 143L471 145L476 148L487 152L485 154L485 154L487 154L487 153L488 157L494 156L495 157L496 157L495 160L499 160L497 163L502 168L499 169L497 169L497 170L499 172L500 174L495 174L492 179L482 179L483 187L479 190L481 191L481 192L483 192L485 192L484 193L481 193L479 195L481 197L481 197L481 198L480 200L481 200L483 200L483 200L488 206L488 207L486 208L487 210L488 210L489 212L484 214L493 217L500 214L508 222L511 229L505 235L507 244L511 250L514 251L516 252L517 252L516 254L517 255L518 258Z",
+      "J": "M500 280L502 285L500 286L499 287L498 289L499 291L498 293L499 296L485 308L477 321L466 322L466 315L456 304L457 302L455 301L455 300L448 302L438 300L427 304L425 304L424 303L421 304L420 298L423 296L422 295L423 293L422 292L421 291L418 288L421 287L424 280L421 274L420 274L419 272L416 274L410 267L407 267L406 266L406 265L406 264L406 263L400 260L398 255L398 255L395 256L398 248L393 250L388 248L390 240L401 234L402 230L406 232L407 233L409 237L411 236L412 235L410 226L406 221L393 217L391 215L390 213L386 211L397 192L400 189L413 187L418 190L418 198L426 201L430 200L430 202L429 203L432 204L441 204L442 210L441 211L441 212L440 214L452 221L453 224L453 224L455 222L456 222L456 223L457 226L458 225L460 224L462 223L466 227L466 228L465 229L466 230L476 235L476 236L477 237L475 243L475 243L477 245L477 246L475 252L476 253L478 252L480 252L482 254L485 257L485 260L488 260L488 266L489 267L489 269L491 269L490 277L496 281L498 281L500 280Z",
+      "O": "M388 248L383 247L382 241L379 243L378 243L378 243L374 242L376 239L378 236L380 235L378 228L381 219L384 215L384 213L383 211L404 220L410 226L412 235L411 236L409 237L407 233L406 232L402 230L401 234L390 240L388 248Z",
+      "K": "M465 320L459 334L456 334L455 335L454 333L454 330L453 330L451 330L444 340L442 340L439 340L437 340L433 347L426 351L424 351L423 349L421 350L415 357L405 347L388 344L384 346L385 354L383 357L368 358L331 338L314 319L324 308L336 277L345 270L351 261L354 260L362 258L369 251L371 246L374 242L378 243L378 243L379 243L382 241L383 247L393 250L398 248L395 256L398 255L398 255L400 260L406 263L406 264L406 265L406 266L407 267L410 267L416 274L419 272L420 274L421 274L424 280L421 287L418 288L421 291L422 292L423 293L422 295L423 296L420 298L421 304L424 303L425 304L427 304L438 300L448 302L455 300L455 301L457 302L456 304L466 315L465 320Z",
+      "B": "M479 319L480 319L482 321L482 326L481 328L481 330L491 332L493 338L508 334L509 336L510 336L511 339L505 353L500 353L494 361L496 365L496 367L488 370L488 373L485 375L476 372L471 374L467 369L465 370L462 376L460 376L456 374L447 378L444 375L436 382L433 382L430 382L428 382L416 393L415 392L413 392L412 395L408 392L401 403L392 400L385 406L378 403L378 404L379 405L378 408L375 411L375 405L367 401L364 407L364 408L363 409L363 415L358 416L355 425L343 434L343 433L340 431L337 431L334 432L331 432L320 425L319 427L318 426L317 425L315 426L312 407L297 404L290 397L291 395L291 394L287 385L286 384L275 380L279 375L290 351L299 343L314 319L331 338L347 349L352 351L358 352L360 354L362 356L364 358L368 358L370 358L374 357L380 358L383 357L385 354L384 346L388 344L405 347L415 357L421 350L423 349L424 351L426 351L433 347L437 340L439 340L442 340L444 340L451 330L453 330L454 330L454 333L455 335L456 334L459 334L465 320L466 322L468 322L479 319Z",
+      "N": "M275 380L286 384L287 385L291 394L291 395L290 397L297 404L312 407L315 426L317 425L318 426L319 427L320 425L321 426L322 425L327 430L326 432L318 432L317 434L321 437L320 441L320 443L317 446L315 445L317 450L315 451L317 453L317 454L313 468L315 472L312 475L315 475L317 477L314 478L317 477L321 482L327 481L329 485L327 486L324 488L318 489L286 485L281 484L273 481L269 478L239 480L226 477L222 473L218 468L226 461L233 445L246 429L247 418L257 411L267 386L269 385L270 385L271 384L275 380Z",
+      "M": "M318 489L329 485L327 481L321 482L317 477L314 478L317 477L315 475L312 475L315 472L313 468L317 454L317 453L315 451L317 450L315 445L317 446L320 443L320 441L321 437L317 434L318 432L326 432L327 430L331 432L334 432L337 431L340 431L343 433L343 434L355 425L358 416L363 415L363 409L364 408L364 407L367 401L375 405L375 411L378 408L379 405L378 404L378 403L385 406L392 400L401 403L408 392L412 395L413 392L415 392L416 393L428 382L430 382L433 382L436 382L444 375L447 378L456 374L460 376L462 376L465 370L467 369L471 374L476 372L485 375L487 379L487 382L472 387L472 392L472 393L471 392L471 393L472 394L471 398L482 405L481 407L480 409L481 411L471 419L471 420L472 421L472 423L466 436L470 442L470 457L469 457L467 458L466 459L468 464L461 475L459 489L453 493L459 498L458 504L461 509L457 531L453 538L451 538L450 538L446 542L440 541L442 546L441 548L440 548L439 549L440 552L439 555L440 556L438 557L437 558L436 560L420 559L413 570L416 572L416 573L418 573L418 574L416 575L416 576L407 580L406 573L396 571L366 571L358 554L362 541L360 538L355 538L345 534L340 535L340 533L338 532L337 530L335 530L336 532L335 533L325 535L321 533L321 530L319 529L317 532L317 533L316 532L316 528L320 516L318 504L319 502L322 502L318 489Z",
+      "P": "M218 468L222 473L226 477L239 480L269 478L273 481L281 484L286 485L318 489L322 502L319 502L318 504L320 516L316 532L321 530L321 533L325 535L335 533L336 532L335 530L337 530L338 532L340 533L340 535L338 536L341 545L327 545L325 543L323 544L322 545L321 545L320 539L304 542L292 538L286 528L271 530L268 533L262 529L251 539L247 540L245 539L245 540L245 543L244 544L242 545L240 544L239 544L239 545L240 547L239 547L236 547L235 547L230 555L230 556L228 555L227 551L225 551L224 552L223 553L225 559L224 560L223 561L200 558L199 528L198 528L197 531L195 532L194 530L193 529L205 501L203 489L215 477L218 468Z",
+      "Q": "M340 535L345 534L355 538L361 538L360 538L361 540L362 541L358 554L366 571L394 572L380 575L377 580L369 583L362 597L360 597L358 598L358 597L352 605L346 604L340 614L338 613L335 613L334 614L333 616L333 618L332 620L319 616L318 624L321 635L311 636L307 631L306 635L304 637L303 638L291 633L289 631L291 630L293 627L292 626L291 624L290 623L290 612L292 611L293 610L294 608L286 604L288 600L287 599L286 598L286 598L285 598L282 596L281 597L285 593L283 591L280 593L270 586L266 588L265 587L263 587L263 586L262 587L256 589L249 589L243 594L242 594L241 593L241 592L240 593L240 596L236 596L234 598L233 600L234 603L229 602L228 604L229 604L229 605L227 607L224 608L222 608L215 618L215 618L211 615L210 616L211 618L211 618L208 618L194 605L194 603L197 597L197 593L201 593L202 592L203 593L203 595L205 591L204 591L204 588L202 588L202 590L202 590L201 588L202 575L198 576L203 566L206 566L196 567L195 559L223 561L224 560L225 559L223 553L224 552L225 551L227 551L228 555L230 556L230 555L235 547L236 547L239 547L240 547L239 545L239 544L240 544L242 545L244 544L245 543L245 540L245 539L247 540L251 539L262 529L268 533L271 530L286 528L293 539L304 542L320 539L321 545L322 544L323 544L325 543L327 545L341 545L338 536L340 535Z",
+      "I": "M272 559L277 564L281 562L281 563L281 564L282 566L285 566L287 571L285 573L285 574L284 576L282 576L279 573L277 573L270 579L268 574L265 574L264 573L260 573L260 572L261 571L261 569L258 564L263 562L263 564L264 564L272 559Z",
+      "D": "M321 635L317 644L319 646L309 656L301 672L280 689L280 693L278 693L275 692L265 715L257 714L249 723L234 718L226 721L220 715L218 717L218 717L217 717L215 716L214 715L211 714L210 714L208 716L207 707L199 694L172 676L185 639L188 616L192 613L193 610L192 607L194 605L208 618L211 618L211 618L210 616L211 615L216 618L219 616L222 608L224 608L227 607L229 605L229 604L228 604L229 602L234 603L233 600L234 598L236 596L240 596L240 593L245 593L247 590L249 589L256 589L262 587L263 586L263 587L265 587L266 588L270 586L280 593L283 591L285 593L281 597L282 597L285 598L286 598L286 598L287 599L288 600L286 604L294 608L293 610L292 611L290 612L290 623L291 624L292 626L293 627L291 630L289 631L303 638L304 637L306 635L307 631L311 636L321 635Z",
+      "E": "M394 572L406 573L408 576L407 581L411 583L411 588L405 591L404 592L406 593L406 593L401 600L409 603L416 609L415 613L410 617L397 620L389 630L388 630L386 630L384 632L383 646L374 654L377 665L373 678L375 684L374 685L371 685L371 691L361 703L363 718L364 720L366 724L369 725L371 725L372 727L372 734L371 733L371 732L369 730L367 732L362 728L351 736L343 726L334 724L326 731L319 723L314 726L312 725L310 727L303 733L300 736L298 738L279 736L270 782L270 790L269 791L269 793L270 796L272 798L272 801L267 819L267 824L267 832L264 831L260 830L251 823L245 816L243 818L243 816L245 815L244 815L243 816L243 818L240 820L234 812L242 816L227 793L227 792L228 791L228 791L228 789L227 788L225 784L229 778L228 772L217 744L211 742L211 742L215 740L215 740L208 716L210 714L211 714L214 715L215 716L217 717L218 717L218 717L220 715L226 721L234 718L249 723L257 714L265 715L275 692L278 693L280 693L280 689L299 674L309 656L319 646L317 644L322 637L318 624L319 616L332 620L333 618L333 616L334 614L335 613L338 613L340 614L346 604L352 605L358 597L358 598L360 597L362 597L369 583L377 580L380 575L394 572Z",
+      "T": "M267 832L267 824L267 819L272 801L272 798L270 796L269 793L269 791L270 790L270 782L279 736L298 738L312 725L314 726L319 723L326 731L337 724L338 724L340 726L343 726L351 736L362 728L367 732L369 730L373 741L381 746L376 767L368 767L365 772L359 775L356 774L354 773L353 773L354 777L353 779L353 782L345 794L342 809L348 825L345 834L351 837L350 838L352 841L354 845L345 848L346 853L343 858L354 866L354 869L355 870L355 871L351 875L358 880L356 886L356 887L358 886L360 885L371 893L379 889L380 893L378 903L379 916L377 920L378 925L380 926L378 936L379 941L380 945L374 954L371 956L367 957L366 964L372 980L370 980L368 980L361 971L352 968L351 967L349 966L348 964L344 967L342 975L335 971L335 963L336 960L336 958L329 947L334 938L334 935L332 932L333 931L336 930L336 929L336 926L332 917L329 899L321 888L319 875L305 858L275 839L267 832Z",
+      "G": "M634 178L624 181L619 189L617 189L616 190L601 215L599 226L599 235L604 247L603 249L603 258L604 263L607 270L608 273L615 277L612 278L611 295L603 300L603 303L604 304L609 308L599 313L595 321L592 327L591 337L588 346L587 347L588 352L565 346L559 340L558 340L559 342L558 343L554 337L552 340L553 341L553 343L555 343L555 344L554 344L555 346L551 344L550 346L551 346L551 347L546 347L548 353L539 351L537 349L536 347L533 346L522 345L508 334L499 335L494 338L491 332L481 330L481 328L482 326L482 321L480 319L479 319L481 315L499 296L498 293L499 291L498 289L499 287L500 286L502 284L500 280L506 276L513 258L529 256L533 250L541 249L542 246L544 246L546 244L546 244L545 229L553 227L553 223L568 221L570 216L578 211L588 209L592 200L602 198L602 198L605 194L607 193L603 188L604 185L606 184L615 183L628 177L634 178Z",
+      "U": "M511 339L522 345L533 346L536 347L537 349L539 351L548 353L546 347L551 347L551 346L550 346L551 344L555 346L554 344L555 344L555 343L553 343L553 341L552 340L554 337L558 343L559 342L558 340L559 340L565 346L588 352L581 366L562 383L562 398L559 402L554 406L551 410L550 415L551 420L558 431L553 442L553 440L552 439L550 441L549 444L546 471L540 486L540 490L540 497L535 507L529 544L524 558L525 566L526 566L526 567L522 580L521 580L519 582L518 581L517 579L510 578L504 585L504 585L502 589L499 593L500 596L500 598L503 600L504 600L504 601L494 615L494 616L494 623L492 624L492 625L489 628L484 647L480 650L479 651L481 653L482 654L481 663L469 668L465 661L454 656L449 640L448 640L446 639L438 642L435 636L423 633L417 618L414 616L413 615L411 616L415 613L416 609L401 599L406 593L406 593L404 592L405 591L411 588L411 584L407 581L416 576L416 575L418 574L418 573L416 573L416 572L413 570L420 559L436 560L437 558L438 557L440 556L439 555L440 552L439 549L440 548L441 548L442 546L440 541L446 542L450 538L455 538L461 509L458 504L459 498L453 493L459 489L461 475L468 464L466 459L467 458L469 457L470 457L470 442L466 436L472 423L472 421L471 420L471 419L481 411L480 409L481 407L482 405L471 398L472 387L487 382L487 379L485 375L488 373L488 370L496 367L496 365L494 361L500 353L505 353L511 339Z",
+      "V": "M372 734L372 727L371 725L369 725L366 724L364 720L363 718L361 703L371 691L371 685L374 685L375 684L373 678L377 665L374 654L383 646L384 632L386 630L388 630L389 630L397 620L413 615L414 616L417 618L423 633L435 635L438 642L446 639L448 640L449 640L454 656L465 661L467 666L468 667L469 668L479 665L482 654L481 653L479 651L480 650L484 647L489 628L492 625L492 624L494 623L494 616L494 615L504 601L504 600L503 600L500 598L500 596L499 593L510 578L517 579L518 581L519 582L521 580L522 580L517 593L514 612L512 612L510 613L507 619L503 632L503 634L504 634L504 635L501 638L500 638L498 640L501 650L499 658L505 661L498 664L498 664L496 666L495 669L491 668L490 669L481 695L471 707L471 707L470 711L468 717L459 729L458 728L454 729L452 731L451 731L449 733L449 733L449 734L448 737L452 746L450 748L449 748L447 750L446 754L446 756L410 783L408 788L407 792L406 800L403 803L400 806L398 809L379 866L378 871L378 880L379 889L372 894L360 885L358 886L356 887L356 886L358 880L351 875L355 871L355 870L354 869L354 866L343 858L346 853L345 848L354 845L352 841L350 838L351 837L345 834L348 825L342 809L345 794L353 782L353 779L354 777L353 773L354 773L356 774L359 775L365 772L368 767L376 767L379 762L381 746L373 741L372 734Z"
     };
 
     // =========================================================================
@@ -1001,28 +1016,28 @@
     };
 
     // =========================================================================
-    // 4. 19 ENLARGED PORTRAIT STATIONS (Zero overlaps, zero county names!)
+    // 4. 19 EXTRA-LARGE PORTRAIT STATIONS (Zero overlaps, zero county names!)
     // =========================================================================
     const STATIONS = [
-      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "龍虎塔",       svgKey: "longhu",   ax: 288, ay: 678, nx: 250, ny: 742, type: "start",   delta: 0,  coin: 0,   desc: "從熱鬧的龍虎塔起點出發，順時針環遊全台 19 座知名地標，最快回到這裡就獲勝！" },
-      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",   ax: 242, ay: 606, nx: 122, ny: 654, type: "boost",   delta: 1,  coin: 150, desc: "逛完紅磚古堡喝碗牛肉湯，元氣滿滿前進 1 格！" },
-      { id: 2,  countyId: "I", fill: "#ff8c42", landmark: "射日塔",       svgKey: "sheri",    ax: 292, ay: 519, nx: 148, ny: 556, type: "normal",  delta: 0,  coin: 150, desc: "登高欣賞神話射日塔與香噴噴火雞肉飯，旅費 +150💰！" },
-      { id: 3,  countyId: "Q", fill: "#a3d977", landmark: "阿里山小火車", svgKey: "alishan",  ax: 346, ay: 536, nx: 356, ny: 558, type: "boost",   delta: 2,  coin: 150, desc: "搭上紅色森林小火車穿越櫻花林，順風前進 2 格！" },
-      { id: 4,  countyId: "P", fill: "#c792ea", landmark: "西螺大橋",     svgKey: "xiluo",    ax: 260, ay: 466, nx: 124, ny: 428, type: "normal",  delta: 0,  coin: 150, desc: "漫步經典大紅鋼架拱橋買古早味醬油，旅費 +150💰！" },
-      { id: 5,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",    ax: 282, ay: 392, nx: 152, ny: 332, type: "rest",    delta: 0,  coin: 100, desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
-      { id: 6,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭纜車",   svgKey: "sunmoon",  ax: 404, ay: 438, nx: 404, ny: 436, type: "again",   delta: 0,  coin: 150, desc: "搭水晶纜車俯瞰絕美湖景超好運，獲得「再擲一次」！" },
-      { id: 7,  countyId: "B", fill: "#7dd3fc", landmark: "高美濕地",     svgKey: "gaomei",   ax: 336, ay: 334, nx: 324, ny: 314, type: "retreat", delta: -2, coin: 0,   desc: "追夕陽看白色風車沒注意漲潮！急忙往回退 2 格！" },
-      { id: 8,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng", ax: 364, ay: 280, nx: 178, ny: 230, type: "chance",  delta: 0,  coin: 0,   desc: "在紅磚古蹟斷橋展開探險，抽一張「環島奇遇卡」！" },
-      { id: 9,  countyId: "O", fill: "#f472b6", landmark: "東門城",       svgKey: "dongmen",  ax: 398, ay: 220, nx: 266, ny: 136, type: "retreat", delta: -2, coin: 0,   desc: "迎曦門九降風太強把帽子吹跑啦！追帽子後退 2 格！" },
-      { id: 10, countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",   ax: 442, ay: 244, nx: 444, ny: 234, type: "normal",  delta: 0,  coin: 150, desc: "走過山谷大吊橋吃熱騰騰野薑花粽，旅費 +150💰！" },
-      { id: 11, countyId: "H", fill: "#bef264", landmark: "大溪老街",     svgKey: "daxi",     ax: 446, ay: 174, nx: 396, ny: 62,  type: "boost",   delta: 2,  coin: 150, desc: "逛巴洛克老街吃現滷豆干超有活力，前進 2 格！" },
-      { id: 12, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",   ax: 538, ay: 112, nx: 538, ny: 56,  type: "chance",  delta: 0,  coin: 0,   desc: "在北海岸奇岩女王頭旁尋寶，抽一張「環島奇遇卡」！" },
-      { id: 13, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",     ax: 528, ay: 150, nx: 682, ny: 86,  type: "again",   delta: 0,  coin: 300, desc: "登上全台最高地標！領取半程大獎 +300💰 並「再擲一次」！" },
-      { id: 14, countyId: "C", fill: "#38bdf8", landmark: "正濱彩虹屋",   svgKey: "zhengbin", ax: 560, ay: 144, nx: 718, ny: 186, type: "retreat", delta: -2, coin: 0,   desc: "彩色漁港屋太好拍逛到迷路啦！繞回頭退 2 格！" },
-      { id: 15, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",  ax: 562, ay: 248, nx: 696, ny: 294, type: "rest",    delta: 0,  coin: 100, desc: "看著海上龜山島泡溫泉太舒服睡著了，休息 1 回合！" },
-      { id: 16, countyId: "U", fill: "#86efac", landmark: "太魯閣牌坊",   svgKey: "taroko",   ax: 518, ay: 456, nx: 626, ny: 456, type: "chance",  delta: 0,  coin: 0,   desc: "大理石峽谷鬼斧神工，打開背包抽一張「環島奇遇卡」！" },
-      { id: 17, countyId: "V", fill: "#fdba74", landmark: "鹿野熱氣球",   svgKey: "luye",     ax: 456, ay: 658, nx: 594, ny: 658, type: "boost",   delta: 1,  coin: 150, desc: "搭彩色熱氣球乘風翱翔！搶先前進 1 格逼近終點！" },
-      { id: 18, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",  ax: 362, ay: 822, nx: 404, ny: 862, type: "retreat", delta: -3, coin: 0,   desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險後退 3 格！" }
+      { id: 0,  countyId: "E", fill: "#ff9aa2", landmark: "龍虎塔",       svgKey: "longhu",   ax: 274, ay: 746, nx: 244, ny: 830, type: "start",   delta: 0,  coin: 0,   desc: "從熱鬧的龍虎塔起點出發，順時針環遊全台 19 座知名地標，最快回到這裡就獲勝！" },
+      { id: 1,  countyId: "D", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",   ax: 220, ay: 668, nx: 100, ny: 724, type: "boost",   delta: 1,  coin: 150, desc: "逛完紅磚古堡喝碗牛肉湯，元氣滿滿前進 1 格！" },
+      { id: 2,  countyId: "I", fill: "#ff8c42", landmark: "射日塔",       svgKey: "sheri",    ax: 273, ay: 569, nx: 158, ny: 614, type: "normal",  delta: 0,  coin: 150, desc: "登高欣賞神話射日塔與香噴噴火雞肉飯，旅費 +150💰！" },
+      { id: 3,  countyId: "Q", fill: "#a3d977", landmark: "阿里山小火車", svgKey: "alishan",  ax: 340, ay: 588, nx: 358, ny: 614, type: "boost",   delta: 2,  coin: 150, desc: "搭上紅色森林小火車穿越櫻花林，順風前進 2 格！" },
+      { id: 4,  countyId: "P", fill: "#c792ea", landmark: "西螺大橋",     svgKey: "xiluo",    ax: 244, ay: 514, nx: 114, ny: 464, type: "normal",  delta: 0,  coin: 150, desc: "漫步經典大紅鋼架拱橋買古早味醬油，旅費 +150💰！" },
+      { id: 5,  countyId: "N", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",    ax: 266, ay: 428, nx: 130, ny: 356, type: "rest",    delta: 0,  coin: 100, desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
+      { id: 6,  countyId: "M", fill: "#6ee7b7", landmark: "日月潭纜車",   svgKey: "sunmoon",  ax: 402, ay: 478, nx: 404, ny: 480, type: "again",   delta: 0,  coin: 150, desc: "搭水晶纜車俯瞰絕美湖景超好運，獲得「再擲一次」！" },
+      { id: 7,  countyId: "B", fill: "#7dd3fc", landmark: "高美濕地",     svgKey: "gaomei",   ax: 326, ay: 360, nx: 314, ny: 344, type: "retreat", delta: -2, coin: 0,   desc: "追夕陽看白色風車沒注意漲潮！急忙往回退 2 格！" },
+      { id: 8,  countyId: "K", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng", ax: 362, ay: 298, nx: 152, ny: 248, type: "chance",  delta: 0,  coin: 0,   desc: "在紅磚古蹟斷橋展開探險，抽一張「環島奇遇卡」！" },
+      { id: 9,  countyId: "O", fill: "#f472b6", landmark: "東門城",       svgKey: "dongmen",  ax: 393, ay: 230, nx: 246, ny: 138, type: "retreat", delta: -2, coin: 0,   desc: "迎曦門九降風太強把帽子吹跑啦！追帽子後退 2 格！" },
+      { id: 10, countyId: "J", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",   ax: 446, ay: 254, nx: 450, ny: 246, type: "normal",  delta: 0,  coin: 150, desc: "走過山谷大吊橋吃熱騰騰野薑花粽，旅費 +150💰！" },
+      { id: 11, countyId: "H", fill: "#bef264", landmark: "大溪老街",     svgKey: "daxi",     ax: 450, ay: 178, nx: 386, ny: 66,  type: "boost",   delta: 2,  coin: 150, desc: "逛巴洛克老街吃現滷豆干超有活力，前進 2 格！" },
+      { id: 12, countyId: "F", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",   ax: 548, ay: 112, nx: 540, ny: 64,  type: "chance",  delta: 0,  coin: 0,   desc: "在北海岸奇岩女王頭旁尋寶，抽一張「環島奇遇卡」！" },
+      { id: 13, countyId: "A", fill: "#fb7185", landmark: "101大樓",      svgKey: "t101",     ax: 538, ay: 152, nx: 706, ny: 114, type: "again",   delta: 0,  coin: 300, desc: "登上全台最高地標！領取半程大獎 +300💰 並「再擲一次」！" },
+      { id: 14, countyId: "C", fill: "#38bdf8", landmark: "正濱彩虹屋",   svgKey: "zhengbin", ax: 574, ay: 144, nx: 720, ny: 222, type: "retreat", delta: -2, coin: 0,   desc: "彩色漁港屋太好拍逛到迷路啦！繞回頭退 2 格！" },
+      { id: 15, countyId: "G", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",  ax: 578, ay: 266, nx: 710, ny: 336, type: "rest",    delta: 0,  coin: 100, desc: "看著海上龜山島泡溫泉太舒服睡著了，休息 1 回合！" },
+      { id: 16, countyId: "U", fill: "#86efac", landmark: "太魯閣牌坊",   svgKey: "taroko",   ax: 530, ay: 502, nx: 650, ny: 502, type: "chance",  delta: 0,  coin: 0,   desc: "大理石峽谷鬼斧神工，打開背包抽一張「環島奇遇卡」！" },
+      { id: 17, countyId: "V", fill: "#fdba74", landmark: "鹿野熱氣球",   svgKey: "luye",     ax: 456, ay: 726, nx: 616, ny: 726, type: "boost",   delta: 1,  coin: 150, desc: "搭彩色熱氣球乘風翱翔！搶先前進 1 格逼近終點！" },
+      { id: 18, countyId: "T", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",  ax: 358, ay: 916, nx: 402, ny: 972, type: "retreat", delta: -3, coin: 0,   desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險後退 3 格！" }
     ];
 
     const CHANCE_CARDS = [
@@ -1270,19 +1285,19 @@
 
       // 2) Penghu scenic island tucked cleanly in open West Strait
       const penghuG = document.createElementNS(ns, "g");
-      penghuG.setAttribute("transform", "translate(-52, 8)");
+      penghuG.setAttribute("transform", "translate(-8, 6)");
       const pPath = document.createElementNS(ns, "path");
       pPath.setAttribute("d", COUNTY_PATHS["X"]);
       pPath.setAttribute("fill", "#7dd3fc");
       pPath.setAttribute("stroke", "#4a3548");
-      pPath.setAttribute("stroke-width", "2.2");
+      pPath.setAttribute("stroke-width", "2.4");
       pPath.setAttribute("stroke-linejoin", "round");
       penghuG.appendChild(pPath);
       const pHeart = document.createElementNS(ns, "text");
-      pHeart.setAttribute("x", "105");
-      pHeart.setAttribute("y", "528");
+      pHeart.setAttribute("x", "58");
+      pHeart.setAttribute("y", "580");
       pHeart.setAttribute("text-anchor", "middle");
-      pHeart.setAttribute("font-size", "12");
+      pHeart.setAttribute("font-size", "13");
       pHeart.setAttribute("font-weight", "900");
       pHeart.setAttribute("fill", "#3b6578");
       pHeart.textContent = "💗雙心石滬";
@@ -1298,7 +1313,7 @@
         path.setAttribute("fill", st ? st.fill : "#d9f99d");
         path.setAttribute("fill-rule", "evenodd");
         path.setAttribute("stroke", "#4a3548");
-        path.setAttribute("stroke-width", "2.6");
+        path.setAttribute("stroke-width", "2.8");
         path.setAttribute("stroke-linejoin", "round");
         path.setAttribute("class", "county-path");
         path.setAttribute("data-county-id", cid);
@@ -1318,7 +1333,7 @@
       routeHalo.setAttribute("d", routeD);
       routeHalo.setAttribute("fill", "none");
       routeHalo.setAttribute("stroke", "rgba(255,255,255,0.88)");
-      routeHalo.setAttribute("stroke-width", "11");
+      routeHalo.setAttribute("stroke-width", "12");
       routeHalo.setAttribute("stroke-linejoin", "round");
       trackLayer.appendChild(routeHalo);
 
@@ -1326,8 +1341,8 @@
       routeDash.setAttribute("d", routeD);
       routeDash.setAttribute("fill", "none");
       routeDash.setAttribute("stroke", "#f43f5e");
-      routeDash.setAttribute("stroke-width", "4.4");
-      routeDash.setAttribute("stroke-dasharray", "9 7");
+      routeDash.setAttribute("stroke-width", "4.8");
+      routeDash.setAttribute("stroke-dasharray", "10 7");
       routeDash.setAttribute("stroke-linecap", "round");
       routeDash.setAttribute("stroke-linejoin", "round");
       trackLayer.appendChild(routeDash);
@@ -1340,10 +1355,10 @@
         const my = (p1.ny + p2.ny) / 2;
         const ang = (Math.atan2(p2.ny - p1.ny, p2.nx - p1.nx) * 180) / Math.PI;
         const arr = document.createElementNS(ns, "path");
-        arr.setAttribute("d", "M -7 -6 L 8 0 L -7 6 Z");
+        arr.setAttribute("d", "M -7.5 -6.5 L 9 0 L -7.5 6.5 Z");
         arr.setAttribute("fill", "#fb7185");
         arr.setAttribute("stroke", "#4a3548");
-        arr.setAttribute("stroke-width", "1.6");
+        arr.setAttribute("stroke-width", "1.7");
         arr.setAttribute("transform", `translate(${mx}, ${my}) rotate(${ang})`);
         trackLayer.appendChild(arr);
       });
@@ -1356,7 +1371,7 @@
           lineBg.setAttribute("x1", st.ax); lineBg.setAttribute("y1", st.ay);
           lineBg.setAttribute("x2", st.nx); lineBg.setAttribute("y2", st.ny);
           lineBg.setAttribute("stroke", "#ffffff");
-          lineBg.setAttribute("stroke-width", "5.5");
+          lineBg.setAttribute("stroke-width", "6");
           lineBg.setAttribute("stroke-linecap", "round");
           trackLayer.appendChild(lineBg);
 
@@ -1364,27 +1379,27 @@
           line.setAttribute("x1", st.ax); line.setAttribute("y1", st.ay);
           line.setAttribute("x2", st.nx); line.setAttribute("y2", st.ny);
           line.setAttribute("stroke", "#4a3548");
-          line.setAttribute("stroke-width", "2.6");
-          line.setAttribute("stroke-dasharray", "4 3");
+          line.setAttribute("stroke-width", "2.8");
+          line.setAttribute("stroke-dasharray", "4.5 3.5");
           line.setAttribute("stroke-linecap", "round");
           trackLayer.appendChild(line);
 
           const pin = document.createElementNS(ns, "circle");
           pin.setAttribute("cx", st.ax); pin.setAttribute("cy", st.ay);
-          pin.setAttribute("r", "6");
+          pin.setAttribute("r", "6.5");
           pin.setAttribute("fill", "#ffffff");
           pin.setAttribute("stroke", "#4a3548");
-          pin.setAttribute("stroke-width", "2.6");
+          pin.setAttribute("stroke-width", "2.8");
           trackLayer.appendChild(pin);
         }
       });
 
-      // 6) 19 ENLARGED, CRYSTAL-CLEAR LANDMARK STATION STICKERS
+      // 6) 19 EXTRA-LARGE, CRYSTAL-CLEAR LANDMARK STATION STICKERS
       STATIONS.forEach((st, i) => {
         const meta = getBadgeMeta(st);
         const isStart = st.type === "start";
-        const w = isStart ? 114 : (st.landmark.length >= 6 ? 122 : (st.landmark.length === 5 ? 114 : 104));
-        const h = isStart ? 82 : 76;
+        const w = isStart ? 124 : (st.landmark.length >= 6 ? 132 : (st.landmark.length === 5 ? 122 : 112));
+        const h = isStart ? 90 : 84;
 
         const g = document.createElementNS(ns, "g");
         g.setAttribute("class", "map-station");
@@ -1397,29 +1412,29 @@
         rect.setAttribute("y", -h / 2);
         rect.setAttribute("width", w);
         rect.setAttribute("height", h);
-        rect.setAttribute("rx", isStart ? 20 : 17);
+        rect.setAttribute("rx", isStart ? 21 : 18);
         rect.setAttribute("fill", meta.pillBg);
         rect.setAttribute("stroke", meta.stroke);
-        rect.setAttribute("stroke-width", isStart ? "3.6" : "2.8");
+        rect.setAttribute("stroke-width", isStart ? "3.8" : "3");
         g.appendChild(rect);
 
-        // County color tint pill behind large landmark name
+        // County color tint pill behind giant landmark name
         const swatch = document.createElementNS(ns, "rect");
         swatch.setAttribute("x", -w / 2 + 4);
-        swatch.setAttribute("y", h / 2 - 24);
+        swatch.setAttribute("y", h / 2 - 27);
         swatch.setAttribute("width", w - 8);
-        swatch.setAttribute("height", 20);
-        swatch.setAttribute("rx", 9);
+        swatch.setAttribute("height", 23);
+        swatch.setAttribute("rx", 10);
         swatch.setAttribute("fill", st.fill);
-        swatch.setAttribute("opacity", "0.45");
+        swatch.setAttribute("opacity", "0.48");
         g.appendChild(swatch);
 
-        // HUGE Custom Landmark SVG Icon (44px–48px!)
+        // EXTRA-LARGE Custom Landmark SVG Icon (50px–54px!)
         const temp = document.createElement("div");
         temp.innerHTML = (LANDMARK_SVGS[st.svgKey] || "").trim();
         const lsvg = temp.querySelector("svg");
         if (lsvg) {
-          const sz = isStart ? 48 : 44;
+          const sz = isStart ? 54 : 50;
           lsvg.setAttribute("x", String(-sz / 2));
           lsvg.setAttribute("y", String(-h / 2 + 4));
           lsvg.setAttribute("width", String(sz));
@@ -1429,28 +1444,28 @@
 
         // Station number badge (top-left)
         const numC = document.createElementNS(ns, "circle");
-        numC.setAttribute("cx", -w / 2 + 10);
-        numC.setAttribute("cy", -h / 2 + 10);
-        numC.setAttribute("r", "10.5");
+        numC.setAttribute("cx", -w / 2 + 11);
+        numC.setAttribute("cy", -h / 2 + 11);
+        numC.setAttribute("r", "11.5");
         numC.setAttribute("fill", isStart ? "#f43f5e" : "#4a3548");
         g.appendChild(numC);
 
         const numT = document.createElementNS(ns, "text");
-        numT.setAttribute("x", -w / 2 + 10);
-        numT.setAttribute("y", -h / 2 + 14.2);
+        numT.setAttribute("x", -w / 2 + 11);
+        numT.setAttribute("y", -h / 2 + 15.5);
         numT.setAttribute("text-anchor", "middle");
-        numT.setAttribute("font-size", "12");
+        numT.setAttribute("font-size", "13");
         numT.setAttribute("font-weight", "900");
         numT.setAttribute("fill", "#ffffff");
         numT.textContent = isStart ? "★" : String(i);
         g.appendChild(numT);
 
-        // LARGE BOLD PURE LANDMARK NAME (15px–17px!)
+        // EXTRA-LARGE BOLD PURE LANDMARK NAME (16px–19px!)
         const nameT = document.createElementNS(ns, "text");
         nameT.setAttribute("x", "0");
-        nameT.setAttribute("y", h / 2 - 8.5);
+        nameT.setAttribute("y", h / 2 - 9.5);
         nameT.setAttribute("text-anchor", "middle");
-        nameT.setAttribute("font-size", isStart ? "17" : (st.landmark.length >= 6 ? "14.5" : "16"));
+        nameT.setAttribute("font-size", isStart ? "19" : (st.landmark.length >= 6 ? "16" : (st.landmark.length === 5 ? "17.5" : "18")));
         nameT.setAttribute("font-weight", "900");
         nameT.setAttribute("fill", "#362034");
         nameT.textContent = st.landmark;
@@ -1458,23 +1473,23 @@
 
         // Special Event Pill (top-right)
         if (meta.badgeText) {
-          const bw = meta.badgeText.length > 2 ? 42 : 31;
+          const bw = meta.badgeText.length > 2 ? 46 : 34;
           const badge = document.createElementNS(ns, "rect");
-          badge.setAttribute("x", w / 2 - bw + 5);
-          badge.setAttribute("y", -h / 2 - 10);
+          badge.setAttribute("x", w / 2 - bw + 6);
+          badge.setAttribute("y", -h / 2 - 11);
           badge.setAttribute("width", bw);
-          badge.setAttribute("height", 20);
-          badge.setAttribute("rx", 10);
+          badge.setAttribute("height", 22);
+          badge.setAttribute("rx", 11);
           badge.setAttribute("fill", meta.badgeBg);
           badge.setAttribute("stroke", "#4a3548");
-          badge.setAttribute("stroke-width", "1.8");
+          badge.setAttribute("stroke-width", "1.9");
           g.appendChild(badge);
 
           const bTxt = document.createElementNS(ns, "text");
-          bTxt.setAttribute("x", w / 2 - bw / 2 + 5);
-          bTxt.setAttribute("y", -h / 2 + 4.2);
+          bTxt.setAttribute("x", w / 2 - bw / 2 + 6);
+          bTxt.setAttribute("y", -h / 2 + 4.5);
           bTxt.setAttribute("text-anchor", "middle");
-          bTxt.setAttribute("font-size", "11.5");
+          bTxt.setAttribute("font-size", "12.5");
           bTxt.setAttribute("font-weight", "900");
           bTxt.setAttribute("fill", "#ffffff");
           bTxt.textContent = meta.badgeText;
@@ -1503,13 +1518,13 @@
     function getClusterOffset(sameTilePlayers, myPlayerId) {
       const n = sameTilePlayers.length;
       const idx = sameTilePlayers.findIndex((p) => p.id === myPlayerId);
-      if (n <= 1) return { dx: 0, dy: -14 };
-      if (n === 2) return idx === 0 ? { dx: -25, dy: -14 } : { dx: 25, dy: -14 };
+      if (n <= 1) return { dx: 0, dy: -16 };
+      if (n === 2) return idx === 0 ? { dx: -27, dy: -16 } : { dx: 27, dy: -16 };
       if (n === 3) {
-        const pts = [{ dx: 0, dy: -32 }, { dx: -27, dy: 8 }, { dx: 27, dy: 8 }];
+        const pts = [{ dx: 0, dy: -35 }, { dx: -29, dy: 9 }, { dx: 29, dy: 9 }];
         return pts[idx] || { dx: 0, dy: 0 };
       }
-      const pts = [{ dx: -26, dy: -28 }, { dx: 26, dy: -28 }, { dx: -26, dy: 12 }, { dx: 26, dy: 12 }];
+      const pts = [{ dx: -28, dy: -30 }, { dx: 28, dy: -30 }, { dx: -28, dy: 13 }, { dx: 28, dy: 13 }];
       return pts[idx] || { dx: 0, dy: 0 };
     }
 
@@ -1527,7 +1542,7 @@
         const beacon = document.createElementNS(ns, "circle");
         beacon.setAttribute("cx", "0");
         beacon.setAttribute("cy", "0");
-        beacon.setAttribute("r", "30");
+        beacon.setAttribute("r", "32");
         beacon.setAttribute("fill", ch.beacon);
         beacon.setAttribute("opacity", "0.78");
         beacon.setAttribute("class", "anim-beacon");
@@ -1540,50 +1555,50 @@
         const whiteHalo = document.createElementNS(ns, "circle");
         whiteHalo.setAttribute("cx", "0");
         whiteHalo.setAttribute("cy", "0");
-        whiteHalo.setAttribute("r", "31");
+        whiteHalo.setAttribute("r", "33");
         whiteHalo.setAttribute("fill", "#ffffff");
         whiteHalo.setAttribute("stroke", "#2a1829");
-        whiteHalo.setAttribute("stroke-width", "3.4");
+        whiteHalo.setAttribute("stroke-width", "3.6");
         inner.appendChild(whiteHalo);
 
         const colorRing = document.createElementNS(ns, "circle");
         colorRing.setAttribute("cx", "0");
         colorRing.setAttribute("cy", "0");
-        colorRing.setAttribute("r", "26");
+        colorRing.setAttribute("r", "28");
         colorRing.setAttribute("fill", ch.bg);
         colorRing.setAttribute("stroke", ch.color);
-        colorRing.setAttribute("stroke-width", "3.4");
+        colorRing.setAttribute("stroke-width", "3.6");
         inner.appendChild(colorRing);
 
-        // Large Crisp Character SVG (46x46)
+        // Large Crisp Character SVG (50x50)
         const temp = document.createElement("div");
         temp.innerHTML = ch.svg.trim();
         const nestedSvg = temp.querySelector("svg");
         if (nestedSvg) {
-          nestedSvg.setAttribute("x", "-23");
-          nestedSvg.setAttribute("y", "-24");
-          nestedSvg.setAttribute("width", "46");
-          nestedSvg.setAttribute("height", "46");
+          nestedSvg.setAttribute("x", "-25");
+          nestedSvg.setAttribute("y", "-26");
+          nestedSvg.setAttribute("width", "50");
+          nestedSvg.setAttribute("height", "50");
           inner.appendChild(nestedSvg);
         }
 
         // Bold High-Contrast Name Pill Underneath
         const tag = document.createElementNS(ns, "rect");
-        tag.setAttribute("x", "-24");
-        tag.setAttribute("y", "20");
-        tag.setAttribute("width", "48");
-        tag.setAttribute("height", "17");
-        tag.setAttribute("rx", "8.5");
+        tag.setAttribute("x", "-26");
+        tag.setAttribute("y", "21");
+        tag.setAttribute("width", "52");
+        tag.setAttribute("height", "19");
+        tag.setAttribute("rx", "9.5");
         tag.setAttribute("fill", ch.color);
         tag.setAttribute("stroke", "#ffffff");
-        tag.setAttribute("stroke-width", "2.4");
+        tag.setAttribute("stroke-width", "2.6");
         inner.appendChild(tag);
 
         const tagTxt = document.createElementNS(ns, "text");
         tagTxt.setAttribute("x", "0");
-        tagTxt.setAttribute("y", "32.2");
+        tagTxt.setAttribute("y", "34.5");
         tagTxt.setAttribute("text-anchor", "middle");
-        tagTxt.setAttribute("font-size", "11");
+        tagTxt.setAttribute("font-size", "12");
         tagTxt.setAttribute("font-weight", "900");
         tagTxt.setAttribute("fill", "#ffffff");
         tagTxt.textContent = ch.shortName;
@@ -1591,15 +1606,15 @@
 
         // Bouncing Golden Pointer Arrow Above Active Player
         const pointerWrap = document.createElementNS(ns, "g");
-        pointerWrap.setAttribute("transform", "translate(0, -38)");
+        pointerWrap.setAttribute("transform", "translate(0, -40)");
         pointerWrap.setAttribute("opacity", "0");
         const pointerAnim = document.createElementNS(ns, "g");
         pointerAnim.setAttribute("class", "anim-pointer");
         const arrow = document.createElementNS(ns, "path");
-        arrow.setAttribute("d", "M -11 -12 L 11 -12 L 0 2 Z");
+        arrow.setAttribute("d", "M -12 -13 L 12 -13 L 0 2 Z");
         arrow.setAttribute("fill", "#fde047");
         arrow.setAttribute("stroke", "#2a1829");
-        arrow.setAttribute("stroke-width", "2.6");
+        arrow.setAttribute("stroke-width", "2.8");
         arrow.setAttribute("stroke-linejoin", "round");
         pointerAnim.appendChild(arrow);
         pointerWrap.appendChild(pointerAnim);
@@ -1927,16 +1942,16 @@
     }
 
     // =========================================================================
-    // 11. COMPACT PORTRAIT BOTTOM DOCK UI
+    // 11. ULTRA-SLIM SINGLE-ROW BOTTOM DOCK (TAP DICE LEFT + PLAYERS RIGHT)
     // =========================================================================
-    function addLog(text) {
-      $("travelTicker").textContent = text;
+    function addLog() {
+      // Bottom explanation text intentionally removed to maximize Taiwan map size
     }
 
     function renderPlayersPanel() {
       const panel = $("playersPanel");
       const cols = state.players.length <= 2 ? "grid-cols-2" : (state.players.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4");
-      panel.className = `grid ${cols} gap-1.5`;
+      panel.className = `flex-1 min-w-0 grid ${cols} gap-2 items-stretch`;
       panel.innerHTML = "";
 
       state.players.forEach((p, idx) => {
@@ -1944,36 +1959,53 @@
         const isCurrent = idx === state.currentIdx && !state.gameOver;
         const pct = Math.min(100, Math.round((p.pos / STATIONS.length) * 100));
         const st = p.pos >= STATIONS.length ? STATIONS[0] : STATIONS[p.pos];
+        const showInlineBoost = isCurrent && !p.isAI && !state.isBusy && state.mode === "adventure" && (p.coins >= 400 || state.boostActive);
 
         const row = document.createElement("div");
-        row.className = "rounded-xl px-2 py-1 border-2 transition-all flex items-center gap-1.5 min-w-0";
-        row.style.background = isCurrent ? ch.bg : "#ffffff";
-        row.style.borderColor = isCurrent ? "#4a3548" : "rgba(74,53,72,0.16)";
-        row.style.boxShadow = isCurrent ? "0 2.5px 0 #4a3548" : "none";
+        row.className = "rounded-2xl px-2.5 py-1.5 transition-all flex items-center gap-2 min-w-0";
+        row.style.border = isCurrent ? `3px solid ${ch.activeBorder}` : "2px solid rgba(74,53,72,0.16)";
+        row.style.background = isCurrent ? ch.activeBg : "#ffffff";
+        row.style.boxShadow = isCurrent ? `0 3px 0 ${ch.activeBorder}` : "none";
+        row.style.opacity = isCurrent ? "1" : "0.86";
 
         row.innerHTML = `
-          <div class="relative w-8 h-8 rounded-lg bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0">
+          <div class="relative w-10 h-10 rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">
             ${ch.svg}
-            ${isCurrent ? `<span class="absolute -top-1.5 -right-1.5 text-[11px]">✨</span>` : ""}
+            ${isCurrent ? `<span class="absolute -top-1.5 -right-1.5 text-xs">${p.isAI ? "🤖" : "✨"}</span>` : ""}
           </div>
-          <div class="min-w-0 flex-1">
+          <div class="min-w-0 flex-1 flex flex-col justify-center">
             <div class="flex items-center justify-between gap-1 leading-tight">
-              <span class="font-black text-xs text-[#4a3548] truncate">${p.name}${p.skipTurns > 0 ? "💤" : ""}</span>
-              <span class="text-[10px] font-black text-[#db2777] flex-shrink-0">${p.pos}/${STATIONS.length}</span>
+              <span class="font-black text-xs sm:text-sm text-[#362034] truncate">${p.name}${p.skipTurns > 0 ? "💤" : ""}</span>
+              <span class="text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>
             </div>
-            <div class="w-full h-1 bg-black/10 rounded-full overflow-hidden my-0.5">
+            <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden my-1">
               <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${ch.color};"></div>
             </div>
-            <div class="flex items-center justify-between text-[10px] font-bold text-[#6e526b] leading-tight gap-1">
-              <span class="truncate flex items-center gap-1">
-                <span class="inline-block w-2 h-2 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
+              <span class="truncate flex items-center gap-1 min-w-0">
+                <span class="inline-block w-2.5 h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
                 <span class="truncate">${p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
               </span>
-              ${state.mode === "adventure" ? `<span class="flex-shrink-0 text-amber-700">💰${p.coins}</span>` : ""}
+              <span class="flex items-center gap-1 flex-shrink-0">
+                ${state.mode === "adventure" ? `<span class="text-amber-800">💰${p.coins}</span>` : ""}
+                ${showInlineBoost ? `<button type="button" data-inline-boost="1" title="花400💰本次擲骰+2步" class="px-1.5 py-0.2 rounded-full border-[1.8px] border-[#4a3548] text-[10px] font-black leading-tight active:translate-y-0.5 transition ${state.boostActive ? "bg-green-300 text-[#234328]" : "bg-yellow-200 text-[#4a3548] hover:bg-yellow-300"}">${state.boostActive ? "✅+2" : "🚄+2"}</button>` : ""}
+              </span>
             </div>
           </div>
         `;
         panel.appendChild(row);
+      });
+
+      panel.querySelectorAll("[data-inline-boost]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = state.players[state.currentIdx];
+          if (!p || p.isAI || state.isBusy || state.mode !== "adventure") return;
+          if (state.boostActive) { state.boostActive = false; p.coins += 400; Sound.click(); }
+          else if (p.coins >= 400) { state.boostActive = true; p.coins -= 400; Sound.boost(); }
+          renderPlayersPanel();
+          updateTurnControls();
+        });
       });
 
       $("roundCounter").textContent = `第 ${state.round} 回合`;
@@ -1981,47 +2013,18 @@
 
     function updateTurnControls() {
       const p = state.players[state.currentIdx];
-      if (!p) return;
+      const diceBtn = $("diceTray");
+      if (!p || !diceBtn) return;
       const ch = getChar(p.charId);
 
-      $("turnBanner").style.background = ch.bg;
-      $("turnAvatarMini").innerHTML = ch.svg;
-      $("turnTitle").textContent = state.gameOver ? "🏆 環島冠軍誕生！" : `輪到 ${p.name}！`;
-
-      const rollBtn = $("btnRollDice");
-      const boostBtn = $("btnBuyBoost");
-
-      if (state.gameOver) {
-        rollBtn.disabled = true;
-        boostBtn.classList.add("hidden");
-        return;
-      }
-
-      if (p.isAI) {
-        rollBtn.disabled = true;
-        $("rollBtnText").textContent = `🤖 ${p.name} 思考中...`;
-        boostBtn.classList.add("hidden");
-      } else {
-        rollBtn.disabled = state.isBusy;
-        $("rollBtnText").textContent = state.isBusy
-          ? "環島前進中..."
-          : (state.boostActive ? `${p.name} 擲骰子（🚄+2步）！` : `${p.name} 擲骰子！`);
-
-        if (state.mode === "adventure" && !state.isBusy) {
-          boostBtn.classList.remove("hidden");
-          const canAfford = p.coins >= 400;
-          boostBtn.disabled = !canAfford && !state.boostActive;
-          if (state.boostActive) {
-            $("boostBtnLabel").textContent = "✅ 已用高鐵+2（取消）";
-            boostBtn.className = "flex-shrink-0 px-2.5 py-0.5 rounded-full border-2 border-[#4a3548] bg-gradient-to-r from-[#bbf7d0] to-[#4ade80] font-black text-[11px] text-[#4a3548] shadow-sm transition";
-          } else {
-            $("boostBtnLabel").textContent = "🚄 高鐵+2 (-400💰)";
-            boostBtn.className = `flex-shrink-0 px-2.5 py-0.5 rounded-full border-2 border-[#4a3548] bg-gradient-to-r from-[#fef08a] to-[#fde047] font-black text-[11px] text-[#4a3548] shadow-sm transition ${!canAfford ? "opacity-45 cursor-not-allowed" : "hover:brightness-105"}`;
-          }
-        } else {
-          boostBtn.classList.add("hidden");
-        }
-      }
+      const canHumanRoll = !state.gameOver && !state.isBusy && !p.isAI;
+      diceBtn.disabled = !canHumanRoll;
+      diceBtn.classList.toggle("dice-ready", canHumanRoll);
+      diceBtn.style.background = canHumanRoll ? ch.activeBg : "#f8fafc";
+      diceBtn.style.borderColor = canHumanRoll ? ch.activeBorder : "#4a3548";
+      diceBtn.title = canHumanRoll
+        ? (state.boostActive ? `${p.name} 點擊擲骰（🚄+2步）` : `${p.name} 點擊擲骰！`)
+        : (state.gameOver ? "環島完成！" : "移動中...");
     }
 
     // =========================================================================
@@ -2409,19 +2412,8 @@
       btn.addEventListener("click", () => { Sound.click(); state.mode = btn.dataset.mode; renderSetup(); });
     });
     $("btnStartGame").addEventListener("click", () => { Sound.boost(); startGame(); });
-    $("btnRollDice").addEventListener("click", () => {
+    $("diceTray").addEventListener("click", () => {
       if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) executeTurn();
-    });
-    $("diceStage").addEventListener("click", () => {
-      if (!state.isBusy && !state.gameOver && !state.players[state.currentIdx]?.isAI) executeTurn();
-    });
-    $("btnBuyBoost").addEventListener("click", () => {
-      const p = state.players[state.currentIdx];
-      if (!p || p.isAI || state.isBusy || state.mode !== "adventure") return;
-      if (state.boostActive) { state.boostActive = false; p.coins += 400; Sound.click(); }
-      else if (p.coins >= 400) { state.boostActive = true; p.coins -= 400; Sound.boost(); }
-      renderPlayersPanel();
-      updateTurnControls();
     });
     $("btnSound").addEventListener("click", () => {
       const on = Sound.toggle();
