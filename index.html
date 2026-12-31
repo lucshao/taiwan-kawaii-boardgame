@@ -1291,7 +1291,8 @@
         speak,
         announceFirstStart(player) {
           if (!player) return Promise.resolve(false);
-          return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 260 });
+          speak("看誰先完成環島回到家！", { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 280 });
+          return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: false, gapAfter: 260 });
         },
         announceTurn(player) {
           if (!player) return Promise.resolve(false);
@@ -2925,7 +2926,7 @@
         banner.style.opacity = "0";
         banner.style.transform = "translate(-50%, -10px)";
         setTimeout(() => banner.remove(), 360);
-      }, 2200);
+      }, 3400);
     }
 
     function startGame() {
