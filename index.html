@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
-  <link rel="stylesheet" href="./tailwind.css?v=19" />
+  <link rel="stylesheet" href="./tailwind.css?v=20" />
   <style>
     * {
       box-sizing: border-box;
@@ -529,7 +529,7 @@
             </button>
             <button type="button" data-mode="gourmet" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
               <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
-              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">集名產拼高分</div>
+              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">8回合雙倍名店</div>
             </button>
             <button type="button" data-mode="adventure" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
               <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">💰 旅費模式</div>
@@ -763,9 +763,12 @@
       </div>
 
       <!-- Gourmet Mode Food Stamp Box -->
-      <div id="eventFoodBox" class="hidden flex items-center justify-center gap-2 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fef3c7] border-2 border-[#d97706] rounded-2xl px-3 sm:px-3.5 py-2 mb-2.5 sm:mb-3 text-xs sm:text-sm font-black text-[#78350f]">
-        <span id="eventFoodIcon" class="text-xl sm:text-2xl">🍱</span>
-        <span id="eventFoodText"></span>
+      <div id="eventFoodBox" class="hidden flex flex-col items-center justify-center gap-1 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fef3c7] border-2 border-[#d97706] rounded-2xl px-3 sm:px-3.5 py-2 mb-2.5 sm:mb-3 text-xs sm:text-sm font-black text-[#78350f]">
+        <div class="flex items-center justify-center gap-2">
+          <span id="eventFoodIcon" class="text-xl sm:text-2xl">🍱</span>
+          <span id="eventFoodText"></span>
+        </div>
+        <div id="eventFoodCombo" class="hidden text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-black shadow-sm"></div>
       </div>
 
       <p id="eventBody" class="text-xs sm:text-sm font-bold text-[#5d455b] bg-[#fff7fb] border-2 border-[#4a3548]/15 rounded-2xl p-2.5 sm:p-3 leading-relaxed mb-2.5 sm:mb-3"></p>
@@ -883,8 +886,12 @@
           點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先回到森林之星就是冠軍！</strong>
         </div>
         <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（新增玩法！）</div>
-          每個縣市都藏著一道經典台灣名產（豆花、火雞肉飯、肉圓、珍奶、小籠包、麻糬…），走到新景點就自動收集美食得分！當首位旅人回到森林之星時獲得 <strong>完賽加分 +5 分</strong>，最後由<strong>美食總分最高</strong>的玩家勇奪環島美食王！
+          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（8 回合吃到飽！）</div>
+          <ul class="space-y-1 list-none pl-0">
+            <li>🔄 <strong>8 回合繞圈巡迴</strong>：不以誰先回家結束，每人玩滿 <strong>8 回合</strong>純比總分！每繞完一圈經過森林之星再加 <strong>+2 分</strong>。</li>
+            <li>⭐ <strong>人氣名店 ×2</strong>：每局在北中南東各隨機標記 1 間 <strong>⭐×2 人氣名店</strong>（共 4 間），吃到直接<strong>雙倍積分</strong>！</li>
+            <li>🇹🇼 <strong>北中南東吃透透套餐</strong>：集滿 <strong>3 區額外 +5 分</strong>、集滿全部 <strong>4 區再 +10 分</strong>（大滿貫共 +15 分），隨時逆轉奪冠！</li>
+          </ul>
         </div>
         <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
           <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
@@ -1150,68 +1157,77 @@
     // =========================================================================
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
+    const GOURMET_MAX_ROUNDS = 8;
+    const REGION_ORDER = ["north", "central", "south", "east"];
+    const REGION_META = {
+      north:   { label: "北", full: "北區", bg: "#bae6fd", border: "#0284c7", text: "#0c4a6e" },
+      central: { label: "中", full: "中區", bg: "#fde68a", border: "#d97706", text: "#78350f" },
+      south:   { label: "南", full: "南區", bg: "#fecdd3", border: "#e11d48", text: "#881337" },
+      east:    { label: "東", full: "東區", bg: "#ddd6fe", border: "#7c3aed", text: "#4c1d95" }
+    };
+
     const STATIONS = [
-      { id: 0,  countyId: "E", county: "高雄市", fill: "#ff9aa2", landmark: "森林之星",     svgKey: "foreststar", ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
+      { id: 0,  countyId: "E", county: "高雄市", region: "south",   fill: "#ff9aa2", landmark: "森林之星",     svgKey: "foreststar", ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
         food: "橋頭肉包＆珍奶", foodIcon: "🥟", foodPts: 2,
         intro: "森林之星是高雄市橋頭區獨具一格的地標，也被公認為恩佐跟加佑這兩隻小豬仔最溫暖的豬窩！",
         desc: "從最溫暖的森林之星起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
-      { id: 1,  countyId: "D", county: "台南市", fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
+      { id: 1,  countyId: "D", county: "台南市", region: "south",   fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
         food: "安平豆花布丁", foodIcon: "🍮", foodPts: 2,
         intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
         desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
-      { id: 2,  countyId: "Q", county: "嘉義縣", fill: "#a3d977", landmark: "阿里山",       svgKey: "alishan",    ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
+      { id: 2,  countyId: "Q", county: "嘉義縣", region: "south",   fill: "#a3d977", landmark: "阿里山",       svgKey: "alishan",    ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
         food: "嘉義火雞肉飯", foodIcon: "🍗", foodPts: 3,
         intro: "享譽國際的高山森林勝地，以「日出、雲海、晚霞、森林、高山小火車」五奇聞名。春天滿山粉紅櫻花綻放，搭著紅色小火車穿梭神木間超夢幻！",
         desc: "在阿里山迎著曙光搭小火車穿越雲海，順風加速前進 2 步！" },
-      { id: 3,  countyId: "P", county: "雲林縣", fill: "#c792ea", landmark: "北港朝天宮",   svgKey: "beigang",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
+      { id: 3,  countyId: "P", county: "雲林縣", region: "central", fill: "#c792ea", landmark: "北港朝天宮",   svgKey: "beigang",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
         food: "北港鴨肉飯", foodIcon: "🦆", foodPts: 2,
         intro: "建於清康熙年間的國定古蹟，是台灣歷史最悠久的媽祖信仰中心之一。華麗剪黏屋脊、精雕木構與熱鬧老街美食，洋溢滿滿在地人情味！",
         desc: "在北港朝天宮虔誠祈福求好運，抽一張「環島運氣卡」！" },
-      { id: 4,  countyId: "N", county: "彰化縣", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",      ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
+      { id: 4,  countyId: "N", county: "彰化縣", region: "central", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",      ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
         food: "彰化脆皮肉圓", foodIcon: "🍘", foodPts: 3,
         intro: "高約 22 公尺的莊嚴黑色釋迦牟尼大佛坐落山頭，是台灣最具代表性的宗教名勝之一。從佛前廣場能遠眺廣闊平原與金色夕陽！",
         desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
-      { id: 5,  countyId: "M", county: "南投縣", fill: "#6ee7b7", landmark: "日月潭",       svgKey: "sunmoon",    ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
+      { id: 5,  countyId: "M", county: "南投縣", region: "central", fill: "#6ee7b7", landmark: "日月潭",       svgKey: "sunmoon",    ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
         food: "阿婆香菇茶葉蛋", foodIcon: "🥚", foodPts: 2,
         intro: "台灣面積最大的天然高山湖泊，以拉魯島為界，北半湖形如日輪、南半湖狀似月鉤。群山環抱碧綠湖水，搭船遊湖與環湖單車道都美如仙境！",
         desc: "漫遊如詩如畫的日月潭超好運，獲得「再擲一次」機會！" },
-      { id: 6,  countyId: "B", county: "台中市", fill: "#7dd3fc", landmark: "台中歌劇院",   svgKey: "opera",      ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
+      { id: 6,  countyId: "B", county: "台中市", region: "central", fill: "#7dd3fc", landmark: "台中歌劇院",   svgKey: "opera",      ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
         food: "台中珍珠奶茶", foodIcon: "🧋", foodPts: 3,
         intro: "由建築大師伊東豊雄設計的世界級藝術殿堂，整座建築以流暢有機的無樑柱「曲牆」與「壺中居」美聲涵洞聞名，被譽為世界九大新地標！",
         desc: "在夢幻曲牆建築台中歌劇院欣賞演出試手氣，抽一張「環島運氣卡」！" },
-      { id: 7,  countyId: "K", county: "苗栗縣", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng",   ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
+      { id: 7,  countyId: "K", county: "苗栗縣", region: "central", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng",   ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
         food: "大湖甜滋滋草莓", foodIcon: "🍓", foodPts: 3,
         intro: "又稱魚藤坪斷橋，由紅磚與糯米灰漿精工砌成，曾被譽為台灣鐵路藝術極品。歷經地震後長滿青翠樹根的紅磚拱橋依然壯麗迷人！",
         desc: "走到斷橋發現前方沒路啦！只好繞道回頭倒退 2 步！" },
-      { id: 8,  countyId: "J", county: "新竹縣", fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",     ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
+      { id: 8,  countyId: "J", county: "新竹縣", region: "north",   fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",     ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
         food: "內灣野薑花粽", foodIcon: "🍙", foodPts: 2,
         intro: "橫跨清澈油羅溪的雙橋墩大吊橋，全長 147 公尺，走起來微微晃動充滿樂趣。橋旁就是熱鬧山城老街，能品嚐野薑花粽與擂茶！",
         desc: "走過山谷大吊橋吃熱騰騰野薑花粽，輕鬆收集地標戳章！" },
-      { id: 9,  countyId: "H", county: "桃園市", fill: "#bef264", landmark: "石門水庫",     svgKey: "shimen",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
+      { id: 9,  countyId: "H", county: "桃園市", region: "north",   fill: "#bef264", landmark: "石門水庫",     svgKey: "shimen",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
         food: "石門活魚三吃", foodIcon: "🐟", foodPts: 3,
         intro: "北台灣重要的多功能水庫，擁有氣勢壯觀的溢洪道大壩與碧綠寬闊湖景。四季景色迷人，秋冬滿山楓紅映照湖面，還能品嚐特色活魚料理！",
         desc: "在風景壯闊的石門水庫大壩賞湖試手氣，抽一張「環島運氣卡」！" },
-      { id: 10, countyId: "F", county: "新北市", fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",     ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
+      { id: 10, countyId: "F", county: "新北市", region: "north",   fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",     ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
         food: "萬里鮮甜螃蟹", foodIcon: "🦀", foodPts: 3,
         intro: "歷經數千年海浪與東北季風雕塑而成的奇特蕈狀岩，從側面看宛如優雅高貴的女王頭像，周邊還有燭台石、仙女鞋等大自然鬼斧神工！",
         desc: "在北海岸奇岩女王頭前留影打卡，欣賞大自然的藝術傑作！" },
-      { id: 11, countyId: "A", county: "台北市", fill: "#fb7185", landmark: "101大樓",      speechLandmark: "一零一大樓", svgKey: "t101",       ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
+      { id: 11, countyId: "A", county: "台北市", region: "north",   fill: "#fb7185", landmark: "101大樓",      speechLandmark: "一零一大樓", svgKey: "t101",       ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
         food: "台北爆汁小籠包", foodIcon: "🥟", foodPts: 4,
         intro: "高達 508 公尺的竹節造型摩天大樓，象徵節節高升，曾蟬聯世界第一高樓。高空觀景台與巨大的金色風阻尼球是全台最閃耀的天際線！",
         desc: "登上全台最高地標好運加倍！獲得「再擲一次」機會！" },
-      { id: 12, countyId: "G", county: "宜蘭縣", fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
+      { id: 12, countyId: "G", county: "宜蘭縣", region: "north",   fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
         food: "三星香酥蔥油餅", foodIcon: "🥞", foodPts: 2,
         intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
         desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
-      { id: 13, countyId: "U", county: "花蓮縣", fill: "#d8b4fe", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
+      { id: 13, countyId: "U", county: "花蓮縣", region: "east",    fill: "#d8b4fe", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
         food: "花蓮手工麻糬", foodIcon: "🍡", foodPts: 3,
         intro: "世界級的大理石峽谷自然奇景，由立霧溪數百萬年切鑿出高聳陡峭的壯麗斷崖。經典紅金大牌坊、高聳峭壁與碧綠溪水令人嘆為觀止！",
         desc: "穿梭壯麗的太魯閣大理石峽谷，抽一張「環島運氣卡」！" },
-      { id: 14, countyId: "V", county: "台東縣", fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
+      { id: 14, countyId: "V", county: "台東縣", region: "east",    fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
         food: "台東甜蜜蜜釋迦", foodIcon: "🍈", foodPts: 3,
         intro: "由離岸小島與珊瑚礁海岸構成的東海岸勝景，最醒目的是橫跨碧海、如巨龍般起伏的八拱跨海步橋，更是迎接太平洋第一道曙光的絕佳聖地！",
         desc: "走過三仙台八拱跨海步橋迎向曙光！搶先前進 1 步逼近終點！" },
-      { id: 15, countyId: "T", county: "屏東縣", fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",    ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
+      { id: 15, countyId: "T", county: "屏東縣", region: "south",   fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",    ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
         food: "屏東愛文芒果冰", foodIcon: "🥭", foodPts: 4,
         intro: "聳立在台灣最南端岬角的純白燈塔，建於 1883 年，因燈光射程極遠而被譽為「東亞之光」。周圍環繞椰林草原與湛藍大海！",
         desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
@@ -1506,7 +1522,10 @@
         speak,
         announceFirstStart(player) {
           if (!player) return Promise.resolve(false);
-          speak("看誰先完成環島回到家！", { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 280 });
+          const introLine = state.mode === "gourmet"
+            ? "八回合環島美食大挑戰，看誰吃最多成為美食王！"
+            : "看誰先完成環島回到家！";
+          speak(introLine, { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 280 });
           return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: false, gapAfter: 260 });
         },
         announceTurn(player) {
@@ -1542,7 +1561,10 @@
         },
         announceVictory(winner) {
           if (!winner) return Promise.resolve(false);
-          return speak(`恭喜${winner.name}勝利！`, { rate: 1.0, pitch: 1.18, interrupt: true, gapAfter: 220 });
+          const line = state.mode === "gourmet"
+            ? `恭喜${winner.name}獲得環島美食王勝利！`
+            : `恭喜${winner.name}勝利！`;
+          return speak(line, { rate: 1.0, pitch: 1.18, interrupt: true, gapAfter: 220 });
         }
       };
     })();
@@ -1556,6 +1578,7 @@
       exactFinish: false,
       enableRps: true,
       enableRescue: true,
+      gourmetHotspots: new Set(),
       setupSlots: [
         { charId: "kuromi", name: "庫洛米",   isAI: false },
         { charId: "kitty",  name: "凱蒂貓",   isAI: false },
@@ -1597,6 +1620,13 @@
         btn.style.borderColor = active ? "#4a3548" : "rgba(74,53,72,0.28)";
         btn.style.boxShadow = active ? "0 4px 0 #4a3548" : "0 2px 0 rgba(74,53,72,0.1)";
       });
+
+      const exactEl = $("exactFinishToggle");
+      if (exactEl) {
+        const isGourmet = state.mode === "gourmet";
+        exactEl.disabled = isGourmet;
+        if (exactEl.parentElement) exactEl.parentElement.style.opacity = isGourmet ? "0.45" : "1";
+      }
 
       const grid = $("setupPlayersGrid");
       grid.innerHTML = "";
@@ -1831,6 +1861,7 @@
       STATIONS.forEach((st, i) => {
         const meta = getBadgeMeta(st);
         const isStart = st.type === "start";
+        const isHotspot = state.mode === "gourmet" && state.gourmetHotspots.has(i);
         const w = isStart ? 130 : (st.landmark.length >= 6 ? 138 : (st.landmark.length === 5 ? 128 : 118));
         const h = isStart ? 94 : 88;
 
@@ -1846,9 +1877,9 @@
         rect.setAttribute("width", w);
         rect.setAttribute("height", h);
         rect.setAttribute("rx", isStart ? 22 : 19);
-        rect.setAttribute("fill", meta.pillBg);
-        rect.setAttribute("stroke", meta.stroke);
-        rect.setAttribute("stroke-width", isStart ? "3.8" : "3");
+        rect.setAttribute("fill", isHotspot ? "#fffbeb" : meta.pillBg);
+        rect.setAttribute("stroke", isHotspot ? "#d97706" : meta.stroke);
+        rect.setAttribute("stroke-width", isHotspot ? "4" : (isStart ? "3.8" : "3"));
         g.appendChild(rect);
 
         // County color tint pill behind giant landmark name
@@ -1929,6 +1960,33 @@
           g.appendChild(bTxt);
         }
 
+        // Gourmet King Popular Hotspot ⭐×2 Badge (mid-right edge, zero collision!)
+        if (isHotspot) {
+          const hw = 48;
+          const hx = w / 2 - hw + 8;
+          const hy = -10;
+          const hRect = document.createElementNS(ns, "rect");
+          hRect.setAttribute("x", hx);
+          hRect.setAttribute("y", hy);
+          hRect.setAttribute("width", hw);
+          hRect.setAttribute("height", 22);
+          hRect.setAttribute("rx", 11);
+          hRect.setAttribute("fill", "#fef08a");
+          hRect.setAttribute("stroke", "#b45309");
+          hRect.setAttribute("stroke-width", "2.1");
+          g.appendChild(hRect);
+
+          const hTxt = document.createElementNS(ns, "text");
+          hTxt.setAttribute("x", hx + hw / 2);
+          hTxt.setAttribute("y", hy + 15.2);
+          hTxt.setAttribute("text-anchor", "middle");
+          hTxt.setAttribute("font-size", "13");
+          hTxt.setAttribute("font-weight", "900");
+          hTxt.setAttribute("fill", "#92400e");
+          hTxt.textContent = "★×2";
+          g.appendChild(hTxt);
+        }
+
         g.addEventListener("click", () => { Sound.click(); showTilePopover(st); });
         stationsLayer.appendChild(g);
       });
@@ -1940,9 +1998,16 @@
         ? `${customPrefix}・${st.landmark}`
         : `${st.id === 0 ? "★ 起點＆終點" : `第 ${st.id} 站`}・${st.landmark}`;
       const meta = getBadgeMeta(st);
-      $("popTileEffect").textContent = meta.badgeText
-        ? `✨ 站點特色：${meta.badgeText}`
-        : (state.mode === "adventure" ? `📍 台灣知名景點（旅費 +${st.coin}💰）` : "📍 台灣知名景點簡介");
+      if (state.mode === "gourmet") {
+        const reg = REGION_META[st.region];
+        const isHot = state.gourmetHotspots.has(st.id);
+        const pts = st.foodPts * (isHot ? 2 : 1);
+        $("popTileEffect").textContent = `${st.foodIcon} [${reg.full}] ${st.food}（+${pts}分${isHot ? " ⭐人氣名店×2！" : ""}）${meta.badgeText ? ` • ${meta.badgeText}` : ""}`;
+      } else {
+        $("popTileEffect").textContent = meta.badgeText
+          ? `✨ 站點特色：${meta.badgeText}`
+          : (state.mode === "adventure" ? `📍 台灣知名景點（旅費 +${st.coin}💰）` : "📍 台灣知名景點簡介");
+      }
       $("popTileDesc").textContent = st.intro || st.desc;
       $("tilePopover").classList.remove("hidden");
     }
@@ -2228,6 +2293,36 @@
     async function movePlayerSteps(player, steps) {
       const dir = steps >= 0 ? 1 : -1;
       const count = Math.abs(steps);
+      let gainedLapBonus = 0;
+
+      if (state.mode === "gourmet") {
+        for (let s = 0; s < count; s++) {
+          const prevPos = player.pos;
+          if (dir > 0) {
+            const nextPos = (prevPos + 1) % STATIONS.length;
+            player.pos = nextPos;
+            player.totalSteps = (player.totalSteps || 0) + 1;
+            await animateSingleHop(player, prevPos, nextPos, s);
+            const completedLaps = Math.floor(player.totalSteps / STATIONS.length);
+            if (nextPos === 0 && completedLaps > (player.laps || 0)) {
+              player.laps = completedLaps;
+              player.foodScore += 2;
+              player.lapBonus = (player.lapBonus || 0) + 2;
+              gainedLapBonus += 2;
+              Sound.boost();
+            }
+          } else {
+            if ((player.totalSteps || 0) <= 0) break;
+            const nextPos = (prevPos - 1 + STATIONS.length) % STATIONS.length;
+            player.pos = nextPos;
+            player.totalSteps = Math.max(0, (player.totalSteps || 0) - 1);
+            await animateSingleHop(player, prevPos, nextPos, s);
+          }
+        }
+        highlightStation(null);
+        syncAllTokenPositions(true);
+        return gainedLapBonus;
+      }
 
       for (let s = 0; s < count; s++) {
         const prevPos = player.pos;
@@ -2263,6 +2358,7 @@
 
       highlightStation(null);
       syncAllTokenPositions(true);
+      return 0;
     }
 
     // =========================================================================
@@ -2405,7 +2501,9 @@
       state.players.forEach((p, idx) => {
         const ch = getChar(p.charId);
         const isCurrent = idx === state.currentIdx && !state.gameOver;
-        const pct = Math.min(100, Math.round((p.pos / STATIONS.length) * 100));
+        const pct = state.mode === "gourmet"
+          ? Math.min(100, Math.round((p.foods.length / STATIONS.length) * 100))
+          : Math.min(100, Math.round((p.pos / STATIONS.length) * 100));
         const st = p.pos >= STATIONS.length ? STATIONS[0] : STATIONS[p.pos];
         const showInlineBoost = isCurrent && !p.isAI && !state.isBusy && state.mode === "adventure" && (p.coins >= 400 || state.boostActive);
         const showRescueBadge = isCurrent && state.rescueActive;
@@ -2431,6 +2529,14 @@
           }
         }
 
+        const topRightMeta = state.mode === "gourmet"
+          ? `<span class="flex items-center gap-0.5 flex-shrink-0">${REGION_ORDER.map((r) => {
+              const rm = REGION_META[r];
+              const has = p.regions && p.regions.has(r);
+              return `<span class="px-1 rounded text-[8.5px] sm:text-[9.5px] font-black leading-tight" style="background:${has ? rm.bg : "rgba(74,53,72,0.08)"};color:${has ? rm.text : "rgba(74,53,72,0.38)"};border:1px solid ${has ? rm.border : "transparent"}">${rm.label}</span>`;
+            }).join("")}</span>`
+          : `<span class="text-[10px] sm:text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>`;
+
         row.innerHTML = `
           <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">
             ${ch.svg}
@@ -2439,7 +2545,7 @@
           <div class="min-w-0 flex-1 flex flex-col justify-center">
             <div class="flex items-center justify-between gap-1 leading-tight">
               <span class="font-black text-[11px] sm:text-sm text-[#362034] truncate">${p.name}${p.skipTurns > 0 ? "💤" : ""}</span>
-              <span class="text-[10px] sm:text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>
+              ${topRightMeta}
             </div>
             <div class="w-full h-1 sm:h-1.5 bg-black/10 rounded-full overflow-hidden my-0.5 sm:my-1">
               <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${ch.color};"></div>
@@ -2447,7 +2553,7 @@
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
               <span class="truncate flex items-center gap-1 min-w-0">
                 <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
-                <span class="truncate">${p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
+                <span class="truncate">${state.mode !== "gourmet" && p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
               </span>
               <span class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
                 ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
@@ -2473,7 +2579,20 @@
         });
       });
 
-      $("roundCounter").textContent = `第 ${state.round} 回合`;
+      const rc = $("roundCounter");
+      if (state.mode === "gourmet") {
+        const curR = Math.min(state.round, GOURMET_MAX_ROUNDS);
+        const isLast = curR === GOURMET_MAX_ROUNDS;
+        rc.textContent = isLast ? `最後 ${curR}/${GOURMET_MAX_ROUNDS} 回合🔥` : `第 ${curR}/${GOURMET_MAX_ROUNDS} 回合`;
+        rc.style.background = isLast ? "#fee2e2" : "#fef3c7";
+        rc.style.color = isLast ? "#b91c1c" : "#92400e";
+        rc.style.borderColor = isLast ? "#f87171" : "#fbbf24";
+      } else {
+        rc.textContent = `第 ${state.round} 回合`;
+        rc.style.background = "";
+        rc.style.color = "";
+        rc.style.borderColor = "";
+      }
     }
 
     function updateTurnControls() {
@@ -2496,14 +2615,51 @@
     // =========================================================================
     // 12. EVENT MODAL, GOURMET COLLECTOR, CATCH-UP RESCUE & SAME-TILE RPS DUEL
     // =========================================================================
-    function collectFood(player, st) {
+    function collectFood(player, st, lapBonusGained = 0) {
       if (state.mode !== "gourmet" || !player || !st || !st.food) return null;
+      const isHotspot = state.gourmetHotspots.has(st.id);
+      const earnedPts = st.foodPts * (isHotspot ? 2 : 1);
+      const regMeta = REGION_META[st.region];
+      const bonuses = [];
+      let isNew = false;
+
       if (!player.foods.includes(st.id)) {
+        isNew = true;
         player.foods.push(st.id);
-        player.foodScore += st.foodPts;
-        return { isNew: true, icon: st.foodIcon, text: `美食 GET！${st.food}（+${st.foodPts} 分）` };
+        player.foodScore += earnedPts;
       }
-      return { isNew: false, icon: st.foodIcon, text: `回味美食：${st.food}（已收集過囉！）` };
+
+      if (st.region && player.regions && !player.regions.has(st.region)) {
+        player.regions.add(st.region);
+        if (player.regions.size === 3 && !player.regionBonus3) {
+          player.regionBonus3 = true;
+          player.foodScore += 5;
+          bonuses.push("🎉 集滿 3 區美食 +5 分！");
+        } else if (player.regions.size === 4 && !player.regionBonus4) {
+          player.regionBonus4 = true;
+          player.foodScore += 10;
+          bonuses.push("🇹🇼 北中南東吃透透大滿貫 +10 分！");
+        }
+      }
+
+      if (lapBonusGained > 0) {
+        bonuses.push(`🏠 繞島一圈 +${lapBonusGained} 分！`);
+      }
+
+      const text = isNew
+        ? (isHotspot
+            ? `⭐ 人氣名店×2！${st.food}（+${earnedPts} 分・${regMeta.full}）`
+            : `美食 GET！${st.food}（+${earnedPts} 分・${regMeta.full}）`)
+        : `回味美食：${st.food}（已收集過囉！）`;
+
+      return {
+        isNew,
+        isHotspot,
+        earnedPts: isNew ? earnedPts : 0,
+        icon: st.foodIcon,
+        text,
+        comboText: bonuses.join(" ")
+      };
     }
 
     let rescueBannerTimer = null;
@@ -2514,7 +2670,9 @@
       const banner = document.createElement("div");
       banner.id = "rescueBanner";
       banner.className = "pointer-events-none fixed top-12 sm:top-14 inset-x-0 mx-auto w-fit max-w-[92vw] z-50 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full border-[3px] border-[#047857] bg-gradient-to-r from-[#a7f3d0] via-[#fef08a] to-[#a7f3d0] font-black text-xs sm:text-sm text-[#14532d] shadow-lg anim-pop text-center";
-      banner.textContent = `🚄 高鐵落後救援！${player.name} 本次擲骰免費 +2 步！`;
+      banner.textContent = state.mode === "gourmet"
+        ? `🚄 高鐵美食救援！${player.name} 本次擲骰免費 +2 步！`
+        : `🚄 高鐵落後救援！${player.name} 本次擲骰免費 +2 步！`;
       document.body.appendChild(banner);
       rescueBannerTimer = setTimeout(() => {
         banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
@@ -2527,9 +2685,16 @@
     function activateRescueIfNeeded(player) {
       state.rescueActive = false;
       if (!state.enableRescue || !player || state.gameOver || player.skipTurns > 0) return null;
-      if (player.pos >= STATIONS.length - 1) return null;
-      const maxPos = Math.max(...state.players.map((p) => p.pos));
-      if (maxPos - player.pos >= 4) {
+      let shouldRescue = false;
+      if (state.mode === "gourmet") {
+        const maxScore = Math.max(...state.players.map((p) => p.foodScore));
+        shouldRescue = (maxScore - player.foodScore) >= 6;
+      } else {
+        if (player.pos >= STATIONS.length - 1) return null;
+        const maxPos = Math.max(...state.players.map((p) => p.pos));
+        shouldRescue = (maxPos - player.pos) >= 4;
+      }
+      if (shouldRescue) {
         state.rescueActive = true;
         renderPlayersPanel();
         updateTurnControls();
@@ -2558,11 +2723,19 @@
       }
 
       const foodBox = $("eventFoodBox");
+      const foodCombo = $("eventFoodCombo");
       if (foodNotice) {
         $("eventFoodIcon").textContent = foodNotice.icon || "🍱";
         $("eventFoodText").textContent = foodNotice.text;
+        if (foodNotice.comboText) {
+          foodCombo.textContent = foodNotice.comboText;
+          foodCombo.classList.remove("hidden");
+        } else {
+          foodCombo.classList.add("hidden");
+        }
         foodBox.classList.remove("hidden");
       } else {
+        foodCombo.classList.add("hidden");
         foodBox.classList.add("hidden");
       }
 
@@ -2766,8 +2939,10 @@
 
     async function maybeRunRpsDuel(player) {
       if (!state.enableRps || state.gameOver || !player) return false;
-      if (player.pos <= 0 || player.pos >= STATIONS.length) return false;
-      const opp = state.players.find((o) => o.id !== player.id && o.pos === player.pos);
+      const isGourmet = state.mode === "gourmet";
+      if (!isGourmet && (player.pos <= 0 || player.pos >= STATIONS.length)) return false;
+      if (isGourmet && player.pos === 0 && (player.totalSteps || 0) === 0) return false;
+      const opp = state.players.find((o) => o.id !== player.id && o.pos === player.pos && (!isGourmet || o.pos !== 0 || (o.totalSteps || 0) > 0));
       if (!opp) return false;
 
       const st = STATIONS[player.pos];
@@ -2778,31 +2953,32 @@
       await winSpeech;
       if (state.gameOver) return true;
 
-      await movePlayerSteps(winner, 1);
+      const duelLap = await movePlayerSteps(winner, 1);
       renderPlayersPanel();
-      if (winner.pos >= STATIONS.length) {
+      if (!isGourmet && winner.pos >= STATIONS.length) {
         triggerVictory(winner);
         return true;
       }
-      const afterSpeech = showSecondaryArrivalIntro(winner);
+      const afterSpeech = showSecondaryArrivalIntro(winner, duelLap);
       await afterSpeech;
       if (state.gameOver) return true;
       await sleep(220);
       return false;
     }
 
-    function showSecondaryArrivalIntro(player) {
+    function showSecondaryArrivalIntro(player, lapBonusGained = 0) {
       if (player.pos >= 0 && player.pos < STATIONS.length) {
         const destSt = STATIONS[player.pos];
         if (!player.visited.has(destSt.id)) {
           player.visited.add(destSt.id);
           player.stamps++;
         }
-        const foodRes = collectFood(player, destSt);
+        const foodRes = collectFood(player, destSt, lapBonusGained);
         renderPlayersPanel();
+        const extraCombo = foodRes && foodRes.comboText ? `・${foodRes.comboText}` : "";
         const prefix = foodRes && foodRes.isNew
-          ? `📍 ${player.name} 抵達・${foodRes.icon}${destSt.food}+${destSt.foodPts}分`
-          : `📍 ${player.name} 抵達`;
+          ? `📍 ${player.name} 抵達・${foodRes.icon}${destSt.food}+${foodRes.earnedPts}分${foodRes.isHotspot ? "⭐×2" : ""}${extraCombo}`
+          : `📍 ${player.name} 抵達${extraCombo}`;
         showTilePopover(destSt, prefix);
         return Voice.announceArrival(destSt);
       }
@@ -2815,6 +2991,7 @@
       $("tilePopover").classList.add("hidden");
 
       const player = state.players[state.currentIdx];
+      const isGourmet = state.mode === "gourmet";
 
       if (player.skipTurns > 0) {
         player.skipTurns--;
@@ -2863,31 +3040,36 @@
       showFloatingRollBadge(rollVal, bonusSteps, rescueSteps);
 
       await sleep(320);
-      await movePlayerSteps(player, totalSteps);
+      const lapBonus = await movePlayerSteps(player, totalSteps);
       renderPlayersPanel();
 
-      if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
+      if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
 
       const st = STATIONS[player.pos];
       if (!player.visited.has(st.id)) { player.visited.add(st.id); player.stamps++; }
-      const foodNotice = collectFood(player, st);
+      const foodNotice = collectFood(player, st, lapBonus);
       renderPlayersPanel();
       let lastArrivalSpeech = Voice.announceArrival(st);
 
       let extraTurn = false;
 
-      if (st.type === "normal") {
+      if (st.type === "normal" || st.type === "start") {
         Sound.hop(5);
         if (state.mode === "adventure" && st.coin > 0) player.coins += st.coin;
         renderPlayersPanel();
+        const isHomeLoop = st.type === "start";
         await showEventModal({
-          ribbon: "📍 抵達知名景點！", ribbonBg: "#e0f2fe",
+          ribbon: isHomeLoop ? "🏠 回到溫暖的森林之星！" : "📍 抵達知名景點！",
+          ribbonBg: isHomeLoop ? "#ffe4e6" : "#e0f2fe",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
           title: st.landmark,
-          subtitle: `${player.name} 抵達第 ${st.id} 站・戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
+          subtitle: isHomeLoop
+            ? `${player.name} 繞回起點森林之星！繼續環島吃美食！`
+            : `${player.name} 抵達第 ${st.id} 站・戳章 GET！${state.mode === "adventure" ? ` • 旅費 +${st.coin}💰` : ""}`,
           introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
           body: "",
-          badgeText: "📸 觀光打卡完成！", badgeBg: "#bae6fd",
+          badgeText: isHomeLoop ? "🎉 繞島巡迴加油！" : "📸 觀光打卡完成！",
+          badgeBg: isHomeLoop ? "#fecdd3" : "#bae6fd",
           canShield: false, isAI: player.isAI
         });
       } else if (st.type === "boost") {
@@ -2904,10 +3086,10 @@
           body: st.desc, badgeText: `✨ 順風前進 +${st.delta} 步！`, badgeBg: "#bbf7d0",
           canShield: false, isAI: player.isAI
         });
-        await movePlayerSteps(player, st.delta);
+        const subLap = await movePlayerSteps(player, st.delta);
         renderPlayersPanel();
-        if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
-        lastArrivalSpeech = showSecondaryArrivalIntro(player);
+        if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
+        lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
       } else if (st.type === "retreat") {
         Sound.retreat();
         player.trapsHit++;
@@ -2924,9 +3106,9 @@
           player.coins -= 300;
           renderPlayersPanel();
         } else {
-          await movePlayerSteps(player, st.delta);
+          const subLap = await movePlayerSteps(player, st.delta);
           renderPlayersPanel();
-          lastArrivalSpeech = showSecondaryArrivalIntro(player);
+          lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
         }
       } else if (st.type === "again") {
         Sound.boost();
@@ -2991,17 +3173,17 @@
           } else {
             if (card.value > 0) player.boostsHit++;
             else player.trapsHit++;
-            await movePlayerSteps(player, card.value);
-            if (player.pos >= STATIONS.length) {
+            const subLap = await movePlayerSteps(player, card.value);
+            if (!isGourmet && player.pos >= STATIONS.length) {
               renderPlayersPanel();
               triggerVictory(player);
               return;
             }
-            lastArrivalSpeech = showSecondaryArrivalIntro(player);
+            lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
           }
         }
         renderPlayersPanel();
-        if (player.pos >= STATIONS.length) { triggerVictory(player); return; }
+        if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
       }
 
       // Wait until the arrival (county + landmark) speech completely finishes!
@@ -3032,7 +3214,13 @@
 
     function advanceToNextPlayer() {
       state.currentIdx = (state.currentIdx + 1) % state.players.length;
-      if (state.currentIdx === state.startIdx) state.round++;
+      if (state.currentIdx === state.startIdx) {
+        state.round++;
+        if (state.mode === "gourmet" && state.round > GOURMET_MAX_ROUNDS) {
+          triggerVictory(null);
+          return;
+        }
+      }
       const nextPlayer = state.players[state.currentIdx];
       const willRest = Boolean(nextPlayer && nextPlayer.skipTurns > 0 && !state.gameOver);
       state.isBusy = willRest;
@@ -3356,37 +3544,35 @@
       Sound.win();
 
       const isGourmet = state.mode === "gourmet";
-      if (isGourmet) {
-        collectFood(finisher, STATIONS[0]);
-        finisher.finishBonus = 5;
-        finisher.foodScore += 5;
-      }
-
       const sorted = isGourmet
-        ? [...state.players].sort((a, b) => (b.foodScore - a.foodScore) || (b.foods.length - a.foods.length) || (b.pos - a.pos))
+        ? [...state.players].sort((a, b) =>
+            (b.foodScore - a.foodScore) ||
+            ((b.regions ? b.regions.size : 0) - (a.regions ? a.regions.size : 0)) ||
+            (b.foods.length - a.foods.length) ||
+            ((b.totalSteps || 0) - (a.totalSteps || 0)))
         : [...state.players].sort((a, b) => (b.pos - a.pos) || (b.stamps - a.stamps) || (b.coins - a.coins));
       const champion = isGourmet ? sorted[0] : finisher;
 
       const winSpeech = Voice.announceVictory(champion);
 
-      // Unleash radiant fireworks immediately as soon as "恭喜xxx勝利！" finishes (capped at 1.9s max wait)
+      // Unleash radiant fireworks immediately as soon as victory speech finishes (capped at 2.1s max wait)
       let fireworksStarted = false;
       const launchShow = () => {
         if (fireworksStarted || !state.gameOver) return;
         fireworksStarted = true;
         startFireworks();
       };
-      Promise.race([winSpeech, sleep(1900)]).then(launchShow);
+      Promise.race([winSpeech, sleep(2100)]).then(launchShow);
 
       const ch = getChar(champion.charId);
       addLog(isGourmet
-        ? `🍱【${finisher.name}】率先回到森林之星 (+5分)，【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
+        ? `🍱 8回合結束！【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
         : `🏆 恭喜【${champion.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
       renderPlayersPanel();
       updateTurnControls();
 
       $("victoryTopBadge").textContent = isGourmet
-        ? `🍱 環島美食王結算・${finisher.name}率先回家 (+5分)`
+        ? `🍱 ${GOURMET_MAX_ROUNDS} 回合環島美食王總結算！`
         : "🏆 環島一周・凱旋回到森林之星！";
       $("victoryRankingTitle").textContent = isGourmet
         ? "🍱 環島美食王總積分榜"
@@ -3403,13 +3589,21 @@
         const foodEmojiLine = isGourmet
           ? (p.foods.length > 0 ? p.foods.map((id) => STATIONS[id]?.foodIcon || "").join("") : "還沒吃到美食")
           : "";
+        const comboBonusPts = (p.regionBonus3 ? 5 : 0) + (p.regionBonus4 ? 10 : 0);
+        const bonusTags = isGourmet
+          ? [
+              comboBonusPts > 0 ? `<span class="text-[10px] text-rose-600 font-black">🇹🇼套餐+${comboBonusPts}</span>` : "",
+              p.lapBonus > 0 ? `<span class="text-[10px] text-amber-600 font-black">🏠繞圈+${p.lapBonus}</span>` : ""
+            ].filter(Boolean).join(" ")
+          : "";
+        const regCount = p.regions ? p.regions.size : 0;
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border-2 border-[#4a3548]/15">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-lg">${medals[i] || "✨"}</span>
               <div class="w-8 h-8 flex-shrink-0">${pch.svg}</div>
               <div class="min-w-0">
-                <div class="font-black text-sm text-[#4a3548] truncate">${p.name}${isGourmet && p.finishBonus ? ' <span class="text-[10px] text-amber-600 font-black">🏠回家+5</span>' : ""}</div>
+                <div class="font-black text-sm text-[#4a3548] truncate">${p.name}${bonusTags ? " " + bonusTags : ""}</div>
                 ${isGourmet
                   ? `<div class="text-[11px] font-bold text-[#765b73] truncate">${foodEmojiLine}</div>`
                   : `<div class="text-[11px] font-bold text-[#765b73]">進度 ${p.pos}/${STATIONS.length} • 升站 ${p.boostsHit}次</div>`}
@@ -3417,7 +3611,7 @@
             </div>
             <div class="text-right text-xs font-black text-[#db2777] flex-shrink-0">
               ${isGourmet
-                ? `<div class="text-amber-600 text-sm">🍱 ${p.foodScore} 分</div><div class="text-[10px] text-[#765b73]">收集 ${p.foods.length} 道美食</div>`
+                ? `<div class="text-amber-600 text-sm">🍱 ${p.foodScore} 分</div><div class="text-[10px] text-[#765b73]">${p.foods.length}道 • ${regCount}/4區</div>`
                 : `<div>📮 ${p.stamps} 戳章</div>${state.mode === "adventure" ? `<div class="text-amber-600">💰 ${p.coins}</div>` : ""}`}
             </div>
           </div>`;
@@ -3440,7 +3634,10 @@
       banner.className = "pointer-events-none fixed top-12 sm:top-14 inset-x-0 mx-auto w-fit max-w-[92vw] z-50 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full border-[3px] font-black text-xs sm:text-base text-[#362034] shadow-lg anim-pop";
       banner.style.background = ch.activeBg;
       banner.style.borderColor = ch.activeBorder;
-      banner.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span class="truncate">🎲 隨機抽中！${player.name} 先出發！</span>`;
+      const startLabel = state.mode === "gourmet"
+        ? `🍱 8回合美食王！${player.name} 先出發！`
+        : `🎲 隨機抽中！${player.name} 先出發！`;
+      banner.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span class="truncate">${startLabel}</span>`;
       document.body.appendChild(banner);
       startBannerTimer = setTimeout(() => {
         banner.style.transition = "opacity 0.35s ease, transform 0.35s ease";
@@ -3450,16 +3647,31 @@
       }, 3400);
     }
 
+    function pickGourmetHotspots() {
+      const chosen = new Set();
+      REGION_ORDER.forEach((reg) => {
+        const candidates = STATIONS.filter((st) => st.region === reg && st.id !== 0);
+        if (candidates.length > 0) {
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          chosen.add(pick.id);
+        }
+      });
+      return chosen;
+    }
+
     function startGame() {
       stopFireworks();
       Voice.stop();
       state.enableRps = $("rpsDuelToggle").checked;
       state.enableRescue = $("rescueToggle").checked;
       state.exactFinish = $("exactFinishToggle").checked;
+      state.gourmetHotspots = state.mode === "gourmet" ? pickGourmetHotspots() : new Set();
       state.players = state.setupSlots.slice(0, state.playerCount).map((slot, i) => ({
         id: i, charId: slot.charId, name: slot.name || getChar(slot.charId).name,
-        isAI: slot.isAI, pos: 0, coins: state.mode === "adventure" ? 1000 : 0,
-        stamps: 1, visited: new Set([0]), foods: [], foodScore: 0, finishBonus: 0,
+        isAI: slot.isAI, pos: 0, totalSteps: 0, laps: 0, lapBonus: 0,
+        coins: state.mode === "adventure" ? 1000 : 0,
+        stamps: 1, visited: new Set([0]),
+        foods: [], foodScore: 0, regions: new Set(), regionBonus3: false, regionBonus4: false,
         skipTurns: 0, turnsTaken: 0, boostsHit: 0, trapsHit: 0
       }));
       // Randomly pick who starts first!
