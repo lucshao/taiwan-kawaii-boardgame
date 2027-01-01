@@ -570,7 +570,7 @@
 
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
-              <input type="checkbox" id="rpsDuelToggle" checked class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+              <input type="checkbox" id="rpsDuelToggle" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
               <span>✊ 同格猜拳</span>
             </label>
             <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
@@ -844,13 +844,13 @@
       <!-- Choice Buttons -->
       <div id="rpsChoicesWrap">
         <div class="grid grid-cols-3 gap-2 sm:gap-2.5 mb-2.5">
-          <button type="button" data-rps="rock" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-pink-50 active:translate-y-0.5 flex flex-col items-center justify-center">
-            <span class="text-2xl sm:text-3xl leading-none">✊</span>
-            <span class="text-xs font-black text-[#4a3548] mt-1">石頭</span>
-          </button>
           <button type="button" data-rps="scissors" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-amber-50 active:translate-y-0.5 flex flex-col items-center justify-center">
             <span class="text-2xl sm:text-3xl leading-none">✌️</span>
             <span class="text-xs font-black text-[#4a3548] mt-1">剪刀</span>
+          </button>
+          <button type="button" data-rps="rock" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-pink-50 active:translate-y-0.5 flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl leading-none">✊</span>
+            <span class="text-xs font-black text-[#4a3548] mt-1">石頭</span>
           </button>
           <button type="button" data-rps="paper" class="kawaii-pill py-2.5 sm:py-3 bg-white hover:bg-sky-50 active:translate-y-0.5 flex flex-col items-center justify-center">
             <span class="text-2xl sm:text-3xl leading-none">🖐️</span>
@@ -926,10 +926,10 @@
           </ul>
         </div>
         <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
+          <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>✊ <strong>同格猜拳對決</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
-            <li>🚄 <strong>落後高鐵救援（環島王模式）</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>！（美食王模式不啟用）</li>
+            <li>✊ <strong>同格猜拳對決（首頁可勾選開啟）</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
+            <li>🚄 <strong>落後高鐵救援（環島王模式預設開啟）</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>！（美食王模式不啟用）</li>
           </ul>
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
@@ -1910,7 +1910,7 @@
       targetLaps: 1,
       gourmetRounds: GOURMET_DEFAULT_ROUNDS,
       exactFinish: false,
-      enableRps: true,
+      enableRps: false,
       enableRescue: true,
       gourmetHotspots: new Set(),
       setupSlots: [
