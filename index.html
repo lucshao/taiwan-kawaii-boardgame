@@ -1540,6 +1540,13 @@
         announceRest() {
           return speak("休息一回合", { rate: 1.04, pitch: 1.12, interrupt: false, gapAfter: 280 });
         },
+        announceMoveDelta(delta) {
+          if (!delta) return Promise.resolve(false);
+          const abs = Math.abs(delta);
+          const numWord = ({ 1: "一", 2: "兩", 3: "三", 4: "四", 5: "五", 6: "六" })[abs] || String(abs);
+          const dirWord = delta > 0 ? "前進" : "後退";
+          return speak(`${dirWord}${numWord}步！`, { rate: 1.05, pitch: delta > 0 ? 1.18 : 1.04, interrupt: false, gapAfter: 240 });
+        },
         announceRescue() {
           const line = state.mode === "gourmet"
             ? "大胃王救援，這回合吃美食加三分！"
@@ -3087,6 +3094,7 @@
         player.boostsHit++;
         if (state.mode === "adventure" && st.coin > 0) player.coins += st.coin;
         renderPlayersPanel();
+        lastArrivalSpeech = Voice.announceMoveDelta(st.delta);
         await showEventModal({
           ribbon: "🚀 幸運升站！", ribbonBg: "#dcfce7",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
@@ -3104,6 +3112,7 @@
         Sound.retreat();
         player.trapsHit++;
         const canShield = state.mode === "adventure" && player.coins >= 300;
+        if (!canShield) lastArrivalSpeech = Voice.announceMoveDelta(st.delta);
         const usedShield = await showEventModal({
           ribbon: "🌀 搞笑退站插曲！", ribbonBg: "#ffe4e6",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
@@ -3116,6 +3125,7 @@
           player.coins -= 300;
           renderPlayersPanel();
         } else {
+          if (canShield) lastArrivalSpeech = Voice.announceMoveDelta(st.delta);
           const subLap = await movePlayerSteps(player, st.delta);
           renderPlayersPanel();
           lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
@@ -3139,6 +3149,7 @@
         player.skipTurns = 1;
         if (state.mode === "adventure" && st.coin > 0) player.coins += st.coin;
         renderPlayersPanel();
+        lastArrivalSpeech = Voice.announceRest();
         await showEventModal({
           ribbon: "♨️ 太好玩了！", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
@@ -3164,6 +3175,9 @@
         }
 
         const canShield = isNegativeMove && state.mode === "adventure" && player.coins >= 300;
+        if (card.effect === "move" && !canShield) {
+          lastArrivalSpeech = Voice.announceMoveDelta(card.value);
+        }
         const usedShield = await showEventModal({
           ribbon: `🍀 ${st.county}運氣卡（${st.landmark}）`, ribbonBg: "#ffedd5",
           charId: card.charId, landmarkSvg: LANDMARK_SVGS[st.svgKey],
@@ -3181,6 +3195,7 @@
           if (usedShield) {
             player.coins -= 300;
           } else {
+            if (canShield) lastArrivalSpeech = Voice.announceMoveDelta(card.value);
             if (card.value > 0) player.boostsHit++;
             else player.trapsHit++;
             const subLap = await movePlayerSteps(player, card.value);
