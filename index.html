@@ -529,7 +529,7 @@
             </button>
             <button type="button" data-mode="gourmet" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
               <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
-              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">8回合雙倍名店</div>
+              <div class="text-[9px] sm:text-[9.5px] text-[#765b73] mt-0.5 whitespace-nowrap">6回合雙倍名店</div>
             </button>
             <button type="button" data-mode="adventure" class="kawaii-pill px-1 sm:px-1.5 py-1.5 sm:py-2 text-center bg-white">
               <div class="font-black text-[10.5px] sm:text-[11px] text-[#4a3548] whitespace-nowrap">💰 旅費模式</div>
@@ -843,7 +843,7 @@
   </div>
 
   <!-- ==================== VICTORY MODAL ==================== -->
-  <div id="victoryModal" class="hidden fixed inset-0 z-60 backdrop-blur-[3px] flex items-center justify-center p-2.5 sm:p-4" style="background: rgba(18, 12, 36, 0.72);">
+  <div id="victoryModal" class="hidden fixed inset-0 backdrop-blur-[3px] flex items-center justify-center p-2.5 sm:p-4" style="z-index: 60; background: rgba(18, 12, 36, 0.72);">
     <div class="kawaii-card w-full max-w-lg max-h-[90dvh] overflow-y-auto p-4 sm:p-6 text-center anim-pop relative">
       <div class="mb-2 sm:mb-3">
         <span id="victoryTopBadge" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full bg-amber-200 border-2 border-[#4a3548] text-[11px] sm:text-xs font-black text-[#4a3548]">
@@ -874,7 +874,7 @@
   </div>
 
   <!-- ==================== RULES MODAL ==================== -->
-  <div id="rulesModal" class="hidden fixed inset-0 z-70 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
+  <div id="rulesModal" class="hidden fixed inset-0 bg-[#2d1e2b]/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4" style="z-index: 70;">
     <div class="kawaii-card w-full max-w-lg p-4 sm:p-6 anim-pop max-h-[88dvh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-lg sm:text-xl font-black text-[#4a3548]">📖 環島大冒險・玩法說明</h2>
@@ -886,9 +886,9 @@
           點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先回到森林之星就是冠軍！</strong>
         </div>
         <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（8 回合吃到飽！）</div>
+          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（6 回合吃到飽！）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🔄 <strong>8 回合繞圈巡迴</strong>：不以誰先回家結束，每人玩滿 <strong>8 回合</strong>純比總分！每繞完一圈經過森林之星再加 <strong>+2 分</strong>。</li>
+            <li>🔄 <strong>6 回合繞圈巡迴</strong>：不以誰先回家結束，每人玩滿 <strong>6 回合</strong>純比總分！每繞完一圈經過森林之星再加 <strong>+2 分</strong>。</li>
             <li>⭐ <strong>人氣名店 ×2</strong>：每局在北中南東各隨機標記 1 間 <strong>⭐×2 人氣名店</strong>（共 4 間），吃到直接<strong>雙倍積分</strong>！</li>
             <li>🇹🇼 <strong>北中南東吃透透套餐</strong>：集滿 <strong>3 區額外 +5 分</strong>、集滿全部 <strong>4 區再 +10 分</strong>（大滿貫共 +15 分），隨時逆轉奪冠！</li>
           </ul>
@@ -897,7 +897,7 @@
           <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
           <ul class="space-y-1 list-none pl-0">
             <li>✊ <strong>同格猜拳對決</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
-            <li>🚄 <strong>落後救援</strong>：競速／旅費模式落後 <strong>4 格以上</strong>免費 <strong>+2 步</strong>；美食王模式第 2 回合起落後 <strong>6 分以上</strong>觸發「🍽️ 大胃王救援」，本回合吃美食額外 <strong>+3 分</strong>！</li>
+            <li>🚄 <strong>落後高鐵救援（競速／旅費模式）</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>！（美食王模式不啟用）</li>
           </ul>
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
@@ -1157,7 +1157,7 @@
     // =========================================================================
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
-    const GOURMET_MAX_ROUNDS = 8;
+    const GOURMET_MAX_ROUNDS = 6;
     const REGION_ORDER = ["north", "central", "south", "east"];
     const REGION_META = {
       north:   { label: "北", full: "北區", bg: "#bae6fd", border: "#0284c7", text: "#0c4a6e" },
@@ -1523,7 +1523,7 @@
         announceFirstStart(player) {
           if (!player) return Promise.resolve(false);
           const introLine = state.mode === "gourmet"
-            ? "八回合環島美食大挑戰，看誰吃最多成為美食王！"
+            ? "六回合環島美食大挑戰，看誰吃最多成為美食王！"
             : "看誰先完成環島回到家！";
           speak(introLine, { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 280 });
           return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: false, gapAfter: 260 });
@@ -1629,12 +1629,14 @@
         btn.style.boxShadow = active ? "0 4px 0 #4a3548" : "0 2px 0 rgba(74,53,72,0.1)";
       });
 
-      const exactEl = $("exactFinishToggle");
-      if (exactEl) {
-        const isGourmet = state.mode === "gourmet";
-        exactEl.disabled = isGourmet;
-        if (exactEl.parentElement) exactEl.parentElement.style.opacity = isGourmet ? "0.45" : "1";
-      }
+      const isGourmet = state.mode === "gourmet";
+      ["exactFinishToggle", "rescueToggle"].forEach((id) => {
+        const el = $(id);
+        if (el) {
+          el.disabled = isGourmet;
+          if (el.parentElement) el.parentElement.style.opacity = isGourmet ? "0.4" : "1";
+        }
+      });
 
       const grid = $("setupPlayersGrid");
       grid.innerHTML = "";
@@ -2697,19 +2699,11 @@
 
     function activateRescueIfNeeded(player) {
       state.rescueActive = false;
+      if (state.mode === "gourmet") return null;
       if (!state.enableRescue || !player || state.gameOver || player.skipTurns > 0) return null;
-      let shouldRescue = false;
-      if (state.mode === "gourmet") {
-        // Never trigger on Round 1 before everyone has rolled at least once!
-        if (state.round < 2) return null;
-        const maxScore = Math.max(...state.players.map((p) => p.foodScore));
-        shouldRescue = (maxScore - player.foodScore) >= 6;
-      } else {
-        if (player.pos >= STATIONS.length - 1) return null;
-        const maxPos = Math.max(...state.players.map((p) => p.pos));
-        shouldRescue = (maxPos - player.pos) >= 4;
-      }
-      if (shouldRescue) {
+      if (player.pos >= STATIONS.length - 1) return null;
+      const maxPos = Math.max(...state.players.map((p) => p.pos));
+      if (maxPos - player.pos >= 4) {
         state.rescueActive = true;
         renderPlayersPanel();
         updateTurnControls();
@@ -3556,7 +3550,13 @@
       state.gameOver = true;
       state.isBusy = false;
       state.rescueActive = false;
+      $("tilePopover").classList.add("hidden");
+      $("eventModal").classList.add("hidden");
       $("rpsModal").classList.add("hidden");
+      const rBanner = document.getElementById("rescueBanner");
+      if (rBanner) rBanner.remove();
+      const sBanner = document.getElementById("firstStartBanner");
+      if (sBanner) sBanner.remove();
       Sound.win();
 
       const isGourmet = state.mode === "gourmet";
@@ -3582,7 +3582,7 @@
 
       const ch = getChar(champion.charId);
       addLog(isGourmet
-        ? `🍱 8回合結束！【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
+        ? `🍱 ${GOURMET_MAX_ROUNDS}回合結束！【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
         : `🏆 恭喜【${champion.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
       renderPlayersPanel();
       updateTurnControls();
@@ -3651,7 +3651,7 @@
       banner.style.background = ch.activeBg;
       banner.style.borderColor = ch.activeBorder;
       const startLabel = state.mode === "gourmet"
-        ? `🍱 8回合美食王！${player.name} 先出發！`
+        ? `🍱 ${GOURMET_MAX_ROUNDS}回合美食王！${player.name} 先出發！`
         : `🎲 隨機抽中！${player.name} 先出發！`;
       banner.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span class="truncate">${startLabel}</span>`;
       document.body.appendChild(banner);
@@ -3679,8 +3679,8 @@
       stopFireworks();
       Voice.stop();
       state.enableRps = $("rpsDuelToggle").checked;
-      state.enableRescue = $("rescueToggle").checked;
-      state.exactFinish = $("exactFinishToggle").checked;
+      state.enableRescue = state.mode !== "gourmet" && $("rescueToggle").checked;
+      state.exactFinish = state.mode !== "gourmet" && $("exactFinishToggle").checked;
       state.gourmetHotspots = state.mode === "gourmet" ? pickGourmetHotspots() : new Set();
       state.players = state.setupSlots.slice(0, state.playerCount).map((slot, i) => ({
         id: i, charId: slot.charId, name: slot.name || getChar(slot.charId).name,
