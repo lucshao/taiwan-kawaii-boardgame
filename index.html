@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
-  <link rel="stylesheet" href="./tailwind.css?v=26" />
+  <link rel="stylesheet" href="./tailwind.css?v=27" />
   <style>
     * {
       box-sizing: border-box;
@@ -588,7 +588,7 @@
       <div class="mb-4 sm:mb-5 relative">
         <div class="text-[11px] sm:text-xs font-black text-[#765b73] mb-2 flex flex-wrap items-center justify-between gap-1">
           <span>🎀 第三步：挑選角色與暱稱</span>
-          <span class="text-[#db2777]">庫洛米・凱蒂貓・大耳狗・蠟筆小新</span>
+          <span class="text-[#db2777]">庫洛米・凱蒂貓・大耳狗・蠟筆小新・湯姆貓・傑利鼠</span>
         </div>
         <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5"></div>
       </div>
@@ -951,7 +951,7 @@
   <script>
   (() => {
     // =========================================================================
-    // 1. EXACTLY 4 BELOVED KAWAII CHARACTERS (High-Fidelity Storybook Stickers!)
+    // 1. 6 BELOVED KAWAII CHARACTERS (High-Fidelity Storybook Stickers!)
     // =========================================================================
     const mkAvatarImg = (src, alt) =>
       `<img src="${src}" alt="${alt}" class="w-full h-full object-contain select-none pointer-events-none" draggable="false" />`;
@@ -988,6 +988,22 @@
         quote: "動感光波～出發去吃遍台灣美食！",
         img: "./icons/char-shin.png?v=8",
         svg: mkAvatarImg("./icons/char-shin.png?v=8", "蠟筆小新")
+      },
+      {
+        id: "tom", name: "湯姆貓", shortName: "湯姆貓", subtitle: "機靈追逐藍灰貓",
+        color: "#4f46e5", beacon: "#818cf8", bg: "#e8eeff",
+        activeBg: "linear-gradient(135deg, #dbeafe 0%, #a5b4fc 100%)", activeBorder: "#3730a3",
+        quote: "喵哈哈～這次環島我一定跑得比傑利鼠快！",
+        img: "./icons/char-tom.png?v=1",
+        svg: mkAvatarImg("./icons/char-tom.png?v=1", "湯姆貓")
+      },
+      {
+        id: "jerry", name: "傑利鼠", shortName: "傑利鼠", subtitle: "聰明起司小機靈",
+        color: "#ca8a04", beacon: "#facc15", bg: "#fef9c3",
+        activeBg: "linear-gradient(135deg, #fef08a 0%, #fde047 100%)", activeBorder: "#a16207",
+        quote: "嘻嘻～邊吃台灣美食邊甩開湯姆貓囉！",
+        img: "./icons/char-jerry.png?v=1",
+        svg: mkAvatarImg("./icons/char-jerry.png?v=1", "傑利鼠")
       }
     ];
 
@@ -1998,6 +2014,18 @@
       const grid = $("setupPlayersGrid");
       grid.innerHTML = "";
       const activeSlots = state.setupSlots.slice(0, state.playerCount);
+      const seenChars = new Set();
+      activeSlots.forEach((slot) => {
+        if (seenChars.has(slot.charId)) {
+          const fallback = CHARACTERS.find((c) => !seenChars.has(c.id));
+          if (fallback) {
+            const prevChar = getChar(slot.charId);
+            if (!slot.name || slot.name === prevChar.name) slot.name = fallback.name;
+            slot.charId = fallback.id;
+          }
+        }
+        seenChars.add(slot.charId);
+      });
       const takenIds = new Set(activeSlots.map((s) => s.charId));
 
       activeSlots.forEach((slot, idx) => {
@@ -2021,7 +2049,7 @@
               ${slot.isAI ? "🤖 電腦" : "👤 真人"}
             </button>
           </div>
-          <div class="grid grid-cols-4 gap-1.5">
+          <div class="grid grid-cols-3 gap-1.5">
             ${CHARACTERS.map((c) => {
               const isSelected = c.id === slot.charId;
               const isTaken = !isSelected && takenIds.has(c.id);
