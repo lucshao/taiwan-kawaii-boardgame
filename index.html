@@ -534,22 +534,21 @@
             </button>
           </div>
 
-          <!-- Classic Mode: Target Laps Selector (1 ~ 5, default 1) -->
+          <!-- Classic Mode: Target Laps Selector (1 ~ 4, default 1) -->
           <div id="classicLapsConfig" class="mb-2.5 bg-white/90 border-2 border-[#4a3548]/15 rounded-xl px-2.5 py-2">
             <div class="flex items-center justify-between gap-1.5 mb-1.5">
               <span class="text-[11px] font-black text-[#4a3548]">🔄 環島圈數</span>
-              <span id="classicLapsHint" class="text-[10px] font-bold text-[#db2777]">預設 1 圈（最高 5 圈）</span>
+              <span id="classicLapsHint" class="text-[10px] font-bold text-[#db2777]">預設 1 圈（最高 4 圈）</span>
             </div>
-            <div class="grid grid-cols-5 gap-1.5" id="classicLapsBtns">
+            <div class="grid grid-cols-4 gap-1.5" id="classicLapsBtns">
               <button type="button" data-laps="1" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">1圈</button>
               <button type="button" data-laps="2" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">2圈</button>
               <button type="button" data-laps="3" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">3圈</button>
               <button type="button" data-laps="4" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">4圈</button>
-              <button type="button" data-laps="5" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">5圈</button>
             </div>
           </div>
 
-          <!-- Gourmet Mode: Rounds Selector (1 ~ 30, default 6) -->
+          <!-- Gourmet Mode: Rounds Selector (1 ~ 24, default 6) -->
           <div id="gourmetRoundsConfig" class="hidden mb-2.5 bg-white/90 border-2 border-[#4a3548]/15 rounded-xl px-2.5 py-2">
             <div class="flex items-center justify-between gap-1.5 mb-1.5">
               <span class="text-[11px] font-black text-[#4a3548]">⏱️ 美食王回合數</span>
@@ -559,12 +558,11 @@
                 <button type="button" id="btnGourmetRoundPlus" aria-label="增加回合" class="w-7 h-7 rounded-full bg-white border-2 border-[#4a3548] font-black text-sm text-[#4a3548] flex items-center justify-center active:translate-y-0.5 disabled:opacity-35">＋</button>
               </div>
             </div>
-            <div class="grid grid-cols-5 gap-1" id="gourmetRoundPresets">
+            <div class="grid grid-cols-4 gap-1.5" id="gourmetRoundPresets">
               <button type="button" data-rounds="6" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">6回</button>
-              <button type="button" data-rounds="10" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">10回</button>
-              <button type="button" data-rounds="15" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">15回</button>
-              <button type="button" data-rounds="20" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">20回</button>
-              <button type="button" data-rounds="30" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">30回</button>
+              <button type="button" data-rounds="12" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">12回</button>
+              <button type="button" data-rounds="18" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">18回</button>
+              <button type="button" data-rounds="24" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">24回</button>
             </div>
           </div>
 
@@ -914,13 +912,13 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🏆 環島王模式與操作（可選 1～5 圈！）</div>
-          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，可自由選擇 <strong>1～5 圈</strong>（預設 1 圈），<strong>最先完成指定圈數回到森林之星就是冠軍！</strong>
+          <div class="font-black text-[#4a3548] mb-1">🏆 環島王模式與操作（可選 1～4 圈！）</div>
+          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，可自由選擇 <strong>1～4 圈</strong>（預設 1 圈），<strong>最先完成指定圈數回到森林之星就是冠軍！</strong>
         </div>
         <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（可選 1～30 回合！）</div>
+          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（可選 1～24 回合！）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🔄 <strong>自訂回合繞圈巡迴</strong>：不以誰先回家結束，預設 <strong>6 回合</strong>（最高可選 <strong>30 回合</strong>）純比總分！每繞完一圈經過起點再加 <strong>+2 分</strong>。</li>
+            <li>🔄 <strong>自訂回合繞圈巡迴</strong>：不以誰先回家結束，預設 <strong>6 回合</strong>（最高可選 <strong>24 回合</strong>）純比總分！每繞完一圈經過起點再加 <strong>+2 分</strong>。</li>
             <li>⭐ <strong>人氣名店 ×2</strong>：每局在北中南東各隨機標記 1 間 <strong>⭐×2 人氣名店</strong>（共 4 間），吃到直接<strong>雙倍積分</strong>！</li>
             <li>🇹🇼 <strong>北中南東吃透透套餐</strong>：集滿 <strong>3 區額外 +5 分</strong>、集滿全部 <strong>4 區再 +10 分</strong>（大滿貫共 +15 分），隨時逆轉奪冠！</li>
           </ul>
@@ -1418,10 +1416,10 @@
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
     const CLASSIC_MIN_LAPS = 1;
-    const CLASSIC_MAX_LAPS = 5;
+    const CLASSIC_MAX_LAPS = 4;
     const GOURMET_MIN_ROUNDS = 1;
     const GOURMET_DEFAULT_ROUNDS = 6;
-    const GOURMET_MAX_ROUNDS = 30;
+    const GOURMET_MAX_ROUNDS = 24;
     const REGION_ORDER = ["north", "central", "south", "east"];
     const REGION_META = {
       north:   { label: "北", full: "北區", bg: "#bae6fd", border: "#0284c7", text: "#0c4a6e" },
