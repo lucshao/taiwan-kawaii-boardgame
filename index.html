@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>環島大冒險</title>
-  <meta name="description" content="專為手機與平板雙平台打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座知名地標，庫洛米、大耳狗、蠟筆小新、凱蒂貓一起從森林之星出發環島一周！" />
+  <meta name="description" content="專為手機與平板雙平台打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座知名地標，庫洛米、大耳狗、蠟筆小新、湯姆貓、傑利鼠一起從森林之星出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
   <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
-  <link rel="stylesheet" href="./tailwind.css?v=27" />
+  <link rel="stylesheet" href="./tailwind.css?v=28" />
   <style>
     * {
       box-sizing: border-box;
@@ -588,7 +588,7 @@
       <div class="mb-4 sm:mb-5 relative">
         <div class="text-[11px] sm:text-xs font-black text-[#765b73] mb-2 flex flex-wrap items-center justify-between gap-1">
           <span>🎀 第三步：挑選角色與暱稱</span>
-          <span class="text-[#db2777]">庫洛米・凱蒂貓・大耳狗・蠟筆小新・湯姆貓・傑利鼠</span>
+          <span class="text-[#db2777]">庫洛米・大耳狗・蠟筆小新・湯姆貓・傑利鼠</span>
         </div>
         <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5"></div>
       </div>
@@ -951,7 +951,7 @@
   <script>
   (() => {
     // =========================================================================
-    // 1. 6 BELOVED KAWAII CHARACTERS (High-Fidelity Storybook Stickers!)
+    // 1. 5 BELOVED KAWAII CHARACTERS (High-Fidelity Storybook Stickers!)
     // =========================================================================
     const mkAvatarImg = (src, alt) =>
       `<img src="${src}" alt="${alt}" class="w-full h-full object-contain select-none pointer-events-none" draggable="false" />`;
@@ -964,14 +964,6 @@
         quote: "哼哼，本小姐可是環島第一名！",
         img: "./icons/char-kuromi.png?v=8",
         svg: mkAvatarImg("./icons/char-kuromi.png?v=8", "庫洛米")
-      },
-      {
-        id: "kitty", name: "凱蒂貓", shortName: "凱蒂貓", subtitle: "紅蝴蝶結小白貓",
-        color: "#e11d48", beacon: "#fb7185", bg: "#ffe8ee",
-        activeBg: "linear-gradient(135deg, #ffd1dc 0%, #ffa0b6 100%)", activeBorder: "#be123c",
-        quote: "帶著紅蝴蝶結環遊台灣最開心♪",
-        img: "./icons/char-kitty.png?v=8",
-        svg: mkAvatarImg("./icons/char-kitty.png?v=8", "凱蒂貓")
       },
       {
         id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
@@ -1002,8 +994,8 @@
         color: "#ca8a04", beacon: "#facc15", bg: "#fef9c3",
         activeBg: "linear-gradient(135deg, #fef08a 0%, #fde047 100%)", activeBorder: "#a16207",
         quote: "嘻嘻～邊吃台灣美食邊甩開湯姆貓囉！",
-        img: "./icons/char-jerry.png?v=1",
-        svg: mkAvatarImg("./icons/char-jerry.png?v=1", "傑利鼠")
+        img: "./icons/char-jerry.png?v=2",
+        svg: mkAvatarImg("./icons/char-jerry.png?v=2", "傑利鼠")
       }
     ];
 
@@ -1552,18 +1544,18 @@
         { title: "台南空氣都是甜的！", icon: "🍬", charId: "shin",   text: "小新一口氣連喝三杯全糖冬瓜茶配蝦捲，糖分爆表變身噴射機，咻一下往前衝 2 步！", effect: "move", value: 2, coin: 150 },
         { title: "鄭成功借你順風船！", icon: "⛵", charId: "cinna",  text: "古堡海邊突然吹起神祕順風，大耳狗張開大耳朵當船帆，載你一路飛越 2 站！", effect: "move", value: 2, coin: 150 },
         { title: "買布丁排到天黑啦！", icon: "🍮", charId: "kuromi", text: "庫洛米堅持要排超人氣安平豆花跟焦糖布丁，排到忘記趕路，只好倒退 1 步！", effect: "move", value: -1, coin: 100 },
-        { title: "走進安平樹屋大迷宮！", icon: "🌳", charId: "kitty", text: "凱蒂貓被老榕樹垂下來的氣根迷住，繞了三圈出來才發現走回頭路！倒退 1 步！", effect: "move", value: -1, coin: 150 }
+        { title: "走進安平樹屋大迷宮！", icon: "🌳", charId: "tom", text: "湯姆貓追著傑利鼠鑽進老榕樹氣根迷宮，繞了三圈出來才發現走回頭路！倒退 1 步！", effect: "move", value: -1, coin: 150 }
       ],
       // 雲林縣・北港朝天宮
       "P": [
-        { title: "媽祖婆賜你大聖筊！", icon: "🙏", charId: "kitty",  text: "凱蒂貓一擲就擲出閃亮亮聖筊，媽祖婆微笑保佑好運爆棚，立刻再擲一次骰子！", effect: "again", value: 0, coin: 200 },
+        { title: "媽祖婆賜你大聖筊！", icon: "🙏", charId: "jerry",  text: "傑利鼠一擲就擲出閃亮亮聖筊，媽祖婆微笑保佑好運爆棚，立刻再擲一次骰子！", effect: "again", value: 0, coin: 200 },
         { title: "搭上北港藝閣花車！", icon: "🎆", charId: "shin",   text: "小新跳上閃亮亮的北港藝閣花車邊撒糖果邊大跳屁屁舞，大家幫你開道前進 2 步！", effect: "move", value: 2, coin: 150 },
         { title: "蒜頭餅太香被追著跑！", icon: "🧄", charId: "kuromi", text: "庫洛米偷吃太多雲林超香蒜頭餅跟花生糖，香到引來整群麻雀追著跑，逃回頭倒退 2 步！", effect: "move", value: -2, coin: 100 },
         { title: "看電音三太子跳到忘我！", icon: "🥁", charId: "cinna", text: "廟口電音三太子跳得太嗨，大耳狗跟著狂搖耳朵忘記看時間，被超車倒退 1 步！", effect: "move", value: -1, coin: 150 }
       ],
       // 台中市・台中歌劇院
       "B": [
-        { title: "珍奶發源地電力 200%！", icon: "🧋", charId: "kitty", text: "在台中喝到超大杯黑糖珍珠鮮奶，瞬間變身超級跑車，油門踩到底狂飆前進 3 步！", effect: "move", value: 3, coin: 200 },
+        { title: "珍奶發源地電力 200%！", icon: "🧋", charId: "tom", text: "湯姆貓在台中喝到超大杯黑糖珍珠鮮奶，瞬間變身超級跑車，油門踩到底狂飆前進 3 步！", effect: "move", value: 3, coin: 200 },
         { title: "曲牆美聲把你吹上天！", icon: "🎵", charId: "cinna", text: "大耳狗在歌劇院美聲涵洞清唱一首兒歌，超強回音變成順風推力，直接飛進 2 步！", effect: "move", value: 2, coin: 150 },
         { title: "小新衝上舞台跳動感舞！", icon: "🕺", charId: "shin", text: "小新偷偷跑上歌劇院大舞台表演動感光波舞，全場觀眾喊安可，獎勵再擲一次！", effect: "again", value: 0, coin: 200 },
         { title: "太陽餅買爆行李箱炸開！", icon: "🌞", charId: "kuromi", text: "庫洛米塞了十盒台中太陽餅，結果拉鍊啪一聲炸開餅乾滾滿地，邊撿邊倒退 2 步！", effect: "move", value: -2, coin: 100 }
@@ -1573,12 +1565,12 @@
         { title: "騎上巨無霸活魚衝浪！", icon: "🐟", charId: "shin",   text: "水庫游出一條超大石門活魚大王，小新帥氣騎上魚背乘風破浪，一路滑行前進 2 步！", effect: "move", value: 2, coin: 150 },
         { title: "搭上桃園彩繪小飛機！", icon: "✈️", charId: "cinna",  text: "大耳狗遇見剛好起飛的可愛彩繪小飛機，順路搭上頭等艙飛越北台灣前進 2 步！", effect: "move", value: 2, coin: 200 },
         { title: "水庫洩洪變落湯雞啦！", icon: "💦", charId: "kuromi", text: "庫洛米站太近看大壩洩洪，一道大水花迎面沖過來，帽子全濕只好退回 2 步吹頭髮！", effect: "move", value: -2, coin: 100 },
-        { title: "撿滿地楓葉忘記搭車！", icon: "🍁", charId: "kitty",  text: "石門水庫滿山楓葉太美啦，凱蒂貓忙著撿楓葉做書籤，回頭才發現公車開走了！倒退 1 步！", effect: "move", value: -1, coin: 150 }
+        { title: "撿滿地楓葉忘記搭車！", icon: "🍁", charId: "tom",  text: "石門水庫滿山楓葉太美啦，湯姆貓忙著撿楓葉拍照，回頭才發現公車開走了！倒退 1 步！", effect: "move", value: -1, coin: 150 }
       ],
       // 花蓮縣・太魯閣
       "U": [
         { title: "搭上太魯閣號超音速！", icon: "🚂", charId: "shin",   text: "小新搶到最後一張超快太魯閣號車票，沿著東海岸風馳電掣一路超車，前進 2 步！", effect: "move", value: 2, coin: 200 },
-        { title: "吃麻糬變身超級彈力球！", icon: "🍡", charId: "kitty", text: "凱蒂貓咬下超 Q 彈的花蓮手工麻糬，腳底像裝了彈簧一樣彈力滿分，立刻再擲一次！", effect: "again", value: 0, coin: 200 },
+        { title: "吃麻糬變身超級彈力球！", icon: "🍡", charId: "jerry", text: "傑利鼠咬下超 Q 彈的花蓮手工麻糬，腳底像裝了彈簧一樣彈力滿分，立刻再擲一次！", effect: "again", value: 0, coin: 200 },
         { title: "小猴子搶走環島地圖！", icon: "🐒", charId: "kuromi", text: "峽谷跑出一隻調皮小獼猴，一把搶走庫洛米的地圖爬上樹，為了追地圖倒退 2 步！", effect: "move", value: -2, coin: 100 },
         { title: "撿大理石背太重走不動！", icon: "🪨", charId: "cinna", text: "大耳狗覺得立霧溪旁的白大理石每顆都超可愛，背包塞爆走不動，只好放回 1 步！", effect: "move", value: -1, coin: 150 }
       ]
@@ -1922,9 +1914,9 @@
       gourmetHotspots: new Set(),
       setupSlots: [
         { charId: "kuromi", name: "庫洛米",   isAI: false },
-        { charId: "kitty",  name: "凱蒂貓",   isAI: false },
         { charId: "cinna",  name: "大耳狗",   isAI: false },
-        { charId: "shin",   name: "蠟筆小新", isAI: false }
+        { charId: "tom",    name: "湯姆貓",   isAI: false },
+        { charId: "jerry",  name: "傑利鼠",   isAI: false }
       ],
       players: [],
       startIdx: 0,
@@ -2049,7 +2041,7 @@
               ${slot.isAI ? "🤖 電腦" : "👤 真人"}
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-1.5">
+          <div class="grid grid-cols-5 gap-1">
             ${CHARACTERS.map((c) => {
               const isSelected = c.id === slot.charId;
               const isTaken = !isSelected && takenIds.has(c.id);
@@ -2057,9 +2049,9 @@
                 <button type="button" data-pick-slot="${idx}" data-pick-char="${c.id}"
                   ${isTaken ? "disabled" : ""}
                   title="${c.name}"
-                  class="char-choice p-1 flex flex-col items-center ${isSelected ? "char-selected" : ""} ${isTaken ? "char-taken" : ""}">
-                  <div class="w-9 h-9">${c.svg}</div>
-                  <span class="text-[11px] font-black text-[#4a3548] leading-tight mt-0.5 truncate w-full text-center">${c.name}</span>
+                  class="char-choice p-0.5 sm:p-1 flex flex-col items-center ${isSelected ? "char-selected" : ""} ${isTaken ? "char-taken" : ""}">
+                  <div class="w-8 h-8 sm:w-9 sm:h-9">${c.svg}</div>
+                  <span class="text-[10px] font-black text-[#4a3548] leading-tight mt-0.5 truncate w-full text-center">${c.name}</span>
                 </button>`;
             }).join("")}
           </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taiwan-kawaii-boardgame-v27';
+const CACHE_NAME = 'taiwan-kawaii-boardgame-v28';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/char-kuromi.png',
-  './icons/char-kitty.png',
   './icons/char-cinna.png',
   './icons/char-shin.png',
   './icons/char-tom.png',
