@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>環島大冒險</title>
-  <meta name="description" content="專為手機與平板雙平台打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座知名地標，庫洛米、大耳狗、蠟筆小新、湯姆貓、傑利鼠一起從森林之星出發環島一周！" />
+  <meta name="description" content="專為手機與平板雙平台打造的完整彩色台灣地圖環島桌遊，保留本島 6 直轄市與 10 縣共 16 座知名地標，庫洛米、蠟筆小新、大耳狗、湯姆貓、傑利鼠一起從森林之星出發環島一周！" />
   <meta name="theme-color" content="#dff6ff" />
   <meta name="application-name" content="環島大冒險" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -588,7 +588,7 @@
       <div class="mb-4 sm:mb-5 relative">
         <div class="text-[11px] sm:text-xs font-black text-[#765b73] mb-2 flex flex-wrap items-center justify-between gap-1">
           <span>🎀 第三步：挑選角色與暱稱</span>
-          <span class="text-[#db2777]">庫洛米・大耳狗・蠟筆小新・湯姆貓・傑利鼠</span>
+          <span class="text-[#db2777]">庫洛米・蠟筆小新・大耳狗・湯姆貓・傑利鼠</span>
         </div>
         <div id="setupPlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5"></div>
       </div>
@@ -966,20 +966,20 @@
         svg: mkAvatarImg("./icons/char-kuromi.png?v=8", "庫洛米")
       },
       {
-        id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
-        color: "#0284c7", beacon: "#38bdf8", bg: "#e0f4ff",
-        activeBg: "linear-gradient(135deg, #c2ebff 0%, #7dd3fc 100%)", activeBorder: "#0369a1",
-        quote: "乘著軟綿綿白雲飛遍全台灣囉～",
-        img: "./icons/char-cinna.png?v=8",
-        svg: mkAvatarImg("./icons/char-cinna.png?v=8", "大耳狗")
-      },
-      {
         id: "shin", name: "蠟筆小新", shortName: "小新", subtitle: "濃眉動感小頑童",
         color: "#ea580c", beacon: "#fb923c", bg: "#ffedd5",
         activeBg: "linear-gradient(135deg, #ffe0b5 0%, #fdb674 100%)", activeBorder: "#c2410c",
         quote: "動感光波～出發去吃遍台灣美食！",
         img: "./icons/char-shin.png?v=8",
         svg: mkAvatarImg("./icons/char-shin.png?v=8", "蠟筆小新")
+      },
+      {
+        id: "cinna", name: "大耳狗", shortName: "大耳狗", subtitle: "雲朵大耳小白狗",
+        color: "#0284c7", beacon: "#38bdf8", bg: "#e0f4ff",
+        activeBg: "linear-gradient(135deg, #c2ebff 0%, #7dd3fc 100%)", activeBorder: "#0369a1",
+        quote: "乘著軟綿綿白雲飛遍全台灣囉～",
+        img: "./icons/char-cinna.png?v=8",
+        svg: mkAvatarImg("./icons/char-cinna.png?v=8", "大耳狗")
       },
       {
         id: "tom", name: "湯姆貓", shortName: "湯姆貓", subtitle: "機靈追逐藍灰貓",
@@ -994,8 +994,8 @@
         color: "#ca8a04", beacon: "#facc15", bg: "#fef9c3",
         activeBg: "linear-gradient(135deg, #fef08a 0%, #fde047 100%)", activeBorder: "#a16207",
         quote: "嘻嘻～邊吃台灣美食邊甩開湯姆貓囉！",
-        img: "./icons/char-jerry.png?v=2",
-        svg: mkAvatarImg("./icons/char-jerry.png?v=2", "傑利鼠")
+        img: "./icons/char-jerry.png?v=3",
+        svg: mkAvatarImg("./icons/char-jerry.png?v=3", "傑利鼠")
       }
     ];
 
@@ -1914,9 +1914,9 @@
       gourmetHotspots: new Set(),
       setupSlots: [
         { charId: "kuromi", name: "庫洛米",   isAI: false },
+        { charId: "shin",   name: "蠟筆小新", isAI: false },
         { charId: "cinna",  name: "大耳狗",   isAI: false },
-        { charId: "tom",    name: "湯姆貓",   isAI: false },
-        { charId: "jerry",  name: "傑利鼠",   isAI: false }
+        { charId: "tom",    name: "湯姆貓",   isAI: false }
       ],
       players: [],
       startIdx: 0,
