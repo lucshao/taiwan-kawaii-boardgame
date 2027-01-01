@@ -897,7 +897,7 @@
           <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
           <ul class="space-y-1 list-none pl-0">
             <li>✊ <strong>同格猜拳對決</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
-            <li>🚄 <strong>落後高鐵救援</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>，隨時有機會翻盤！</li>
+            <li>🚄 <strong>落後救援</strong>：競速／旅費模式落後 <strong>4 格以上</strong>免費 <strong>+2 步</strong>；美食王模式第 2 回合起落後 <strong>6 分以上</strong>觸發「🍽️ 大胃王救援」，本回合吃美食額外 <strong>+3 分</strong>！</li>
           </ul>
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
@@ -1541,7 +1541,10 @@
           return speak("休息一回合", { rate: 1.04, pitch: 1.12, interrupt: false, gapAfter: 280 });
         },
         announceRescue() {
-          return speak("高鐵救援，免費加兩步！", { rate: 1.06, pitch: 1.18, interrupt: false, gapAfter: 220 });
+          const line = state.mode === "gourmet"
+            ? "大胃王救援，這回合吃美食加三分！"
+            : "高鐵救援，免費加兩步！";
+          return speak(line, { rate: 1.06, pitch: 1.18, interrupt: false, gapAfter: 220 });
         },
         announceRpsStart(pA, pB) {
           if (!pA || !pB) return Promise.resolve(false);
@@ -1556,6 +1559,11 @@
         },
         announceArrival(st) {
           if (!st) return Promise.resolve(false);
+          if (state.mode === "gourmet" && st.food) {
+            const prefix = st.county.slice(0, 2);
+            const cleanFood = (st.food.startsWith(prefix) ? st.food.slice(prefix.length) : st.food).replace(/＆/g, "和");
+            return speak(`${st.county}，${cleanFood}`, { rate: 1.02, pitch: 1.1, interrupt: false, gapAfter: 300 });
+          }
           const place = st.speechLandmark || st.landmark;
           return speak(`${st.county}，${place}`, { rate: 1.02, pitch: 1.1, interrupt: false, gapAfter: 300 });
         },
@@ -2556,7 +2564,7 @@
                 <span class="truncate">${state.mode !== "gourmet" && p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
               </span>
               <span class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
-                ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
+                ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">${state.mode === "gourmet" ? "🍽️+3分" : "🚄+2"}</span>` : ""}
                 ${state.mode === "gourmet" ? `<span class="text-amber-900 font-black">🍱${p.foodScore}分</span>` : ""}
                 ${state.mode === "adventure" ? `<span class="text-amber-800">💰${p.coins}</span>` : ""}
                 ${showInlineBoost ? `<button type="button" data-inline-boost="1" title="花400💰本次擲骰+2步" class="px-1 sm:px-1.5 py-0.2 rounded-full border-[1.8px] border-[#4a3548] text-[9px] sm:text-[10px] font-black leading-tight active:translate-y-0.5 transition ${state.boostActive ? "bg-green-300 text-[#234328]" : "bg-yellow-200 text-[#4a3548] hover:bg-yellow-300"}">${state.boostActive ? "✅+2" : "🚄+2"}</button>` : ""}
@@ -2606,7 +2614,7 @@
       diceBtn.classList.toggle("dice-ready", canHumanRoll);
       diceBtn.style.background = canHumanRoll ? ch.activeBg : "#f8fafc";
       diceBtn.style.borderColor = canHumanRoll ? (state.rescueActive ? "#10b981" : ch.activeBorder) : "#4a3548";
-      const extraLabel = (state.rescueActive ? "🚄救援+2" : "") + (state.boostActive ? "🚄券+2" : "");
+      const extraLabel = (state.rescueActive ? (state.mode === "gourmet" ? "🍽️救援+3分" : "🚄救援+2") : "") + (state.boostActive ? "🚄券+2" : "");
       diceBtn.title = canHumanRoll
         ? (extraLabel ? `${p.name} 點擊擲骰（${extraLabel}）` : `${p.name} 點擊擲骰！`)
         : (state.gameOver ? "環島完成！" : "移動中...");
@@ -2615,7 +2623,7 @@
     // =========================================================================
     // 12. EVENT MODAL, GOURMET COLLECTOR, CATCH-UP RESCUE & SAME-TILE RPS DUEL
     // =========================================================================
-    function collectFood(player, st, lapBonusGained = 0) {
+    function collectFood(player, st, lapBonusGained = 0, rescueBonusPts = 0) {
       if (state.mode !== "gourmet" || !player || !st || !st.food) return null;
       const isHotspot = state.gourmetHotspots.has(st.id);
       const earnedPts = st.foodPts * (isHotspot ? 2 : 1);
@@ -2640,6 +2648,11 @@
           player.foodScore += 10;
           bonuses.push("🇹🇼 北中南東吃透透大滿貫 +10 分！");
         }
+      }
+
+      if (rescueBonusPts > 0) {
+        player.foodScore += rescueBonusPts;
+        bonuses.push(`🍽️ 大胃王救援 +${rescueBonusPts} 分！`);
       }
 
       if (lapBonusGained > 0) {
@@ -2671,7 +2684,7 @@
       banner.id = "rescueBanner";
       banner.className = "pointer-events-none fixed top-12 sm:top-14 inset-x-0 mx-auto w-fit max-w-[92vw] z-50 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full border-[3px] border-[#047857] bg-gradient-to-r from-[#a7f3d0] via-[#fef08a] to-[#a7f3d0] font-black text-xs sm:text-sm text-[#14532d] shadow-lg anim-pop text-center";
       banner.textContent = state.mode === "gourmet"
-        ? `🚄 高鐵美食救援！${player.name} 本次擲骰免費 +2 步！`
+        ? `🍽️ 大胃王救援！${player.name} 本回合吃美食額外 +3 分！`
         : `🚄 高鐵落後救援！${player.name} 本次擲骰免費 +2 步！`;
       document.body.appendChild(banner);
       rescueBannerTimer = setTimeout(() => {
@@ -2687,6 +2700,8 @@
       if (!state.enableRescue || !player || state.gameOver || player.skipTurns > 0) return null;
       let shouldRescue = false;
       if (state.mode === "gourmet") {
+        // Never trigger on Round 1 before everyone has rolled at least once!
+        if (state.round < 2) return null;
         const maxScore = Math.max(...state.players.map((p) => p.foodScore));
         shouldRescue = (maxScore - player.foodScore) >= 6;
       } else {
@@ -3027,7 +3042,8 @@
       }
 
       const bonusSteps = state.boostActive ? 2 : 0;
-      const rescueSteps = state.rescueActive ? 2 : 0;
+      const rescueSteps = (state.rescueActive && !isGourmet) ? 2 : 0;
+      const gourmetRescuePts = (state.rescueActive && isGourmet) ? 3 : 0;
       state.boostActive = false;
       state.rescueActive = false;
       updateTurnControls();
@@ -3047,7 +3063,7 @@
 
       const st = STATIONS[player.pos];
       if (!player.visited.has(st.id)) { player.visited.add(st.id); player.stamps++; }
-      const foodNotice = collectFood(player, st, lapBonus);
+      const foodNotice = collectFood(player, st, lapBonus, gourmetRescuePts);
       renderPlayersPanel();
       let lastArrivalSpeech = Voice.announceArrival(st);
 
