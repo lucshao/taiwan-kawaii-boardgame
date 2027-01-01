@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
-  <link rel="stylesheet" href="./tailwind.css?v=28" />
+  <link rel="stylesheet" href="./tailwind.css?v=30" />
   <style>
     * {
       box-sizing: border-box;
@@ -508,10 +508,11 @@
           <div class="text-xs font-black text-[#8a5d84] mb-2 flex items-center gap-1.5">
             <span>👥</span> 第一步：選擇遊玩人數
           </div>
-          <div class="grid grid-cols-3 gap-2" id="playerCountBtns">
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2" id="playerCountBtns">
             <button type="button" data-count="2" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">2 人</button>
             <button type="button" data-count="3" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">3 人</button>
             <button type="button" data-count="4" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">4 人</button>
+            <button type="button" data-count="5" class="kawaii-pill py-1.5 sm:py-2 font-black text-sm sm:text-base bg-white hover:bg-pink-50">5 人</button>
           </div>
           <p class="text-[11px] text-[#7c6279] mt-2 font-bold">
             💡 可點擊「真人 / 電腦」切換 AI 陪玩！
@@ -524,8 +525,8 @@
           </div>
           <div class="grid grid-cols-2 gap-2 mb-2" id="modeBtns">
             <button type="button" data-mode="classic" class="kawaii-pill px-2.5 py-2 text-center bg-white">
-              <div class="font-black text-xs text-[#4a3548] whitespace-nowrap">🎲 經典競速</div>
-              <div id="modeClassicSub" class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">環島 1 圈競速</div>
+              <div class="font-black text-xs text-[#4a3548] whitespace-nowrap">🏆 環島王</div>
+              <div id="modeClassicSub" class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">環島 1 圈賽跑</div>
             </button>
             <button type="button" data-mode="gourmet" class="kawaii-pill px-2.5 py-2 text-center bg-white">
               <div class="font-black text-xs text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
@@ -913,7 +914,7 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🏁 經典競速與操作（可選 1～5 圈！）</div>
+          <div class="font-black text-[#4a3548] mb-1">🏆 環島王模式與操作（可選 1～5 圈！）</div>
           點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，可自由選擇 <strong>1～5 圈</strong>（預設 1 圈），<strong>最先完成指定圈數回到森林之星就是冠軍！</strong>
         </div>
         <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
@@ -928,7 +929,7 @@
           <div class="font-black text-[#4a3548] mb-1">✊ 同格猜拳 ＆ 🚄 落後救援（預設開啟）</div>
           <ul class="space-y-1 list-none pl-0">
             <li>✊ <strong>同格猜拳對決</strong>：兩位玩家停在同一個縣市時，展開秘密剪刀石頭布對決，勝者立刻<strong>前進 +1 步</strong>！</li>
-            <li>🚄 <strong>落後高鐵救援（經典競速模式）</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>！（美食王模式不啟用）</li>
+            <li>🚄 <strong>落後高鐵救援（環島王模式）</strong>：落後第一名 <strong>4 格以上</strong>時，該回合自動獲得<strong>免費高鐵加速 +2 步</strong>！（美食王模式不啟用）</li>
           </ul>
         </div>
         <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
@@ -1916,7 +1917,8 @@
         { charId: "kuromi", name: "庫洛米",   isAI: false },
         { charId: "shin",   name: "蠟筆小新", isAI: false },
         { charId: "cinna",  name: "大耳狗",   isAI: false },
-        { charId: "tom",    name: "湯姆貓",   isAI: false }
+        { charId: "tom",    name: "湯姆貓",   isAI: false },
+        { charId: "jerry",  name: "傑利鼠",   isAI: false }
       ],
       players: [],
       startIdx: 0,
@@ -1956,7 +1958,7 @@
       });
 
       const isGourmet = state.mode === "gourmet";
-      if ($("modeClassicSub")) $("modeClassicSub").textContent = `環島 ${state.targetLaps} 圈競速`;
+      if ($("modeClassicSub")) $("modeClassicSub").textContent = `環島 ${state.targetLaps} 圈賽跑`;
       if ($("modeGourmetSub")) $("modeGourmetSub").textContent = `${state.gourmetRounds}回合雙倍名店`;
       if ($("classicLapsConfig")) $("classicLapsConfig").classList.toggle("hidden", isGourmet);
       if ($("gourmetRoundsConfig")) $("gourmetRoundsConfig").classList.toggle("hidden", !isGourmet);
@@ -2415,7 +2417,14 @@
         const pts = [{ dx: 0, dy: -35 }, { dx: -29, dy: 9 }, { dx: 29, dy: 9 }];
         return pts[idx] || { dx: 0, dy: 0 };
       }
-      const pts = [{ dx: -28, dy: -30 }, { dx: 28, dy: -30 }, { dx: -28, dy: 13 }, { dx: 28, dy: 13 }];
+      if (n === 4) {
+        const pts = [{ dx: -28, dy: -30 }, { dx: 28, dy: -30 }, { dx: -28, dy: 13 }, { dx: 28, dy: 13 }];
+        return pts[idx] || { dx: 0, dy: 0 };
+      }
+      const pts = [
+        { dx: -36, dy: -32 }, { dx: 0, dy: -38 }, { dx: 36, dy: -32 },
+        { dx: -24, dy: 14 }, { dx: 24, dy: 14 }
+      ];
       return pts[idx] || { dx: 0, dy: 0 };
     }
 
@@ -2893,8 +2902,14 @@
 
     function renderPlayersPanel() {
       const panel = $("playersPanel");
-      const cols = state.players.length <= 2 ? "grid-cols-2" : (state.players.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-4");
-      panel.className = `dock-players-grid flex-1 min-w-0 grid ${cols} gap-1.5 sm:gap-2 items-stretch`;
+      const pCount = state.players.length;
+      const isFive = pCount >= 5;
+      const cols = pCount <= 2
+        ? "grid-cols-2"
+        : (pCount === 3
+            ? "grid-cols-2 sm:grid-cols-3"
+            : (pCount === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3"));
+      panel.className = `dock-players-grid flex-1 min-w-0 grid ${cols} ${isFive ? "gap-1 sm:gap-1.5" : "gap-1.5 sm:gap-2"} items-stretch`;
       panel.innerHTML = "";
 
       const goalPos = getClassicGoalPos();
@@ -2910,7 +2925,7 @@
 
         const canTapRoll = isCurrent && !p.isAI && !state.isBusy;
         const row = document.createElement("div");
-        row.className = `rounded-xl sm:rounded-2xl px-1.5 py-1 sm:px-2.5 sm:py-1.5 transition-all flex items-center gap-1.5 sm:gap-2 min-w-0${canTapRoll ? " cursor-pointer active:translate-y-0.5 hover:brightness-[1.03]" : ""}`;
+        row.className = `rounded-xl sm:rounded-2xl ${isFive ? "px-1.5 py-0.5 sm:px-2 sm:py-1" : "px-1.5 py-1 sm:px-2.5 sm:py-1.5"} transition-all flex items-center gap-1.5 sm:gap-2 min-w-0${canTapRoll ? " cursor-pointer active:translate-y-0.5 hover:brightness-[1.03]" : ""}`;
         row.style.border = isCurrent ? `3px solid ${ch.activeBorder}` : "2px solid rgba(74,53,72,0.16)";
         row.style.background = isCurrent ? ch.activeBg : "#ffffff";
         row.style.boxShadow = isCurrent ? `0 3px 0 ${ch.activeBorder}` : "none";
@@ -3986,7 +4001,7 @@
         : `恭喜 ${champion.name} 奪冠！`;
       $("winnerQuote").textContent = `「${ch.quote}」`;
 
-      const medals = ["🥇", "🥈", "🥉", "🎀"];
+      const medals = ["🥇", "🥈", "🥉", "🎀", "⭐"];
       $("victoryRankings").innerHTML = sorted.map((p, i) => {
         const pch = getChar(p.charId);
         const foodEmojiLine = isGourmet
