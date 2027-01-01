@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=8" />
-  <link rel="stylesheet" href="./tailwind.css?v=24" />
+  <link rel="stylesheet" href="./tailwind.css?v=26" />
   <style>
     * {
       box-sizing: border-box;
@@ -522,16 +522,51 @@
           <div class="text-xs font-black text-[#477998] mb-2 flex items-center gap-1.5">
             <span>🎮</span> 第二步：選擇玩法
           </div>
-          <div class="grid grid-cols-2 gap-2 mb-2.5" id="modeBtns">
+          <div class="grid grid-cols-2 gap-2 mb-2" id="modeBtns">
             <button type="button" data-mode="classic" class="kawaii-pill px-2.5 py-2 text-center bg-white">
               <div class="font-black text-xs text-[#4a3548] whitespace-nowrap">🎲 經典競速</div>
-              <div class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">運氣卡＋升退站</div>
+              <div id="modeClassicSub" class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">環島 1 圈競速</div>
             </button>
             <button type="button" data-mode="gourmet" class="kawaii-pill px-2.5 py-2 text-center bg-white">
               <div class="font-black text-xs text-[#4a3548] whitespace-nowrap">🍱 美食王</div>
-              <div class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">6回合雙倍名店</div>
+              <div id="modeGourmetSub" class="text-[10px] text-[#765b73] mt-0.5 whitespace-nowrap">6回合雙倍名店</div>
             </button>
           </div>
+
+          <!-- Classic Mode: Target Laps Selector (1 ~ 5, default 1) -->
+          <div id="classicLapsConfig" class="mb-2.5 bg-white/90 border-2 border-[#4a3548]/15 rounded-xl px-2.5 py-2">
+            <div class="flex items-center justify-between gap-1.5 mb-1.5">
+              <span class="text-[11px] font-black text-[#4a3548]">🔄 環島圈數</span>
+              <span id="classicLapsHint" class="text-[10px] font-bold text-[#db2777]">預設 1 圈（最高 5 圈）</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5" id="classicLapsBtns">
+              <button type="button" data-laps="1" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">1圈</button>
+              <button type="button" data-laps="2" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">2圈</button>
+              <button type="button" data-laps="3" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">3圈</button>
+              <button type="button" data-laps="4" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">4圈</button>
+              <button type="button" data-laps="5" class="kawaii-pill py-1 text-xs font-black bg-white text-[#4a3548]">5圈</button>
+            </div>
+          </div>
+
+          <!-- Gourmet Mode: Rounds Selector (1 ~ 30, default 6) -->
+          <div id="gourmetRoundsConfig" class="hidden mb-2.5 bg-white/90 border-2 border-[#4a3548]/15 rounded-xl px-2.5 py-2">
+            <div class="flex items-center justify-between gap-1.5 mb-1.5">
+              <span class="text-[11px] font-black text-[#4a3548]">⏱️ 美食王回合數</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnGourmetRoundMinus" aria-label="減少回合" class="w-7 h-7 rounded-full bg-white border-2 border-[#4a3548] font-black text-sm text-[#4a3548] flex items-center justify-center active:translate-y-0.5 disabled:opacity-35">－</button>
+                <span id="gourmetRoundsValue" class="min-w-[54px] text-center font-black text-xs text-[#92400e] bg-amber-100 border border-amber-300 rounded-full px-2 py-0.5">6 回合</span>
+                <button type="button" id="btnGourmetRoundPlus" aria-label="增加回合" class="w-7 h-7 rounded-full bg-white border-2 border-[#4a3548] font-black text-sm text-[#4a3548] flex items-center justify-center active:translate-y-0.5 disabled:opacity-35">＋</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1" id="gourmetRoundPresets">
+              <button type="button" data-rounds="6" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">6回</button>
+              <button type="button" data-rounds="10" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">10回</button>
+              <button type="button" data-rounds="15" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">15回</button>
+              <button type="button" data-rounds="20" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">20回</button>
+              <button type="button" data-rounds="30" class="kawaii-pill py-1 text-[11px] font-black bg-white text-[#4a3548]">30回</button>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label class="flex items-center gap-1 text-[11px] font-bold text-[#5a4358] cursor-pointer">
               <input type="checkbox" id="rpsDuelToggle" checked class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
@@ -878,13 +913,13 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-bold text-[#5a4358] leading-relaxed">
         <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🏁 勝利目標與操作</div>
-          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，<strong>最先回到森林之星就是冠軍！</strong>
+          <div class="font-black text-[#4a3548] mb-1">🏁 經典競速與操作（可選 1～5 圈！）</div>
+          點擊左下角 <strong>3D 骰子</strong> 或直接點擊<strong>輪到的玩家人物</strong>即可擲骰前進！從<strong>森林之星</strong>出發順時針環遊全台 <strong>16 座（6 直轄市＋10 縣）</strong>知名地標，可自由選擇 <strong>1～5 圈</strong>（預設 1 圈），<strong>最先完成指定圈數回到森林之星就是冠軍！</strong>
         </div>
         <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
-          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（6 回合吃到飽！）</div>
+          <div class="font-black text-[#4a3548] mb-1">🍱 環島美食王模式（可選 1～30 回合！）</div>
           <ul class="space-y-1 list-none pl-0">
-            <li>🔄 <strong>6 回合繞圈巡迴</strong>：不以誰先回家結束，每人玩滿 <strong>6 回合</strong>純比總分！每繞完一圈經過森林之星再加 <strong>+2 分</strong>。</li>
+            <li>🔄 <strong>自訂回合繞圈巡迴</strong>：不以誰先回家結束，預設 <strong>6 回合</strong>（最高可選 <strong>30 回合</strong>）純比總分！每繞完一圈經過起點再加 <strong>+2 分</strong>。</li>
             <li>⭐ <strong>人氣名店 ×2</strong>：每局在北中南東各隨機標記 1 間 <strong>⭐×2 人氣名店</strong>（共 4 間），吃到直接<strong>雙倍積分</strong>！</li>
             <li>🇹🇼 <strong>北中南東吃透透套餐</strong>：集滿 <strong>3 區額外 +5 分</strong>、集滿全部 <strong>4 區再 +10 分</strong>（大滿貫共 +15 分），隨時逆轉奪冠！</li>
           </ul>
@@ -1373,7 +1408,11 @@
     // =========================================================================
     // 4. 16 EXTRA-LARGE PORTRAIT STATIONS — 6 直轄市 + 10 縣 ONLY (Zero county names!)
     // =========================================================================
-    const GOURMET_MAX_ROUNDS = 6;
+    const CLASSIC_MIN_LAPS = 1;
+    const CLASSIC_MAX_LAPS = 5;
+    const GOURMET_MIN_ROUNDS = 1;
+    const GOURMET_DEFAULT_ROUNDS = 6;
+    const GOURMET_MAX_ROUNDS = 30;
     const REGION_ORDER = ["north", "central", "south", "east"];
     const REGION_META = {
       north:   { label: "北", full: "北區", bg: "#bae6fd", border: "#0284c7", text: "#0c4a6e" },
@@ -1779,9 +1818,21 @@
         speak,
         announceFirstStart(player) {
           if (!player) return Promise.resolve(false);
+          const numToZh = (n) => {
+            const digits = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+            if (n === 2) return "兩";
+            if (n <= 9) return digits[n] || String(n);
+            if (n === 10) return "十";
+            if (n < 20) return `十${digits[n - 10]}`;
+            const tens = Math.floor(n / 10);
+            const ones = n % 10;
+            return `${digits[tens]}十${digits[ones]}`;
+          };
           const introLine = state.mode === "gourmet"
-            ? "六回合環島美食大挑戰，看誰吃最多成為美食王！"
-            : "看誰先完成環島回到家！";
+            ? `${numToZh(state.gourmetRounds)}回合環島美食大挑戰，看誰吃最多成為美食王！`
+            : (state.targetLaps > 1
+                ? `環島${numToZh(state.targetLaps)}圈大挑戰，看誰先完成回到家！`
+                : "看誰先完成環島回到家！");
           speak(introLine, { rate: 1.04, pitch: 1.15, interrupt: true, gapAfter: 280 });
           return speak(`${player.name}先出發！`, { rate: 1.04, pitch: 1.15, interrupt: false, gapAfter: 260 });
         },
@@ -1847,6 +1898,8 @@
     const state = {
       playerCount: 2,
       mode: "classic",
+      targetLaps: 1,
+      gourmetRounds: GOURMET_DEFAULT_ROUNDS,
       exactFinish: false,
       enableRps: true,
       enableRescue: true,
@@ -1871,6 +1924,7 @@
     const $ = (id) => document.getElementById(id);
     const getChar = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
     const stationByCounty = new Map(STATIONS.map((s) => [s.countyId, s]));
+    const getClassicGoalPos = () => STATIONS.length * Math.max(CLASSIC_MIN_LAPS, Math.min(CLASSIC_MAX_LAPS, state.targetLaps || 1));
 
     // =========================================================================
     // 7. SETUP SCREEN
@@ -1894,6 +1948,45 @@
       });
 
       const isGourmet = state.mode === "gourmet";
+      if ($("modeClassicSub")) $("modeClassicSub").textContent = `環島 ${state.targetLaps} 圈競速`;
+      if ($("modeGourmetSub")) $("modeGourmetSub").textContent = `${state.gourmetRounds}回合雙倍名店`;
+      if ($("classicLapsConfig")) $("classicLapsConfig").classList.toggle("hidden", isGourmet);
+      if ($("gourmetRoundsConfig")) $("gourmetRoundsConfig").classList.toggle("hidden", !isGourmet);
+
+      document.querySelectorAll("#classicLapsBtns button").forEach((btn) => {
+        const active = Number(btn.dataset.laps) === state.targetLaps;
+        btn.classList.toggle("bg-gradient-to-b", active);
+        btn.classList.toggle("from-[#ff9fc2]", active);
+        btn.classList.toggle("to-[#f4649b]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-[#4a3548]", !active);
+      });
+      if ($("classicLapsHint")) {
+        $("classicLapsHint").textContent = `目前 ${state.targetLaps} 圈（共 ${STATIONS.length * state.targetLaps} 格）`;
+      }
+
+      if ($("gourmetRoundsValue")) $("gourmetRoundsValue").textContent = `${state.gourmetRounds} 回合`;
+      if ($("btnGourmetRoundMinus")) $("btnGourmetRoundMinus").disabled = state.gourmetRounds <= GOURMET_MIN_ROUNDS;
+      if ($("btnGourmetRoundPlus")) $("btnGourmetRoundPlus").disabled = state.gourmetRounds >= GOURMET_MAX_ROUNDS;
+      document.querySelectorAll("#gourmetRoundPresets button").forEach((btn) => {
+        const active = Number(btn.dataset.rounds) === state.gourmetRounds;
+        btn.classList.toggle("bg-gradient-to-b", active);
+        btn.classList.toggle("from-[#fbbf24]", active);
+        btn.classList.toggle("to-[#f59e0b]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-[#4a3548]", !active);
+      });
+
+      if ($("btnStartGame")) {
+        $("btnStartGame").textContent = isGourmet
+          ? `🍱 開始 ${state.gourmetRounds} 回合環島美食王！`
+          : (state.targetLaps > 1
+              ? `🚀 挑戰環島 ${state.targetLaps} 圈・出發！`
+              : "🚀 從森林之星出發去環島！");
+      }
+
       ["exactFinishToggle", "rescueToggle"].forEach((id) => {
         const el = $(id);
         if (el) {
@@ -2600,11 +2693,12 @@
         return gainedLapBonus;
       }
 
+      const goalPos = getClassicGoalPos();
       for (let s = 0; s < count; s++) {
         const prevPos = player.pos;
         let nextPos = prevPos + dir;
 
-        if (dir > 0 && nextPos > STATIONS.length) {
+        if (dir > 0 && nextPos > goalPos) {
           if (state.exactFinish) {
             const remaining = count - s;
             for (let b = 0; b < remaining; b++) {
@@ -2614,7 +2708,7 @@
             }
             break;
           } else {
-            player.pos = STATIONS.length;
+            player.pos = goalPos;
             break;
           }
         }
@@ -2624,9 +2718,18 @@
         player.pos = nextPos;
         await animateSingleHop(player, prevPos, nextPos, s);
 
-        if (dir > 0 && player.pos >= STATIONS.length) {
+        if (dir > 0 && player.pos > 0 && player.pos < goalPos && player.pos % STATIONS.length === 0) {
+          const doneLaps = Math.floor(player.pos / STATIONS.length);
+          if (doneLaps > (player.laps || 0)) {
+            player.laps = doneLaps;
+            Sound.boost();
+          }
+        }
+
+        if (dir > 0 && player.pos >= goalPos) {
           if (!state.exactFinish || s === count - 1) {
-            player.pos = STATIONS.length;
+            player.pos = goalPos;
+            player.laps = state.targetLaps;
             break;
           }
         }
@@ -2774,13 +2877,15 @@
       panel.className = `dock-players-grid flex-1 min-w-0 grid ${cols} gap-1.5 sm:gap-2 items-stretch`;
       panel.innerHTML = "";
 
+      const goalPos = getClassicGoalPos();
       state.players.forEach((p, idx) => {
         const ch = getChar(p.charId);
         const isCurrent = idx === state.currentIdx && !state.gameOver;
         const pct = state.mode === "gourmet"
           ? Math.min(100, Math.round((p.foods.length / STATIONS.length) * 100))
-          : Math.min(100, Math.round((p.pos / STATIONS.length) * 100));
-        const st = p.pos >= STATIONS.length ? STATIONS[0] : STATIONS[p.pos];
+          : Math.min(100, Math.round((p.pos / goalPos) * 100));
+        const st = (state.mode !== "gourmet" && p.pos >= goalPos) ? STATIONS[0] : STATIONS[p.pos % STATIONS.length];
+        const curLap = p.pos >= goalPos ? state.targetLaps : Math.min(state.targetLaps, Math.floor(p.pos / STATIONS.length) + 1);
         const showRescueBadge = isCurrent && state.rescueActive;
 
         const canTapRoll = isCurrent && !p.isAI && !state.isBusy;
@@ -2810,7 +2915,7 @@
               const has = p.regions && p.regions.has(r);
               return `<span class="px-1 rounded text-[8.5px] sm:text-[9.5px] font-black leading-tight" style="background:${has ? rm.bg : "rgba(74,53,72,0.08)"};color:${has ? rm.text : "rgba(74,53,72,0.38)"};border:1px solid ${has ? rm.border : "transparent"}">${rm.label}</span>`;
             }).join("")}</span>`
-          : `<span class="text-[10px] sm:text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${p.pos}/${STATIONS.length}</span>`;
+          : `<span class="text-[9.5px] sm:text-[11px] font-black flex-shrink-0" style="color:${isCurrent ? ch.activeBorder : "#db2777"}">${state.targetLaps > 1 ? `🏁${curLap}/${state.targetLaps}圈` : `${p.pos}/${STATIONS.length}`}</span>`;
 
         row.innerHTML = `
           <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border-2 border-[#4a3548] p-0.5 flex-shrink-0 shadow-sm">
@@ -2828,11 +2933,13 @@
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
               <span class="truncate flex items-center gap-1 min-w-0">
                 <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
-                <span class="truncate">${state.mode !== "gourmet" && p.pos >= STATIONS.length ? "冠軍🏆" : getStationTitle(st)}</span>
+                <span class="truncate">${state.mode !== "gourmet" && p.pos >= goalPos ? "冠軍🏆" : getStationTitle(st)}</span>
               </span>
               <span class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
                 ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
-                ${state.mode === "gourmet" ? `<span class="text-amber-900 font-black">🍱${p.foodScore}分</span>` : ""}
+                ${state.mode === "gourmet"
+                  ? `<span class="text-amber-900 font-black">🍱${p.foodScore}分</span>`
+                  : (state.targetLaps > 1 ? `<span class="text-[9.5px] sm:text-[10.5px] font-black text-pink-600">${p.pos >= goalPos ? "完賽" : `${p.pos % STATIONS.length}/${STATIONS.length}`}</span>` : "")}
               </span>
             </div>
           </div>
@@ -2842,14 +2949,15 @@
 
       const rc = $("roundCounter");
       if (state.mode === "gourmet") {
-        const curR = Math.min(state.round, GOURMET_MAX_ROUNDS);
-        const isLast = curR === GOURMET_MAX_ROUNDS;
-        rc.textContent = isLast ? `最後 ${curR}/${GOURMET_MAX_ROUNDS} 回合🔥` : `第 ${curR}/${GOURMET_MAX_ROUNDS} 回合`;
+        const totalR = state.gourmetRounds;
+        const curR = Math.min(state.round, totalR);
+        const isLast = curR === totalR;
+        rc.textContent = isLast ? `最後 ${curR}/${totalR} 回合🔥` : `第 ${curR}/${totalR} 回合`;
         rc.style.background = isLast ? "#fee2e2" : "#fef3c7";
         rc.style.color = isLast ? "#b91c1c" : "#92400e";
         rc.style.borderColor = isLast ? "#f87171" : "#fbbf24";
       } else {
-        rc.textContent = `第 ${state.round} 回合`;
+        rc.textContent = state.targetLaps > 1 ? `第 ${state.round} 回合・目標 ${state.targetLaps} 圈` : `第 ${state.round} 回合`;
         rc.style.background = "";
         rc.style.color = "";
         rc.style.borderColor = "";
@@ -2952,7 +3060,7 @@
       state.rescueActive = false;
       if (state.mode === "gourmet") return null;
       if (!state.enableRescue || !player || state.gameOver || player.skipTurns > 0) return null;
-      if (player.pos >= STATIONS.length - 1) return null;
+      if (player.pos >= getClassicGoalPos() - 1) return null;
       const maxPos = Math.max(...state.players.map((p) => p.pos));
       if (maxPos - player.pos >= 4) {
         state.rescueActive = true;
@@ -3200,12 +3308,18 @@
     async function maybeRunRpsDuel(player) {
       if (!state.enableRps || state.gameOver || !player) return false;
       const isGourmet = state.mode === "gourmet";
-      if (!isGourmet && (player.pos <= 0 || player.pos >= STATIONS.length)) return false;
+      const goalPos = getClassicGoalPos();
+      if (!isGourmet && (player.pos <= 0 || player.pos >= goalPos)) return false;
       if (isGourmet && player.pos === 0 && (player.totalSteps || 0) === 0) return false;
-      const opp = state.players.find((o) => o.id !== player.id && o.pos === player.pos && (!isGourmet || o.pos !== 0 || (o.totalSteps || 0) > 0));
+      const curTile = player.pos % STATIONS.length;
+      const opp = state.players.find((o) =>
+        o.id !== player.id &&
+        (o.pos % STATIONS.length) === curTile &&
+        (isGourmet ? (o.pos !== 0 || (o.totalSteps || 0) > 0) : (o.pos > 0 && o.pos < goalPos))
+      );
       if (!opp) return false;
 
-      const st = STATIONS[player.pos];
+      const st = STATIONS[curTile];
       Sound.chance();
       Voice.announceRpsStart(player, opp);
       const { winner, winSpeech } = await runRpsDuelModal(player, opp, st);
@@ -3215,7 +3329,7 @@
 
       const duelLap = await movePlayerSteps(winner, 1);
       renderPlayersPanel();
-      if (!isGourmet && winner.pos >= STATIONS.length) {
+      if (!isGourmet && winner.pos >= goalPos) {
         triggerVictory(winner);
         return true;
       }
@@ -3227,8 +3341,11 @@
     }
 
     function showSecondaryArrivalIntro(player, lapBonusGained = 0) {
-      if (player.pos >= 0 && player.pos < STATIONS.length) {
-        const destSt = STATIONS[player.pos];
+      const isValidPos = state.mode === "gourmet"
+        ? (player.pos >= 0 && player.pos < STATIONS.length)
+        : (player.pos >= 0 && player.pos < getClassicGoalPos());
+      if (isValidPos) {
+        const destSt = STATIONS[player.pos % STATIONS.length];
         if (!player.visited.has(destSt.id)) {
           player.visited.add(destSt.id);
           player.stamps++;
@@ -3252,6 +3369,7 @@
 
       const player = state.players[state.currentIdx];
       const isGourmet = state.mode === "gourmet";
+      const goalPos = getClassicGoalPos();
 
       if (player.skipTurns > 0) {
         player.skipTurns--;
@@ -3295,9 +3413,9 @@
       const lapBonus = await movePlayerSteps(player, totalSteps);
       renderPlayersPanel();
 
-      if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
+      if (!isGourmet && player.pos >= goalPos) { triggerVictory(player); return; }
 
-      const st = STATIONS[player.pos];
+      const st = STATIONS[player.pos % STATIONS.length];
       if (!player.visited.has(st.id)) { player.visited.add(st.id); player.stamps++; }
       const foodNotice = collectFood(player, st, lapBonus, 0);
       renderPlayersPanel();
@@ -3309,9 +3427,13 @@
         Sound.hop(5);
         renderPlayersPanel();
         const isHomeLoop = st.type === "start";
+        const doneLaps = Math.floor(player.pos / STATIONS.length);
+        const isClassicLapPass = isHomeLoop && !isGourmet && state.targetLaps > 1 && doneLaps > 0;
         await showEventModal({
           ribbon: isHomeLoop
-            ? (isGourmet ? "🏠 回到高雄起點吃肉包！" : "🏠 回到溫暖的森林之星！")
+            ? (isGourmet
+                ? "🏠 回到高雄起點吃肉包！"
+                : (isClassicLapPass ? `🏠 完成第 ${doneLaps} 圈・繼續環島！` : "🏠 回到溫暖的森林之星！"))
             : (isGourmet ? "🍽️ 品嚐在地美食！" : "📍 抵達知名景點！"),
           ribbonBg: isHomeLoop ? "#ffe4e6" : (isGourmet ? "#fef3c7" : "#e0f2fe"),
           charId: player.charId, landmarkSvg: getStationSvg(st),
@@ -3319,13 +3441,17 @@
           subtitle: isHomeLoop
             ? (isGourmet
                 ? `${player.name} 繞回高雄起點！繼續環島大吃美食！`
-                : `${player.name} 繞回起點森林之星！繼續環島吃美食！`)
+                : (isClassicLapPass
+                    ? `${player.name} 完成第 ${doneLaps} 圈！朝第 ${doneLaps + 1}/${state.targetLaps} 圈衝刺！`
+                    : `${player.name} 繞回起點森林之星！繼續環島冒險！`))
             : (isGourmet
                 ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）・美食打卡！`
                 : `${player.name} 抵達第 ${st.id} 站・戳章 GET！`),
           introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
           body: "",
-          badgeText: isHomeLoop ? "🎉 繞島巡迴加油！" : (isGourmet ? "😋 美食打卡完成！" : "📸 觀光打卡完成！"),
+          badgeText: isHomeLoop
+            ? (isClassicLapPass ? `🔥 還剩 ${state.targetLaps - doneLaps} 圈衝刺！` : "🎉 繞島巡迴加油！")
+            : (isGourmet ? "😋 美食打卡完成！" : "📸 觀光打卡完成！"),
           badgeBg: isHomeLoop ? "#fecdd3" : (isGourmet ? "#fde68a" : "#bae6fd"),
           canShield: false, isAI: player.isAI
         });
@@ -3345,7 +3471,7 @@
         });
         const subLap = await movePlayerSteps(player, st.delta);
         renderPlayersPanel();
-        if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
+        if (!isGourmet && player.pos >= goalPos) { triggerVictory(player); return; }
         lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
       } else if (st.type === "retreat") {
         Sound.retreat();
@@ -3421,7 +3547,7 @@
           if (card.value > 0) player.boostsHit++;
           else player.trapsHit++;
           const subLap = await movePlayerSteps(player, card.value);
-          if (!isGourmet && player.pos >= STATIONS.length) {
+          if (!isGourmet && player.pos >= goalPos) {
             renderPlayersPanel();
             triggerVictory(player);
             return;
@@ -3429,7 +3555,7 @@
           lastArrivalSpeech = showSecondaryArrivalIntro(player, subLap);
         }
         renderPlayersPanel();
-        if (!isGourmet && player.pos >= STATIONS.length) { triggerVictory(player); return; }
+        if (!isGourmet && player.pos >= goalPos) { triggerVictory(player); return; }
       }
 
       // Wait until the arrival (county + landmark) speech completely finishes!
@@ -3462,7 +3588,7 @@
       state.currentIdx = (state.currentIdx + 1) % state.players.length;
       if (state.currentIdx === state.startIdx) {
         state.round++;
-        if (state.mode === "gourmet" && state.round > GOURMET_MAX_ROUNDS) {
+        if (state.mode === "gourmet" && state.round > state.gourmetRounds) {
           triggerVictory(null);
           return;
         }
@@ -3817,15 +3943,20 @@
       Promise.race([winSpeech, sleep(2100)]).then(launchShow);
 
       const ch = getChar(champion.charId);
+      const goalPos = getClassicGoalPos();
       addLog(isGourmet
-        ? `🍱 ${GOURMET_MAX_ROUNDS}回合結束！【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
-        : `🏆 恭喜【${champion.name}】率先環島一周回到森林之星，勇奪冠軍！！`);
+        ? `🍱 ${state.gourmetRounds}回合結束！【${champion.name}】以 ${champion.foodScore} 分榮獲環島美食王！`
+        : (state.targetLaps > 1
+            ? `🏆 恭喜【${champion.name}】率先完成環島 ${state.targetLaps} 圈回到森林之星，勇奪冠軍！！`
+            : `🏆 恭喜【${champion.name}】率先環島一周回到森林之星，勇奪冠軍！！`));
       renderPlayersPanel();
       updateTurnControls();
 
       $("victoryTopBadge").textContent = isGourmet
-        ? `🍱 ${GOURMET_MAX_ROUNDS} 回合環島美食王總結算！`
-        : "🏆 環島一周・凱旋回到森林之星！";
+        ? `🍱 ${state.gourmetRounds} 回合環島美食王總結算！`
+        : (state.targetLaps > 1
+            ? `🏆 完成環島 ${state.targetLaps} 圈・凱旋回到森林之星！`
+            : "🏆 環島一周・凱旋回到森林之星！");
       $("victoryRankingTitle").textContent = isGourmet
         ? "🍱 環島美食王總積分榜"
         : "🎖️ 環島旅遊護照總結算";
@@ -3849,6 +3980,10 @@
             ].filter(Boolean).join(" ")
           : "";
         const regCount = p.regions ? p.regions.size : 0;
+        const doneLaps = Math.min(state.targetLaps, Math.floor(p.pos / STATIONS.length));
+        const classicProgressText = state.targetLaps > 1
+          ? `進度 ${doneLaps}/${state.targetLaps} 圈 (${p.pos}/${goalPos}格) • 升站 ${p.boostsHit}次`
+          : `進度 ${p.pos}/${STATIONS.length} • 升站 ${p.boostsHit}次`;
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border-2 border-[#4a3548]/15">
             <div class="flex items-center gap-2 min-w-0">
@@ -3858,7 +3993,7 @@
                 <div class="font-black text-sm text-[#4a3548] truncate">${p.name}${bonusTags ? " " + bonusTags : ""}</div>
                 ${isGourmet
                   ? `<div class="text-[11px] font-bold text-[#765b73] truncate">${foodEmojiLine}</div>`
-                  : `<div class="text-[11px] font-bold text-[#765b73]">進度 ${p.pos}/${STATIONS.length} • 升站 ${p.boostsHit}次</div>`}
+                  : `<div class="text-[11px] font-bold text-[#765b73]">${classicProgressText}</div>`}
               </div>
             </div>
             <div class="text-right text-xs font-black text-[#db2777] flex-shrink-0">
@@ -3887,8 +4022,10 @@
       banner.style.background = ch.activeBg;
       banner.style.borderColor = ch.activeBorder;
       const startLabel = state.mode === "gourmet"
-        ? `🍱 ${GOURMET_MAX_ROUNDS}回合美食王！${player.name} 先出發！`
-        : `🎲 隨機抽中！${player.name} 先出發！`;
+        ? `🍱 ${state.gourmetRounds}回合美食王！${player.name} 先出發！`
+        : (state.targetLaps > 1
+            ? `🎲 挑戰 ${state.targetLaps} 圈！${player.name} 先出發！`
+            : `🎲 隨機抽中！${player.name} 先出發！`);
       banner.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-[#4a3548] p-0.5 inline-flex items-center justify-center flex-shrink-0">${ch.svg}</span><span class="truncate">${startLabel}</span>`;
       document.body.appendChild(banner);
       startBannerTimer = setTimeout(() => {
@@ -3964,6 +4101,34 @@
     });
     document.querySelectorAll("#modeBtns button").forEach((btn) => {
       btn.addEventListener("click", () => { Sound.click(); state.mode = btn.dataset.mode; renderSetup(); });
+    });
+    document.querySelectorAll("#classicLapsBtns button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Sound.click();
+        state.targetLaps = Math.max(CLASSIC_MIN_LAPS, Math.min(CLASSIC_MAX_LAPS, Number(btn.dataset.laps) || 1));
+        renderSetup();
+      });
+    });
+    $("btnGourmetRoundMinus").addEventListener("click", () => {
+      if (state.gourmetRounds > GOURMET_MIN_ROUNDS) {
+        Sound.click();
+        state.gourmetRounds--;
+        renderSetup();
+      }
+    });
+    $("btnGourmetRoundPlus").addEventListener("click", () => {
+      if (state.gourmetRounds < GOURMET_MAX_ROUNDS) {
+        Sound.click();
+        state.gourmetRounds++;
+        renderSetup();
+      }
+    });
+    document.querySelectorAll("#gourmetRoundPresets button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Sound.click();
+        state.gourmetRounds = Math.max(GOURMET_MIN_ROUNDS, Math.min(GOURMET_MAX_ROUNDS, Number(btn.dataset.rounds) || GOURMET_DEFAULT_ROUNDS));
+        renderSetup();
+      });
     });
     $("btnStartGame").addEventListener("click", () => { Sound.boost(); startGame(); });
     $("diceTray").addEventListener("click", () => {
