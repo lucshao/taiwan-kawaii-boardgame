@@ -1384,70 +1384,111 @@
 
     const STATIONS = [
       { id: 0,  countyId: "E", county: "高雄市", region: "south",   fill: "#ff9aa2", landmark: "森林之星",     svgKey: "foreststar", ax: 274, ay: 746, nx: 248, ny: 830, type: "start",   delta: 0,  coin: 0,
-        food: "橋頭肉包＆珍奶", foodIcon: "🥟", foodPts: 2,
+        food: "橋頭肉包＆珍奶", foodLabel: "橋頭肉包", foodIcon: "🥟", foodPts: 2,
+        foodIntro: "橋頭老街現蒸出爐的鬆軟肉包，咬開滿滿鮮甜肉汁，再配上一杯香濃珍珠奶茶，是恩佐跟加佑兩隻小豬仔從森林之星出發前最愛的元氣早餐！",
         intro: "森林之星是高雄市橋頭區獨具一格的地標，也被公認為恩佐跟加佑這兩隻小豬仔最溫暖的豬窩！",
         desc: "從最溫暖的森林之星起點出發，順時針環遊全台 16 座直轄市與縣地標，最快回到這裡就獲勝！" },
       { id: 1,  countyId: "D", county: "台南市", region: "south",   fill: "#ffd166", landmark: "安平古堡",     svgKey: "anping",     ax: 220, ay: 668, nx: 98,  ny: 724, type: "chance",  delta: 0,  coin: 150,
-        food: "安平豆花布丁", foodIcon: "🍮", foodPts: 2,
+        food: "安平豆花布丁", foodLabel: "安平豆花", foodIcon: "🍮", foodPts: 2,
+        foodIntro: "台南必吃古早味甜點！嚴選非基改黃豆手工製作出入口即化的綿密豆花，搭上滑嫩焦糖烤布丁與黑糖粉圓，冰涼清甜超消暑！",
         intro: "建於 1624 年，是台灣歷史最悠久的城堡遺址，古稱「熱蘭遮城」。紅磚老城牆與純白瞭望台，見證了數百年前大航海時代的繁華故事！",
         desc: "在百年紅磚古堡展開古蹟尋寶，抽一張「環島運氣卡」！" },
       { id: 2,  countyId: "Q", county: "嘉義縣", region: "south",   fill: "#a3d977", landmark: "阿里山",       svgKey: "alishan",    ax: 318, ay: 586, nx: 294, ny: 594, type: "boost",   delta: 2,  coin: 150,
-        food: "嘉義火雞肉飯", foodIcon: "🍗", foodPts: 3,
+        food: "嘉義火雞肉飯", foodLabel: "火雞肉飯", foodIcon: "🍗", foodPts: 3,
+        foodIntro: "粒粒分明的熱騰騰白飯鋪滿軟嫩手撕火雞肉，淋上香氣逼人的油蔥酥與秘製雞油，再配上一片爽脆黃蘿蔔，讓人一口接一口停不下來！",
+        foodDesc: "吃完噴香嘉義火雞肉飯元氣滿格！順風加速前進 2 步！",
         intro: "享譽國際的高山森林勝地，以「日出、雲海、晚霞、森林、高山小火車」五奇聞名。春天滿山粉紅櫻花綻放，搭著紅色小火車穿梭神木間超夢幻！",
         desc: "在阿里山迎著曙光搭小火車穿越雲海，順風加速前進 2 步！" },
       { id: 3,  countyId: "P", county: "雲林縣", region: "central", fill: "#c792ea", landmark: "北港朝天宮",   svgKey: "beigang",    ax: 244, ay: 514, nx: 118, ny: 458, type: "chance",  delta: 0,  coin: 150,
-        food: "北港鴨肉飯", foodIcon: "🦆", foodPts: 2,
+        food: "北港鴨肉飯", foodLabel: "北港鴨肉飯", foodIcon: "🦆", foodPts: 2,
+        foodIntro: "朝天宮老街飄香數十年的經典小吃！慢火滷透的軟嫩鴨肉切絲鋪在米飯上，淋滿回甘鴨油滷汁，鹹香濃郁、每一口都是道地古早味！",
         intro: "建於清康熙年間的國定古蹟，是台灣歷史最悠久的媽祖信仰中心之一。華麗剪黏屋脊、精雕木構與熱鬧老街美食，洋溢滿滿在地人情味！",
         desc: "在北港朝天宮虔誠祈福求好運，抽一張「環島運氣卡」！" },
       { id: 4,  countyId: "N", county: "彰化縣", region: "central", fill: "#fde047", landmark: "八卦山大佛",   svgKey: "bagua",      ax: 266, ay: 428, nx: 132, ny: 344, type: "rest",    delta: 0,  coin: 100,
-        food: "彰化脆皮肉圓", foodIcon: "🍘", foodPts: 3,
+        food: "彰化脆皮肉圓", foodLabel: "彰化肉圓", foodIcon: "🍘", foodPts: 3,
+        foodIntro: "先蒸後炸出外皮金黃酥脆、內裡 Q 彈透亮的圓滾滾肉圓，包著飽滿豬肉塊與香菇筍丁，淋上特調粉紅甜醬與香菜，超誘人！",
+        foodDesc: "外酥內嫩的彰化肉圓吃太飽啦！摸著圓滾滾肚子原地休息 1 回合！",
         intro: "高約 22 公尺的莊嚴黑色釋迦牟尼大佛坐落山頭，是台灣最具代表性的宗教名勝之一。從佛前廣場能遠眺廣闊平原與金色夕陽！",
         desc: "大佛微笑保佑，吃肉圓吃太飽原地休息 1 回合！" },
       { id: 5,  countyId: "M", county: "南投縣", region: "central", fill: "#6ee7b7", landmark: "日月潭",       svgKey: "sunmoon",    ax: 402, ay: 478, nx: 412, ny: 476, type: "again",   delta: 0,  coin: 150,
-        food: "阿婆香菇茶葉蛋", foodIcon: "🥚", foodPts: 2,
+        food: "阿婆香菇茶葉蛋", foodLabel: "香菇茶葉蛋", foodIcon: "🥚", foodPts: 2,
+        foodIntro: "日月潭碼頭人氣排隊必買！用在地阿薩姆紅茶與埔里大香菇慢火細滷一整天，剝開大理石紋蛋殼瞬間茶香四溢，蛋黃綿密又入味！",
+        foodDesc: "嗑完熱騰騰阿婆香菇茶葉蛋好運爆棚！獲得「再擲一次」機會！",
         intro: "台灣面積最大的天然高山湖泊，以拉魯島為界，北半湖形如日輪、南半湖狀似月鉤。群山環抱碧綠湖水，搭船遊湖與環湖單車道都美如仙境！",
         desc: "漫遊如詩如畫的日月潭超好運，獲得「再擲一次」機會！" },
       { id: 6,  countyId: "B", county: "台中市", region: "central", fill: "#7dd3fc", landmark: "台中歌劇院",   svgKey: "opera",      ax: 326, ay: 360, nx: 310, ny: 346, type: "chance",  delta: 0,  coin: 150,
-        food: "台中珍珠奶茶", foodIcon: "🧋", foodPts: 3,
+        food: "台中珍珠奶茶", foodLabel: "珍珠奶茶", foodIcon: "🧋", foodPts: 3,
+        foodIntro: "享譽全球的台灣國民飲料發源地！香醇紅茶融合濃郁鮮奶，加上現煮黑糖熬製的 Q 彈粉圓珍珠，咬勁十足、幸福感爆棚！",
         intro: "由建築大師伊東豊雄設計的世界級藝術殿堂，整座建築以流暢有機的無樑柱「曲牆」與「壺中居」美聲涵洞聞名，被譽為世界九大新地標！",
         desc: "在夢幻曲牆建築台中歌劇院欣賞演出試手氣，抽一張「環島運氣卡」！" },
       { id: 7,  countyId: "K", county: "苗栗縣", region: "central", fill: "#fca5a5", landmark: "龍騰斷橋",     svgKey: "longteng",   ax: 362, ay: 298, nx: 160, ny: 222, type: "retreat", delta: -2, coin: 0,
-        food: "大湖甜滋滋草莓", foodIcon: "🍓", foodPts: 3,
+        food: "大湖甜滋滋草莓", foodLabel: "大湖草莓", foodIcon: "🍓", foodPts: 3,
+        foodIntro: "台灣最有名的「草莓王國」大湖鄉現採鮮紅大草莓！果肉飽滿多汁、酸甜平衡還帶著迷人果香，沾一點煉乳更是夢幻級美味！",
+        foodDesc: "採草莓採太開心把草莓籃忘在果園！回頭去拿倒退 2 步！",
         intro: "又稱魚藤坪斷橋，由紅磚與糯米灰漿精工砌成，曾被譽為台灣鐵路藝術極品。歷經地震後長滿青翠樹根的紅磚拱橋依然壯麗迷人！",
         desc: "走到斷橋發現前方沒路啦！只好繞道回頭倒退 2 步！" },
       { id: 8,  countyId: "J", county: "新竹縣", region: "north",   fill: "#5eead4", landmark: "內灣吊橋",     svgKey: "neiwan",     ax: 436, ay: 250, nx: 460, ny: 236, type: "normal",  delta: 0,  coin: 150,
-        food: "內灣野薑花粽", foodIcon: "🍙", foodPts: 2,
+        food: "內灣野薑花粽", foodLabel: "野薑花粽", foodIcon: "🍙", foodPts: 2,
+        foodIntro: "內灣老街獨一無二的客家風味小粽！用清香野薑花葉包裹香炒菜脯、豬肉與糯米蒸熟，打開粽葉就能聞到淡淡花香，清爽不油膩！",
         intro: "橫跨清澈油羅溪的雙橋墩大吊橋，全長 147 公尺，走起來微微晃動充滿樂趣。橋旁就是熱鬧山城老街，能品嚐野薑花粽與擂茶！",
         desc: "走過山谷大吊橋吃熱騰騰野薑花粽，輕鬆收集地標戳章！" },
       { id: 9,  countyId: "H", county: "桃園市", region: "north",   fill: "#bef264", landmark: "石門水庫",     svgKey: "shimen",     ax: 450, ay: 178, nx: 326, ny: 102, type: "chance",  delta: 0,  coin: 150,
-        food: "石門活魚三吃", foodIcon: "🐟", foodPts: 3,
+        food: "石門活魚三吃", foodLabel: "石門活魚", foodIcon: "🐟", foodPts: 3,
+        foodIntro: "來到石門水庫必嚐的澎湃活魚大餐！現撈鮮甜水庫大魚一次做成酥炸糖醋魚、蒜泥魚片與鮮美砂鍋魚頭，一魚多吃超滿足！",
         intro: "北台灣重要的多功能水庫，擁有氣勢壯觀的溢洪道大壩與碧綠寬闊湖景。四季景色迷人，秋冬滿山楓紅映照湖面，還能品嚐特色活魚料理！",
         desc: "在風景壯闊的石門水庫大壩賞湖試手氣，抽一張「環島運氣卡」！" },
       { id: 10, countyId: "F", county: "新北市", region: "north",   fill: "#fcd34d", landmark: "野柳女王頭",   svgKey: "yehliu",     ax: 548, ay: 112, nx: 518, ny: 66,  type: "normal",  delta: 0,  coin: 150,
-        food: "萬里鮮甜螃蟹", foodIcon: "🦀", foodPts: 3,
+        food: "萬里鮮甜螃蟹", foodLabel: "萬里螃蟹", foodIcon: "🦀", foodPts: 3,
+        foodIntro: "北海岸秋冬最搶手的海味珍饈！花蟹、三點蟹與石蟳肉質細緻鮮甜、蟹膏濃郁飽滿，簡單清蒸就能吃到大海最純粹的鮮美滋味！",
         intro: "歷經數千年海浪與東北季風雕塑而成的奇特蕈狀岩，從側面看宛如優雅高貴的女王頭像，周邊還有燭台石、仙女鞋等大自然鬼斧神工！",
         desc: "在北海岸奇岩女王頭前留影打卡，欣賞大自然的藝術傑作！" },
       { id: 11, countyId: "A", county: "台北市", region: "north",   fill: "#fb7185", landmark: "101大樓",      speechLandmark: "一零一大樓", svgKey: "t101",       ax: 538, ay: 152, nx: 704, ny: 132, type: "again",   delta: 0,  coin: 300,
-        food: "台北爆汁小籠包", foodIcon: "🥟", foodPts: 4,
+        food: "台北爆汁小籠包", foodLabel: "爆汁小籠包", foodIcon: "🥟", foodPts: 4,
+        foodIntro: "聞名國際的精緻手工湯包！師傅巧手捏出黃金 18 摺超薄外皮，輕咬一小口立刻湧出鮮甜滾燙高湯，搭配薑絲醋簡直人間美味！",
+        foodDesc: "黃金 18 摺爆汁小籠包美味到飛起來！好運加倍獲得「再擲一次」機會！",
         intro: "高達 508 公尺的竹節造型摩天大樓，象徵節節高升，曾蟬聯世界第一高樓。高空觀景台與巨大的金色風阻尼球是全台最閃耀的天際線！",
         desc: "登上全台最高地標好運加倍！獲得「再擲一次」機會！" },
       { id: 12, countyId: "G", county: "宜蘭縣", region: "north",   fill: "#67e8f9", landmark: "龜山島",       svgKey: "guishan",    ax: 578, ay: 266, nx: 706, ny: 296, type: "rest",    delta: 0,  coin: 100,
-        food: "三星香酥蔥油餅", foodIcon: "🥞", foodPts: 2,
+        food: "三星香酥蔥油餅", foodLabel: "三星蔥油餅", foodIcon: "🥞", foodPts: 2,
+        foodIntro: "選用宜蘭三星鄉翠綠多汁的頂級青蔥，滿滿捲進手工酥脆餅皮裡煎到金黃冒泡，外酥內軟、咬下去蔥香在嘴裡瞬間爆發！",
+        foodDesc: "現煎三星蔥油餅太香酥忍不住排隊加買！原地休息 1 回合！",
         intro: "外型酷似浮在太平洋上的大海龜，是台灣少見的活火山島嶼。除了能搭船賞鯨豚，島旁還有因海底溫泉形成的絕美乳白色「牛奶海」！",
         desc: "看著海上龜山島泡溫泉太舒服睡著了，原地休息 1 回合！" },
       { id: 13, countyId: "U", county: "花蓮縣", region: "east",    fill: "#d8b4fe", landmark: "太魯閣",       svgKey: "taroko",     ax: 530, ay: 502, nx: 654, ny: 496, type: "chance",  delta: 0,  coin: 150,
-        food: "花蓮手工麻糬", foodIcon: "🍡", foodPts: 3,
+        food: "花蓮手工麻糬", foodLabel: "花蓮麻糬", foodIcon: "🍡", foodPts: 3,
+        foodIntro: "花蓮最具代表性的 Q 軟伴手禮！手工搗製的雪白糯米皮軟糯彈牙，包進香濃花生、黑芝麻或綿密紅豆餡，越嚼越香超療癒！",
         intro: "世界級的大理石峽谷自然奇景，由立霧溪數百萬年切鑿出高聳陡峭的壯麗斷崖。經典紅金大牌坊、高聳峭壁與碧綠溪水令人嘆為觀止！",
         desc: "穿梭壯麗的太魯閣大理石峽谷，抽一張「環島運氣卡」！" },
       { id: 14, countyId: "V", county: "台東縣", region: "east",    fill: "#fdba74", landmark: "三仙台",       svgKey: "sanxiantai", ax: 456, ay: 726, nx: 616, ny: 722, type: "boost",   delta: 1,  coin: 150,
-        food: "台東甜蜜蜜釋迦", foodIcon: "🍈", foodPts: 3,
+        food: "台東甜蜜蜜釋迦", foodLabel: "台東釋迦", foodIcon: "🍈", foodPts: 3,
+        foodIntro: "沐浴在太平洋暖陽下的台東招牌水果！外型圓滾滾像綠色小皇冠，剝開後果肉雪白綿密如冰淇淋般香甜濃郁，甜度爆表！",
+        foodDesc: "品嚐香甜台東釋迦活力滿滿！搶先前進 1 步繼續搜刮美食！",
         intro: "由離岸小島與珊瑚礁海岸構成的東海岸勝景，最醒目的是橫跨碧海、如巨龍般起伏的八拱跨海步橋，更是迎接太平洋第一道曙光的絕佳聖地！",
         desc: "走過三仙台八拱跨海步橋迎向曙光！搶先前進 1 步逼近終點！" },
       { id: 15, countyId: "T", county: "屏東縣", region: "south",   fill: "#a5b4fc", landmark: "鵝鑾鼻燈塔",   svgKey: "eluanbi",    ax: 358, ay: 916, nx: 404, ny: 968, type: "retreat", delta: -3, coin: 0,
-        food: "屏東愛文芒果冰", foodIcon: "🥭", foodPts: 4,
+        food: "屏東愛文芒果冰", foodLabel: "愛文芒果冰", foodIcon: "🥭", foodPts: 4,
+        foodIntro: "屏東枋山太陽曬出的紅寶石愛文芒果！堆成小山的綿密雪花冰鋪滿鮮甜大塊芒果，再淋上香濃煉乳配一球芒果冰淇淋，清涼又過癮！",
+        foodDesc: "超大碗愛文芒果冰吃太猛冰到頭痛！驚險倒退 3 步！",
         intro: "聳立在台灣最南端岬角的純白燈塔，建於 1883 年，因燈光射程極遠而被譽為「東亞之光」。周圍環繞椰林草原與湛藍大海！",
         desc: "終點就在眼前卻被陽光海灘迷住忘記趕路！驚險倒退 3 步！" }
     ];
+
+    function getStationTitle(st) {
+      if (!st) return "";
+      return state.mode === "gourmet" ? (st.foodLabel || st.food) : st.landmark;
+    }
+    function getStationIntro(st) {
+      if (!st) return "";
+      return state.mode === "gourmet" ? (st.foodIntro || st.intro) : st.intro;
+    }
+    function getStationIntroLabel(st) {
+      if (!st) return "📍 景點簡介";
+      return state.mode === "gourmet" ? `🍽️ ${st.food}・美食簡介` : `📍 ${st.landmark}・景點簡介`;
+    }
+    function getStationDesc(st) {
+      if (!st) return "";
+      return state.mode === "gourmet" ? (st.foodDesc || st.desc) : st.desc;
+    }
 
     // 20 hilarious, ultra-local county-specific luck cards (4 unique cards per luck-card county!)
     const CHANCE_CARDS_BY_COUNTY = {
@@ -2095,7 +2136,8 @@
         const meta = getBadgeMeta(st);
         const isStart = st.type === "start";
         const isHotspot = state.mode === "gourmet" && state.gourmetHotspots.has(i);
-        const w = isStart ? 130 : (st.landmark.length >= 6 ? 138 : (st.landmark.length === 5 ? 128 : 118));
+        const labelText = getStationTitle(st);
+        const w = isStart ? 130 : (labelText.length >= 6 ? 138 : (labelText.length === 5 ? 128 : 118));
         const h = isStart ? 94 : 88;
 
         const g = document.createElementNS(ns, "g");
@@ -2115,7 +2157,7 @@
         rect.setAttribute("stroke-width", isHotspot ? "4" : (isStart ? "3.8" : "3"));
         g.appendChild(rect);
 
-        // County color tint pill behind giant landmark name
+        // County color tint pill behind giant landmark/food name
         const swatch = document.createElementNS(ns, "rect");
         swatch.setAttribute("x", -w / 2 + 4);
         swatch.setAttribute("y", h / 2 - 28);
@@ -2126,7 +2168,7 @@
         swatch.setAttribute("opacity", "0.48");
         g.appendChild(swatch);
 
-        // SUPER-LARGE Custom Landmark SVG Icon (52px–56px!)
+        // SUPER-LARGE Custom Landmark / Food SVG Icon (52px–56px!)
         const temp = document.createElement("div");
         temp.innerHTML = getStationSvg(st).trim();
         const lsvg = temp.querySelector("svg");
@@ -2157,15 +2199,15 @@
         numT.textContent = isStart ? "★" : String(i);
         g.appendChild(numT);
 
-        // SUPER-LARGE BOLD PURE LANDMARK NAME (17px–20px!)
+        // SUPER-LARGE BOLD LANDMARK / FOOD NAME (17px–20px!)
         const nameT = document.createElementNS(ns, "text");
         nameT.setAttribute("x", "0");
         nameT.setAttribute("y", h / 2 - 9.5);
         nameT.setAttribute("text-anchor", "middle");
-        nameT.setAttribute("font-size", isStart ? "20" : (st.landmark.length >= 6 ? "17" : (st.landmark.length === 5 ? "18.5" : "19")));
+        nameT.setAttribute("font-size", isStart ? "20" : (labelText.length >= 6 ? "17" : (labelText.length === 5 ? "18.5" : "19")));
         nameT.setAttribute("font-weight", "900");
         nameT.setAttribute("fill", "#362034");
-        nameT.textContent = st.landmark;
+        nameT.textContent = labelText;
         g.appendChild(nameT);
 
         // Special Event Pill (top-right)
@@ -2193,7 +2235,7 @@
           g.appendChild(bTxt);
         }
 
-        // Gourmet King Popular Hotspot ⭐×2 Badge (mid-right edge, zero collision!)
+        // Gourmet King Popular Hotspot ★×2 Badge (mid-right edge, zero collision!)
         if (isHotspot) {
           const hw = 48;
           const hx = w / 2 - hw + 8;
@@ -2227,21 +2269,22 @@
 
     function showTilePopover(st, customPrefix = "") {
       $("popLandmarkSvg").innerHTML = getStationSvg(st);
+      const stTitle = state.mode === "gourmet" ? st.food : st.landmark;
       $("popTileHeader").textContent = customPrefix
-        ? `${customPrefix}・${st.landmark}`
-        : `${st.id === 0 ? "★ 起點＆終點" : `第 ${st.id} 站`}・${st.landmark}`;
+        ? `${customPrefix}・${stTitle}`
+        : `${st.id === 0 ? "★ 起點" : `第 ${st.id} 站`}・${stTitle}`;
       const meta = getBadgeMeta(st);
       if (state.mode === "gourmet") {
         const reg = REGION_META[st.region];
         const isHot = state.gourmetHotspots.has(st.id);
         const pts = st.foodPts * (isHot ? 2 : 1);
-        $("popTileEffect").textContent = `${st.foodIcon} [${reg.full}] ${st.food}（+${pts}分${isHot ? " ⭐人氣名店×2！" : ""}）${meta.badgeText ? ` • ${meta.badgeText}` : ""}`;
+        $("popTileEffect").textContent = `${st.foodIcon} [${reg.full}・${st.county}] +${pts}分${isHot ? " ⭐人氣名店×2！" : ""}${meta.badgeText ? ` • ${meta.badgeText}` : ""}`;
       } else {
         $("popTileEffect").textContent = meta.badgeText
           ? `✨ 站點特色：${meta.badgeText}`
           : "📍 台灣知名景點簡介";
       }
-      $("popTileDesc").textContent = st.intro || st.desc;
+      $("popTileDesc").textContent = getStationIntro(st) || st.desc;
       $("tilePopover").classList.remove("hidden");
     }
 
@@ -2785,7 +2828,7 @@
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold text-[#573e55] leading-tight gap-1">
               <span class="truncate flex items-center gap-1 min-w-0">
                 <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-[#4a3548] flex-shrink-0" style="background:${st.fill}"></span>
-                <span class="truncate">${state.mode !== "gourmet" && p.pos >= STATIONS.length ? "冠軍🏆" : st.landmark}</span>
+                <span class="truncate">${state.mode !== "gourmet" && p.pos >= STATIONS.length ? "冠軍🏆" : getStationTitle(st)}</span>
               </span>
               <span class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
                 ${showRescueBadge ? `<span class="px-1 sm:px-1.5 py-0.2 rounded-full bg-emerald-300 border-[1.6px] border-[#4a3548] text-[8.5px] sm:text-[9px] font-black text-[#14532d] leading-tight">🚄+2</span>` : ""}
@@ -3014,7 +3057,7 @@
       return new Promise((resolve) => {
         const chA = getChar(pA.charId);
         const chB = getChar(pB.charId);
-        $("rpsPlaceLabel").textContent = `📍 ${st.county}・${st.landmark}`;
+        $("rpsPlaceLabel").textContent = `📍 ${st.county}・${getStationTitle(st)}`;
         $("rpsAvatarA").innerHTML = chA.svg;
         $("rpsNameA").textContent = pA.name;
         $("rpsAvatarB").innerHTML = chB.svg;
@@ -3221,8 +3264,8 @@
         await showEventModal({
           ribbon: "♨️ 悠閒休息中", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: getStationSvg(curSt),
-          title: `${player.name} 休息一回合`, subtitle: `📍 ${curSt.landmark}`,
-          introTitle: `📍 ${curSt.landmark}・景點簡介`, introText: curSt.intro,
+          title: `${player.name} 休息一回合`, subtitle: `${isGourmet ? "🍽️" : "📍"} ${curSt.county}・${isGourmet ? curSt.food : curSt.landmark}`,
+          introTitle: getStationIntroLabel(curSt), introText: getStationIntro(curSt),
           body: "吃太飽＆玩太開心啦！充完電下回合繼續環島衝刺！",
           badgeText: "跳過本回合", badgeBg: "#e9d5ff", canShield: false, isAI: player.isAI,
           autoCloseAfter: restSpeech.then(() => sleep(650))
@@ -3267,17 +3310,23 @@
         renderPlayersPanel();
         const isHomeLoop = st.type === "start";
         await showEventModal({
-          ribbon: isHomeLoop ? "🏠 回到溫暖的森林之星！" : "📍 抵達知名景點！",
-          ribbonBg: isHomeLoop ? "#ffe4e6" : "#e0f2fe",
+          ribbon: isHomeLoop
+            ? (isGourmet ? "🏠 回到高雄起點吃肉包！" : "🏠 回到溫暖的森林之星！")
+            : (isGourmet ? "🍽️ 品嚐在地美食！" : "📍 抵達知名景點！"),
+          ribbonBg: isHomeLoop ? "#ffe4e6" : (isGourmet ? "#fef3c7" : "#e0f2fe"),
           charId: player.charId, landmarkSvg: getStationSvg(st),
-          title: st.landmark,
+          title: isGourmet ? st.food : st.landmark,
           subtitle: isHomeLoop
-            ? `${player.name} 繞回起點森林之星！繼續環島吃美食！`
-            : `${player.name} 抵達第 ${st.id} 站・戳章 GET！`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
+            ? (isGourmet
+                ? `${player.name} 繞回高雄起點！繼續環島大吃美食！`
+                : `${player.name} 繞回起點森林之星！繼續環島吃美食！`)
+            : (isGourmet
+                ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）・美食打卡！`
+                : `${player.name} 抵達第 ${st.id} 站・戳章 GET！`),
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
           body: "",
-          badgeText: isHomeLoop ? "🎉 繞島巡迴加油！" : "📸 觀光打卡完成！",
-          badgeBg: isHomeLoop ? "#fecdd3" : "#bae6fd",
+          badgeText: isHomeLoop ? "🎉 繞島巡迴加油！" : (isGourmet ? "😋 美食打卡完成！" : "📸 觀光打卡完成！"),
+          badgeBg: isHomeLoop ? "#fecdd3" : (isGourmet ? "#fde68a" : "#bae6fd"),
           canShield: false, isAI: player.isAI
         });
       } else if (st.type === "boost") {
@@ -3288,10 +3337,10 @@
         await showEventModal({
           ribbon: "🚀 幸運升站！", ribbonBg: "#dcfce7",
           charId: player.charId, landmarkSvg: getStationSvg(st),
-          title: st.landmark,
-          subtitle: `${player.name} 抵達第 ${st.id} 站`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
-          body: st.desc, badgeText: `✨ 順風前進 +${st.delta} 步！`, badgeBg: "#bbf7d0",
+          title: isGourmet ? st.food : st.landmark,
+          subtitle: isGourmet ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）` : `${player.name} 抵達第 ${st.id} 站`,
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
+          body: getStationDesc(st), badgeText: `✨ 順風前進 +${st.delta} 步！`, badgeBg: "#bbf7d0",
           canShield: false, isAI: player.isAI
         });
         const subLap = await movePlayerSteps(player, st.delta);
@@ -3305,9 +3354,10 @@
         await showEventModal({
           ribbon: "🌀 搞笑退站插曲！", ribbonBg: "#ffe4e6",
           charId: player.charId, landmarkSvg: getStationSvg(st),
-          title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・遇到小插曲！`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
-          body: st.desc, badgeText: `💨 倒退 ${Math.abs(st.delta)} 步`, badgeBg: "#fecdd3",
+          title: isGourmet ? st.food : st.landmark,
+          subtitle: isGourmet ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）・遇到小插曲！` : `${player.name} 抵達第 ${st.id} 站・遇到小插曲！`,
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
+          body: getStationDesc(st), badgeText: `💨 倒退 ${Math.abs(st.delta)} 步`, badgeBg: "#fecdd3",
           canShield: false, isAI: player.isAI
         });
         const subLap = await movePlayerSteps(player, st.delta);
@@ -3320,10 +3370,10 @@
         await showEventModal({
           ribbon: "⭐ 環島幸運星！", ribbonBg: "#fef9c3",
           charId: player.charId, landmarkSvg: getStationSvg(st),
-          title: st.landmark,
-          subtitle: `${player.name} 抵達第 ${st.id} 站`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
-          body: st.desc, badgeText: "🎲 獲得「再擲一次」機會！", badgeBg: "#fde047",
+          title: isGourmet ? st.food : st.landmark,
+          subtitle: isGourmet ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）` : `${player.name} 抵達第 ${st.id} 站`,
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
+          body: getStationDesc(st), badgeText: "🎲 獲得「再擲一次」機會！", badgeBg: "#fde047",
           canShield: false, isAI: player.isAI
         });
       } else if (st.type === "rest") {
@@ -3334,9 +3384,10 @@
         await showEventModal({
           ribbon: "♨️ 太好玩了！", ribbonBg: "#f3e8ff",
           charId: player.charId, landmarkSvg: getStationSvg(st),
-          title: st.landmark, subtitle: `${player.name} 抵達第 ${st.id} 站・流連忘返`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
-          body: st.desc, badgeText: "💤 下回合休息 1 次", badgeBg: "#e9d5ff",
+          title: isGourmet ? st.food : st.landmark,
+          subtitle: isGourmet ? `${player.name} 抵達 ${st.county}（第 ${st.id} 站）・吃飽喝足想休息` : `${player.name} 抵達第 ${st.id} 站・流連忘返`,
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
+          body: getStationDesc(st), badgeText: "💤 下回合休息 1 次", badgeBg: "#e9d5ff",
           canShield: false, isAI: player.isAI
         });
       } else if (st.type === "chance") {
@@ -3355,11 +3406,11 @@
         }
 
         await showEventModal({
-          ribbon: `🍀 ${st.county}運氣卡（${st.landmark}）`, ribbonBg: "#ffedd5",
+          ribbon: `🍀 ${st.county}運氣卡（${getStationTitle(st)}）`, ribbonBg: "#ffedd5",
           charId: card.charId, landmarkSvg: getStationSvg(st),
           title: `${card.icon} ${card.title}`,
-          subtitle: `${player.name} 在【${st.county}・${st.landmark}】抽中運氣卡！`,
-          introTitle: `📍 ${st.landmark}・景點簡介`, introText: st.intro, foodNotice,
+          subtitle: `${player.name} 在【${st.county}・${getStationTitle(st)}】抽中運氣卡！`,
+          introTitle: getStationIntroLabel(st), introText: getStationIntro(st), foodNotice,
           body: card.text, badgeText: badgeTxt, badgeBg: badgeColor,
           canShield: false, isAI: player.isAI
         });
